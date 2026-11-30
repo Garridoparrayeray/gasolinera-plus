@@ -1007,6 +1007,7 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
             <p id="get-app-ios-help" hidden>En Safari, pulsa <strong>Compartir</strong> y después <strong>Añadir a pantalla de inicio</strong>. Se abrirá como una app, a pantalla completa.</p>
         </section>
 <?php endif; ?>
+            <plusa-footer app="Gasolinera+" sector="energy" privacy="/privacidad.html" help="https://gasolineraplus.app/docs/guia-usuario.pdf" placement="app"></plusa-footer>
 
         </section>
 
@@ -1047,6 +1048,7 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
             <span>© 2026 Yeray Garrido</span>
         </div>
     </footer>
+    <plusa-footer app="Gasolinera+" sector="energy" privacy="/privacidad.html" help="/docs/guia-usuario.pdf" placement="web"></plusa-footer>
 <?php endif; ?>
 
     <dialog id="legal-panel">
@@ -1372,6 +1374,7 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
     <script defer src="/js/route.js"></script>
     <script defer src="/js/permissions.js"></script>
     <script defer src="/js/feedback.js"></script>
+    <script type="module" src="/js/plusa-footer.js"></script>
 <?php if (!$isNative): ?>
     <script>
         if ('serviceWorker' in navigator && !window.Capacitor) {

@@ -1,0 +1,51 @@
+{
+    "version": 1,
+    "app": "gasolinera-plus",
+    "shortcuts": [
+        {
+            "id": "map",
+            "name": { "eu": "Prezioen mapa", "es": "Mapa de precios", "en": "Price map", "fr": "Carte des prix", "pt": "Mapa de preços" },
+            "description": { "eu": "Ireki gasolindegien mapa", "es": "Abrir el mapa de gasolineras", "en": "Open the fuel station map", "fr": "Ouvrir la carte des stations", "pt": "Abrir o mapa dos postos" },
+            "url": "/?view=map",
+            "color": "#FF7A1A",
+            "text_color": "#111111",
+            "icon": "/icons/shortcuts/map.svg"
+        },
+        {
+            "id": "stats",
+            "name": { "eu": "Estatistikak", "es": "Estadísticas", "en": "Statistics", "fr": "Statistiques", "pt": "Estatísticas" },
+            "description": { "eu": "Erregaien prezioen bilakaera", "es": "Evolución de precios de carburantes", "en": "Fuel price trends", "fr": "Évolution des prix des carburants", "pt": "Evolução dos preços dos combustíveis" },
+            "url": "/?view=stats",
+            "color": "#FF7A1A",
+            "text_color": "#111111",
+            "icon": "/icons/shortcuts/stats.svg"
+        },
+        {
+            "id": "favorites",
+            "name": { "eu": "Gasolindegi gogokoak", "es": "Gasolineras favoritas", "en": "Favorite stations", "fr": "Stations favorites", "pt": "Postos favoritos" },
+            "description": { "eu": "Ikusi gordetako gasolindegiak", "es": "Ver mis gasolineras guardadas", "en": "See your saved stations", "fr": "Voir vos stations enregistrées", "pt": "Ver os seus postos guardados" },
+            "url": "/?panel=favorites",
+            "color": "#FF7A1A",
+            "text_color": "#111111",
+            "icon": "/icons/shortcuts/favorites.svg"
+        },
+        {
+            "id": "route",
+            "name": { "eu": "Ibilbidea planifikatu", "es": "Planificar una ruta", "en": "Plan a route", "fr": "Planifier un itinéraire", "pt": "Planear uma rota" },
+            "description": { "eu": "Bideko gasolindegirik merkeenak", "es": "Las gasolineras más baratas de tu camino", "en": "The cheapest stations on your way", "fr": "Les stations les moins chères du trajet", "pt": "Os postos mais baratos do caminho" },
+            "url": "/?view=route",
+            "color": "#FF7A1A",
+            "text_color": "#111111",
+            "icon": "/icons/shortcuts/route.svg"
+        },
+        {
+            "id": "garage",
+            "name": { "eu": "Zure autoa", "es": "Tu coche", "en": "Your car", "fr": "Votre voiture", "pt": "O seu carro" },
+            "description": { "eu": "Zure autoaren hornidurak, kontsumoa eta gastua", "es": "Repostajes, consumo y gasto de tu coche", "en": "Your car's refuels, consumption and costs", "fr": "Pleins, consommation et dépenses de votre voiture", "pt": "Abastecimentos, consumo e gastos do seu carro" },
+            "url": "/?view=garage",
+            "color": "#FF7A1A",
+            "text_color": "#111111",
+            "icon": "/icons/shortcuts/garage.svg"
+        }
+    ]
+}
