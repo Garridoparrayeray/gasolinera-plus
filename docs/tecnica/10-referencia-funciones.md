@@ -351,6 +351,21 @@ Expone `code`, `lang`, `config`, `countries`, `fuels`, `locale`, `uiLocale`, `t`
 | `send` | — | Abre la aplicación de correo con el mensaje preparado (`mailto:`). |
 | `copy` | — | Copia el mensaje al portapapeles para pegarlo en un correo. |
 
+### `js/plusa-footer.js`
+
+Copia literal del componente de Plusa (fuente única: `plusa.es/assets/js/plusa-footer.js`); no se edita aquí, se actualiza copiándolo de nuevo. Define el elemento `<plusa-footer>` (módulo ES, sin objeto global) y lleva los comentarios del original.
+
+| Función | Parámetros | Qué hace |
+|---|---|---|
+| `applyStyle` | `shadow` | Aplica la hoja de estilos compartida (`adoptedStyleSheets`; si el navegador no la admite, un `<style>` dentro de la sombra). |
+| `installedMatchers` | — | Consultas `display-mode` (standalone, fullscreen, minimal-ui). |
+| `isInstalled` | — | Verdadero en la PWA instalada, en iPhone desde la pantalla de inicio o en la app de Capacitor. |
+| `bilingual` | `langs, key, separator` | Un texto en varios idiomas, cada trozo con su `lang`. |
+| `link` | `href, content` | Enlace con su contenido. |
+| `markSvg` | `sector` | Logo de Plusa con la pieza del sector encendida (`energy` para Gasolinera+). |
+| `PlusaFooterElement.render` | — | Pinta el pie o lo oculta según `placement`: `web` solo en el navegador, `app` solo instalada. Se repinta al cambiar un atributo o el modo de pantalla. |
+| `PlusaFooterElement.langs` | — | Idiomas del atributo `langs` (por defecto `eu es`). |
+
 ## Cliente · garaje, cálculos y viajes
 
 ### `js/fuel-math.js`

@@ -1854,3 +1854,10 @@ html:not(.desktop) #country-switcher { top: calc(100% + 8px); left: var(--page-p
 @media (min-width: 681px) { html:not(.desktop) header { position: relative; } }
 
 #support-link { text-decoration: none; }
+
+/* Pie de Plusa (js/plusa-footer.js). Web: último elemento de la página; en el móvil baja a su propia fila,
+   al fondo y por encima de la barra de secciones (el body ya reserva su alto). Instalada: al final de Info. */
+html:not(.desktop) body { flex-wrap: wrap; }
+html:not(.desktop) plusa-footer[placement="web"] { flex: 0 0 100%; align-self: flex-end; max-width: var(--content-max); margin: 0 auto; }
+.desktop plusa-footer[placement="web"] { margin-left: var(--sidebar-w); }
+.desktop #view-about > plusa-footer { column-span: all; }
