@@ -178,6 +178,7 @@ Módulo `GPCountry`: decide el país y el idioma de la sesión al cargarse, trad
 | `wireHeader` | — | Conecta la cabecera: nombre del país bajo el título, tarjetas y botones de idioma del selector, y apertura y cierre del menú (clic fuera o Esc). |
 | `fit` | — | Dentro de `wireHeader`: iguala el ancho del nombre del país al del título «GASOLINERA». |
 | `close` | — | Dentro de `wireHeader`: cierra el selector de país. |
+| `setPlusaFooterLangs` | — | Pone el idioma de los pies de Plusa (`langs` de `<plusa-footer>`): `eu es` en España en español y, si no, el idioma elegido (`pt`, `fr` o `es`). Cambiar de país o de idioma recarga la página, así que basta con hacerlo al arrancar. |
 | `pad` | `value` | Rellena con ceros a dos cifras. |
 | `parseHours` | `raw` | Convierte el horario crudo (`L-V: 07:00-22:00; S: …`) en una lista por día de la semana, o nulo si no se entiende. |
 | `capitalize` | `text` | Pone la primera letra en mayúscula. |

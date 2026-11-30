@@ -590,12 +590,23 @@ const GPCountry = (() => {
         });
     }
 
+    function setPlusaFooterLangs() {
+        let langs = lang;
+        if (code === 'es' && lang === 'es') {
+            langs = 'eu es';
+        }
+        document.querySelectorAll('plusa-footer').forEach((footer) => {
+            footer.setAttribute('langs', langs);
+        });
+    }
+
     fillFuelSelects();
     if (lang !== 'es' || code !== 'es') {
         applyTranslations();
         watchPage();
     }
     wireHeader();
+    setPlusaFooterLangs();
 
     return {
         code,
