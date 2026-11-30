@@ -118,7 +118,8 @@ En pantallas táctiles un mapa ocupa gran parte de la pantalla y atrapa el despl
 ## Service Worker (`sw.js`)
 
 Estrategia **primero red, con caída a caché**, para que las actualizaciones lleguen sin cambiar versiones:
-- `/api/*`: intenta la red, guarda la respuesta correcta en `gasolinera-api-v14`; sin red devuelve la última guardada.
-- Resto del mismo origen y teselas de OpenStreetMap: igual, en `gasolinera-shell-v14`.
+- `/api/*`: intenta la red, guarda la respuesta correcta en `gasolinera-api-<CACHE_VERSION>`; sin red devuelve la última guardada.
+- Resto del mismo origen y teselas de OpenStreetMap: igual, en `gasolinera-shell-<CACHE_VERSION>`.
+- `/_vercel/*` (Vercel Web Analytics) no pasa por el service worker: va directo a la red. Si el navegador o un bloqueador la bloquean (`net::ERR_BLOCKED_BY_CLIENT`), el error es el real; antes el service worker lo convertía en `net::ERR_FAILED` y la analítica nunca sirve sin conexión.
 - Al instalarse precachea el «shell» (`SHELL_FILES`): HTML, CSS, scripts, fuentes, Leaflet, Chart.js, iconos y `stations-lite.json`. Al activarse borra cachés de versiones anteriores.
 - Si se añade un fichero JS nuevo a la aplicación, debe añadirse también a `SHELL_FILES` para que funcione sin conexión.
