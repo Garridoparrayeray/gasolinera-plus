@@ -352,6 +352,19 @@ Expone `code`, `lang`, `config`, `countries`, `fuels`, `locale`, `uiLocale`, `t`
 | `send` | — | Abre la aplicación de correo con el mensaje preparado (`mailto:`). |
 | `copy` | — | Copia el mensaje al portapapeles para pegarlo en un correo. |
 
+### `js/privacy.js`
+
+Módulo `GPPrivacy`: la política de privacidad dentro de la app, en el diálogo `privacy-panel`, para no salir a `privacidad.html` (en la PWA instalada y en la app nativa no hay botón de atrás del navegador para volver). El texto sale de `privacidad.html`, la única fuente. Se carga **antes que `app.js`** para que su `popstate` vaya primero y, cuando cierra el diálogo, la ficha de gasolinera abierta no se recargue.
+
+| Función | Parámetros | Qué hace |
+|---|---|---|
+| `privacyLink` | `event` | El enlace a `/privacidad.html` del mismo origen que se ha pulsado, también dentro del pie de Plusa (shadow DOM, con `composedPath`). Con Ctrl, Mayús, Alt, Cmd o un botón que no sea el principal devuelve nulo y el enlace funciona como siempre. |
+| `fetchSection` | — | Descarga `privacidad.html` y devuelve su `main section`. |
+| `render` | `section` | Usa su `h3` como título del diálogo y copia el resto del contenido. |
+| `load` | — | Carga el texto una sola vez; si falla, avisa y lo reintenta la próxima vez que se abra. |
+| `open` | `link` | Abre el diálogo y añade una entrada al historial (`gpPrivacy`) para que el atrás del navegador o del sistema lo cierre. Al cerrarlo, el foco vuelve al enlace. |
+| `close` | — | Cierra el diálogo; el botón «Cerrar», Escape y un clic en el fondo hacen lo mismo. Al cerrar se quita la entrada del historial. |
+
 ### `js/plusa-footer.js`
 
 Copia literal del componente de Plusa (fuente única: `plusa.es/assets/js/plusa-footer.js`); no se edita aquí, se actualiza copiándolo de nuevo. Define el elemento `<plusa-footer>` (módulo ES, sin objeto global) y lleva los comentarios del original.
@@ -1469,6 +1482,7 @@ Objetos globales y lo que exponen (lo que devuelve el módulo).
 | `GPCountry` | `country.js` | `code`, `lang`, `config`, `countries`, `fuels`, `locale`, `uiLocale`, `t`, `tr`, `missing`, `applyTranslations`, `fuelLabel`, `fuelShort`, `fuelUnit`, `fuelColor`, `fillFuelSelect`, `weeklyHours`, `countryName`, `label`, `apiQuery`, `liteUrl`, `liteUrlFor`, `storageKey`, `stationKey`, `setLang`, `setCountry`, `formatNumber` |
 | `GPHistory` | `history.js` | `open` |
 | `GPFeedback` | `feedback.js` | `build` |
+| `GPPrivacy` | `privacy.js` | `open`, `close` |
 
 ### Eventos entre módulos (`document`)
 
