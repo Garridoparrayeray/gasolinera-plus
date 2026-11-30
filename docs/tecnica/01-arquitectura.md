@@ -106,6 +106,7 @@ Todo lo que se guarda en `localStorage` o en el almacén de la app usa `GPCountr
 | `tests/` | Pruebas de PHP, de JavaScript y de la interfaz |
 | `vendor/` | Librerías de terceros incluidas tal cual (Leaflet, Chart.js, protomaps…) |
 | `docs/` | Esta documentación |
+| `plusa-shortcuts.json`, `icons/shortcuts/` | Atajos que enseña el lanzador de Plusa (mapa, estadísticas, favoritas, ruta y coche): nombre en cinco idiomas, color de la app y un icono por atajo copiado de la barra de secciones. Las URL son las que ya abren cada vista (`?view=` y `?panel=favorites`, en `handleDeepLink`). El JSON solo se publica en la web (`vercel-build.mjs`); la app nativa no lo lleva |
 | `.github/workflows/` | Procesos automáticos |
 
 ## Cómo se conectan los módulos JS
