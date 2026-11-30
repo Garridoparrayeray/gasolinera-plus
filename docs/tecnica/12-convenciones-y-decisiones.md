@@ -87,6 +87,7 @@ Patrón de «Cargando…»: `GPSectionLoading.track(vista, promesa)`. Cualquier 
 - **Un sitemap no debe incluir páginas de zona sin nombre:** cuatro gasolineras francesas con la provincia vacía generaban `/fr/stations-service/`, que es el índice de zonas; `Seo` las excluye.
 - **La vista previa de una rama usa el grafo `road-graph-test`:** las bases son las mismas releases `data-<país>` que en producción, pero el grafo puede ser de otra versión que el de `road-graph`.
 - **Pull requests y pruebas:** `tests.yml` solo corre en push a `main`, en pull requests y a mano. Una rama sin pull request no pasa pruebas hasta que se abre uno.
+- **Pruebas de interfaz con Edge en Windows:** Edge bloquea a veces `/_vercel/insights/script.js` (`net::ERR_BLOCKED_BY_CLIENT`), y `ui-battery`, `ui-countries-deep` y `ui-fuels-hours` lo cuentan como «carga fallida». Es cosa de Edge: en CI (Chrome en Linux) esa dirección da 404 y la prueba la filtra. El service worker no intercepta `/_vercel/`, así que el error que se ve es el real y no un `net::ERR_FAILED`.
 
 ## Cosas pendientes o mejorables
 
