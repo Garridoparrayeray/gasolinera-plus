@@ -22,6 +22,7 @@ const copies = [
     'style.css',
     'sw.js',
     'manifest.json',
+    'plusa-shortcuts.json',
     'favicon.ico',
     'privacidad.html',
     '.well-known',
