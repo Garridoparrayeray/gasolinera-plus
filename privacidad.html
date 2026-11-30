@@ -12,6 +12,7 @@
     <main class="app-container" style="max-width: 720px;">
         <header>
             <div class="home-link-wrap"><strong><a href="/" style="color:inherit;text-decoration:none">GASOLINERA<span class="plus">+</span></a></strong></div>
+            <a id="back-to-app" class="pill pill--primary back-to-app" href="/">Volver a Gasolinera+</a>
         </header>
         <section class="stats-block" id="legal-panel">
             <h3>Política de privacidad</h3>
@@ -44,5 +45,14 @@
             <p><strong>Tus derechos:</strong> como no guardamos datos personales en ningún servidor, no hay datos tuyos que consultar, rectificar o borrar en nuestros sistemas; todo lo que hay está en tu dispositivo y lo controlas tú. Para cualquier duda: <a href="https://www.yeraygarrido.dev/" target="_blank" rel="noopener noreferrer">yeraygarrido.dev</a>.</p>
         </section>
     </main>
+    <script>
+        document.getElementById('back-to-app').addEventListener('click', function (event) {
+            var fromThisSite = document.referrer.indexOf(window.location.origin + '/') === 0;
+            if (fromThisSite && window.history.length > 1) {
+                event.preventDefault();
+                window.history.back();
+            }
+        });
+    </script>
 </body>
 </html>

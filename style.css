@@ -1861,3 +1861,13 @@ html:not(.desktop) body { flex-wrap: wrap; }
 html:not(.desktop) plusa-footer[placement="web"] { flex: 0 0 100%; align-self: flex-end; max-width: var(--content-max); margin: 0 auto; }
 .desktop plusa-footer[placement="web"] { margin-left: var(--sidebar-w); }
 .desktop #view-about > plusa-footer { column-span: all; }
+
+/* Política de privacidad dentro de la app (js/privacy.js): hoja con su título y «Cerrar» fijos arriba y scroll propio;
+   el texto llega de privacidad.html. En esa página suelta, el botón «Volver a Gasolinera+» de la cabecera. */
+#privacy-panel { max-width: 640px; max-height: 90vh; max-height: 90dvh; padding: 0; overflow-y: auto; overscroll-behavior: contain; }
+.privacy-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.privacy-head h3 { margin: 0; font-family: var(--font-display); }
+.privacy-head .pill { flex-shrink: 0; padding: 10px 16px; font-size: 0.9rem; }
+#privacy-body { padding: 16px 20px 20px; font-size: 0.85rem; line-height: 1.5; }
+#privacy-body p { margin: 0 0 12px; }
+.back-to-app { flex-shrink: 0; padding: 10px 16px; font-size: 0.9rem; }

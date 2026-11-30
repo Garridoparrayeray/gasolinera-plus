@@ -1342,6 +1342,14 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
         <div id="compare-table"></div>
     </dialog>
 
+    <dialog id="privacy-panel" aria-labelledby="privacy-title">
+        <div class="privacy-head">
+            <h3 id="privacy-title">Privacidad</h3>
+            <button id="privacy-close" type="button" class="pill">Cerrar</button>
+        </div>
+        <div id="privacy-body"></div>
+    </dialog>
+
     <p id="toast" hidden></p>
 
     <script defer src="/vendor/leaflet/leaflet.js"></script>
@@ -1359,6 +1367,7 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
     <script defer src="/js/background.js"></script>
     <script defer src="/js/alerts-store.js"></script>
     <script defer src="/js/api.js"></script>
+    <script defer src="/js/privacy.js"></script>
     <script defer src="/js/app.js"></script>
     <script defer src="/js/price-index-core.js"></script>
     <script defer src="/js/price-index.js"></script>
