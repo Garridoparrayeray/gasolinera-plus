@@ -113,4 +113,5 @@ Documentación técnica completa para programadores: [docs/tecnica/](docs/tecnic
     <img src="docs/img/yg-logo-light.svg" alt="YG." width="80" />
   </picture></a><br/>
   Hecho por <a href="https://yeraygarrido.dev">Yeray Garrido</a>
+  Con la ayuda de claude code. No obstante sin comprobación a mano en todo momento.
 </p>
