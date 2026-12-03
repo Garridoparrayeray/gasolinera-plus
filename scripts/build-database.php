@@ -213,8 +213,7 @@ function fetchSnapshot(string $url): array
     $body = Http::get($url, 60);
     $data = json_decode($body, true);
     if (!is_array($data) || !isset($data['ListaEESSPrecio']) || !is_array($data['ListaEESSPrecio'])) {
-        fwrite(STDERR, "Error: respuesta inesperada de $url (no es el JSON de precios esperado)\n");
-        exit(1);
+        throw new \RuntimeException("respuesta inesperada de $url (no es el JSON de precios esperado)");
     }
     $fecha = '';
     if (isset($data['Fecha'])) {
@@ -279,13 +278,18 @@ function fetchCountrySnapshot(?string $source, string $country, \PDO $pdo): arra
         return fetchPortugal($pdo);
     }
     if ($country === 'fr') {
-        return fetchFrance();
+        return fetchFrance($pdo);
     }
     if ($country === 'it') {
         return fetchItaly();
     }
     if ($source === null) {
-        return fetchSnapshotFirst([SOURCE_CURRENT, SOURCE_CURRENT_LEGACY]);
+        try {
+            return fetchSnapshotFirst([SOURCE_CURRENT, SOURCE_CURRENT_LEGACY]);
+        } catch (\RuntimeException $e) {
+            fwrite(STDERR, "Aviso: el REST del Ministerio no responde ({$e->getMessage()}); plan C: XLS del Geoportal.\n");
+            return fetchSpainXls($pdo, $e);
+        }
     }
     return fetchLocalOrRemote($source);
 }
@@ -307,6 +311,7 @@ function runDaily(\PDO $pdo, ?string $source, string $country, int $minStations)
     $stmt = $pdo->prepare('INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
     $stmt->execute(['last_snapshot_date', $fechaIso]);
     $stmt->execute(['source_updated_at', $snapshot['fecha']]);
+    $stmt->execute(['source_via', $snapshot['via'] ?? 'principal']);
 
     updateNationalPriceHistory($pdo, $fechaIso);
     pruneOldPriceHistory($pdo, $fechaIso);
