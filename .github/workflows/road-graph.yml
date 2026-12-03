@@ -31,11 +31,11 @@ jobs:
       - name: Download OpenStreetMap extracts (Geofabrik)
         run: |
           mkdir -p "$RUNNER_TEMP/osm"
-          curl -sSfL -o "$RUNNER_TEMP/osm/spain.osm.pbf" https://download.geofabrik.de/europe/spain-latest.osm.pbf
-          curl -sSfL -o "$RUNNER_TEMP/osm/canarias.osm.pbf" https://download.geofabrik.de/africa/canary-islands-latest.osm.pbf
-          curl -sSfL -o "$RUNNER_TEMP/osm/portugal.osm.pbf" https://download.geofabrik.de/europe/portugal-latest.osm.pbf
-          curl -sSfL -o "$RUNNER_TEMP/osm/france.osm.pbf" https://download.geofabrik.de/europe/france-latest.osm.pbf
-          curl -sSfL -o "$RUNNER_TEMP/osm/italy.osm.pbf" https://download.geofabrik.de/europe/italy-latest.osm.pbf
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 15 --connect-timeout 30 --speed-limit 200000 --speed-time 180 -C - -o "$RUNNER_TEMP/osm/spain.osm.pbf" https://download.geofabrik.de/europe/spain-latest.osm.pbf
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 15 --connect-timeout 30 --speed-limit 200000 --speed-time 180 -C - -o "$RUNNER_TEMP/osm/canarias.osm.pbf" https://download.geofabrik.de/africa/canary-islands-latest.osm.pbf
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 15 --connect-timeout 30 --speed-limit 200000 --speed-time 180 -C - -o "$RUNNER_TEMP/osm/portugal.osm.pbf" https://download.geofabrik.de/europe/portugal-latest.osm.pbf
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 15 --connect-timeout 30 --speed-limit 200000 --speed-time 180 -C - -o "$RUNNER_TEMP/osm/france.osm.pbf" https://download.geofabrik.de/europe/france-latest.osm.pbf
+          curl -sSfL --retry 5 --retry-all-errors --retry-delay 15 --connect-timeout 30 --speed-limit 200000 --speed-time 180 -C - -o "$RUNNER_TEMP/osm/italy.osm.pbf" https://download.geofabrik.de/europe/italy-latest.osm.pbf
           ls -la "$RUNNER_TEMP/osm"
 
       - name: Build road graph and places
