@@ -533,6 +533,39 @@ const GPRoute = (() => {
         return `hsl(${120 - ratio * 120}, 70%, 42%)`;
     }
 
+    const MAX_LISTED = 150;
+    const SPREAD_BUCKETS = 30;
+
+    // En rutas largas hay más gasolineras de las que caben en la lista. Si se quedaran solo las más baratas
+    // de toda la ruta, un país caro (o un tramo caro) quedaría sin ninguna. Se reparte el cupo por tramos del
+    // recorrido y en cada uno entran las más baratas.
+    function spreadAlongRoute(entries, limit) {
+        if (entries.length <= limit) {
+            return entries;
+        }
+        let farthest = 0;
+        for (const entry of entries) {
+            if (entry.alongKm > farthest) {
+                farthest = entry.alongKm;
+            }
+        }
+        const size = (farthest + 1) / SPREAD_BUCKETS;
+        const perBucket = Math.ceil(limit / SPREAD_BUCKETS);
+        const buckets = [];
+        for (let i = 0; i < SPREAD_BUCKETS; i++) {
+            buckets.push([]);
+        }
+        for (const entry of entries) {
+            buckets[Math.min(SPREAD_BUCKETS - 1, Math.floor(entry.alongKm / size))].push(entry);
+        }
+        const picked = [];
+        for (const bucket of buckets) {
+            bucket.sort((a, b) => a.price - b.price);
+            picked.push(...bucket.slice(0, perBucket));
+        }
+        return picked;
+    }
+
     function renderStations() {
         const fuel = el.filterFuel.value;
         const unit = AlertsStore.unitFor(fuel);
@@ -552,7 +585,13 @@ const GPRoute = (() => {
         const prices = list.map((c) => c.price);
         const min = Math.min(...prices);
         const max = Math.max(...prices);
-        for (const entry of list.slice(0, 150)) {
+        const shown = spreadAlongRoute(list, MAX_LISTED);
+        if (el.sort.value === 'price') {
+            shown.sort((a, b) => a.price - b.price);
+        } else {
+            shown.sort((a, b) => a.alongKm - b.alongKm);
+        }
+        for (const entry of shown) {
             const { station } = entry;
             const li = document.createElement('li');
             li.className = 'route-station';
