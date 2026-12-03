@@ -1,0 +1,6 @@
+{
+  "es": { "name": "Español", "locale": "es-ES" },
+  "pt": { "name": "Português", "locale": "pt-PT" },
+  "fr": { "name": "Français", "locale": "fr-FR" },
+  "it": { "name": "Italiano", "locale": "it-IT" }
+}

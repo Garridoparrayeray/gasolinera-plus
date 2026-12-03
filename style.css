@@ -165,7 +165,7 @@ header {
 .country-card__text > span { font-size: 0.78rem; color: var(--lockup-subtitle); }
 .country-card__place { margin-left: 4px; color: var(--highlight); font-size: 0.6rem; font-weight: 700; letter-spacing: 1.5px; }
 .switcher-langs {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
     margin-top: 6px; padding: 12px 10px 4px; border-top: 1px solid #2E2E2E;
     font-size: 0.8rem; color: var(--lockup-subtitle);
 }

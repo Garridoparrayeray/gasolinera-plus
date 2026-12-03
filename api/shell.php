@@ -237,14 +237,16 @@ function headlineDelta(array $headline, string $fuel): string
 <?php
 $gpJsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP;
 $gpConfigDir = __DIR__ . '/../config/';
+$gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.json'), true);
 $gpI18n = array();
-foreach (array('es', 'pt', 'fr') as $gpLang) {
+foreach (array_keys($gpLanguages) as $gpLang) {
     $gpI18n[$gpLang] = json_decode((string)file_get_contents($gpConfigDir . 'i18n/' . $gpLang . '.json'), true);
 }
 ?>
     <script>
         window.GP_COUNTRIES = <?= json_encode(json_decode((string)file_get_contents($gpConfigDir . 'countries.json'), true), $gpJsonFlags) ?>;
         window.GP_FUELS = <?= json_encode(json_decode((string)file_get_contents($gpConfigDir . 'fuels.json'), true), $gpJsonFlags) ?>;
+        window.GP_LANGUAGES = <?= json_encode($gpLanguages, $gpJsonFlags) ?>;
         window.GP_I18N = <?= json_encode($gpI18n, $gpJsonFlags) ?>;
     </script>
 <?php if (!$isNative): ?>
@@ -298,9 +300,9 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
 <?php endforeach; ?>
                     <div class="switcher-langs">
                         <span data-i18n="switcher.lang">Idioma</span>
-                        <button type="button" data-lang="es" lang="es">Español</button>
-                        <button type="button" data-lang="pt" lang="pt">Português</button>
-                        <button type="button" data-lang="fr" lang="fr">Français</button>
+<?php foreach ($gpLanguages as $gpLangCode => $gpLanguage): ?>
+                        <button type="button" data-lang="<?= $gpLangCode ?>" lang="<?= $gpLangCode ?>"><?= htmlspecialchars($gpLanguage['name']) ?></button>
+<?php endforeach; ?>
                     </div>
                 </nav>
             </div>

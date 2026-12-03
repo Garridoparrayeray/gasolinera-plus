@@ -1,7 +1,8 @@
 const GPCountry = (() => {
     const COUNTRY_KEY = 'gasolinera_pais';
     const LANG_KEY = 'gasolinera_idioma';
-    const LANGS = ['es', 'pt', 'fr'];
+    const LANGUAGES = window.GP_LANGUAGES;
+    const LANGS = Object.keys(LANGUAGES);
     const countries = window.GP_COUNTRIES;
     const dictionaries = window.GP_I18N;
     const fuels = window.GP_FUELS;
@@ -86,8 +87,7 @@ const GPCountry = (() => {
         document.documentElement.setAttribute('lang', lang);
     }
 
-    const UI_LOCALES = { es: 'es-ES', pt: 'pt-PT', fr: 'fr-FR' };
-    const uiLocale = UI_LOCALES[lang];
+    const uiLocale = LANGUAGES[lang].locale;
     let texts = {};
     if (dictionaries[lang].texts) {
         texts = dictionaries[lang].texts;
@@ -433,6 +433,7 @@ const GPCountry = (() => {
         es: { to: ' a ', and: ' y ', h24: '24 horas', closed: 'cerrado', every: 'Todos los días', days: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'] },
         pt: { to: ' a ', and: ' e ', h24: '24 horas', closed: 'fechado', every: 'Todos os dias', days: ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo'] },
         fr: { to: ' au ', and: ' et ', h24: '24 h/24', closed: 'fermé', every: 'Tous les jours', days: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'] },
+        it: { to: ' alle ', and: ' e ', h24: 'h24', closed: 'chiuso', every: 'Tutti i giorni', days: ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'] },
     };
 
     function pad(value) {

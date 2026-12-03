@@ -3,7 +3,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / 'tools' / 'i18n'
-LANGS = ('es', 'pt', 'fr')
+LANGS = tuple(json.loads((ROOT / 'config' / 'languages.json').read_text(encoding='utf-8')))
+OTHERS = LANGS[1:]
 
 
 def rows(name, columns):
@@ -16,9 +17,9 @@ def rows(name, columns):
     return out
 
 
-seo = {key: dict(zip(LANGS, values)) for key, *values in rows('seo.tsv', 4)}
-texts = {source: {'pt': pt, 'fr': fr} for source, pt, fr in rows('texts.tsv', 3)}
-patterns = {source: {'pt': pt, 'fr': fr} for source, pt, fr in rows('patterns.tsv', 3)}
+seo = {key: dict(zip(LANGS, values)) for key, *values in rows('seo.tsv', len(LANGS) + 1)}
+texts = {source: dict(zip(OTHERS, values)) for source, *values in rows('texts.tsv', len(LANGS))}
+patterns = {source: dict(zip(OTHERS, values)) for source, *values in rows('patterns.tsv', len(LANGS))}
 
 for lang in LANGS:
     path = ROOT / 'config' / 'i18n' / (lang + '.json')

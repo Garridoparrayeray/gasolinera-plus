@@ -23,7 +23,7 @@ Gasolinera+ muestra los precios oficiales de **España, Portugal y Francia** (ve
 | Histórico oficial de precios | 400 días | 400 días | 400 días |
 
 - **Cambiar de país o de idioma.** Se toca el logo y aparece el selector. El país y el idioma son independientes: se puede ver Portugal en español. La app recuerda la última elección y cada país guarda sus propias favoritas, comparador, carburante elegido y copia de precios sin conexión.
-- **Idiomas.** Toda la app (menús, avisos, resumen, ficha, horarios) está en español, portugués y francés. Los avisos de bajada de precio llegan en el idioma de la app.
+- **Idiomas.** Toda la app (menús, avisos, resumen, ficha, horarios) está en español, portugués, francés e italiano. Los avisos de bajada de precio llegan en el idioma de la app.
 - **Coche.** El coche puede usar cualquier carburante de los tres países, para viajar con él sin cambiar su configuración.
 - **Si estás fuera del país elegido.** La app no busca «cerca de ti»: enseña las gasolineras más baratas de ese país y lo avisa.
 - **Garaje.** Cada repostaje se compara con la media oficial de su país.
