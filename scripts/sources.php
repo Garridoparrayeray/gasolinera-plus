@@ -11,6 +11,8 @@ const SOURCE_FR = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datase
 const SOURCE_FR_FIELDS = 'id,latitude,longitude,cp,ville,adresse,pop,departement,code_departement,region,code_region,horaires,horaires_automate_24_24,prix';
 const SOURCE_MAX_PRICE_AGE_DAYS = 10;
 
+require_once __DIR__ . '/source-italy.php';
+
 function countriesConfig(): array
 {
     return json_decode((string)file_get_contents(__DIR__ . '/../config/countries.json'), true);

@@ -53,7 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for C in es pt fr; do
+          for C in $(python3 -c "import json; print(' '.join(json.load(open('config/countries.json'))))"); do
             DB=$(python3 -c "import json; print(json.load(open('config/countries.json'))['$C']['db'])")
             LITE=$(python3 -c "import json; print(json.load(open('config/countries.json'))['$C']['lite'])")
             mkdir -p "$RUNNER_TEMP/$C"

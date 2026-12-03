@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        country: [es, pt, fr]
+        country: [es, pt, fr, it]
     env:
       C: ${{ matrix.country }}
       GH_TOKEN: ${{ github.token }}
@@ -173,7 +173,7 @@ jobs:
       - name: Download the latest good data of each country
         if: steps.check.outputs.deploy == 'true'
         run: |
-          for C in es pt fr; do
+          for C in $(python3 -c "import json; print(' '.join(json.load(open('config/countries.json'))))"); do
             DB=$(python3 -c "import json; print(json.load(open('config/countries.json'))['$C']['db'])")
             LITE=$(python3 -c "import json; print(json.load(open('config/countries.json'))['$C']['lite'])")
             mkdir -p "$RUNNER_TEMP/$C"
@@ -190,7 +190,7 @@ jobs:
 
       - name: Slim the databases to fit in the function
         if: steps.check.outputs.deploy == 'true'
-        run: python3 scripts/slim-database.py data/gasolinera.sqlite data/gasolinera-pt.sqlite data/gasolinera-fr.sqlite
+        run: python3 scripts/slim-database.py data/gasolinera.sqlite data/gasolinera-pt.sqlite data/gasolinera-fr.sqlite data/gasolinera-it.sqlite
 
       - name: Warn about old data
         if: steps.check.outputs.deploy == 'true'
@@ -245,7 +245,7 @@ jobs:
         if: steps.check.outputs.deploy == 'true' && !inputs.preview && github.ref == 'refs/heads/main'
         run: |
           FAILED=0
-          for P in "/api/stats/national" "/api/stations/near?lat=43.33&lon=-3.0&radius=5&fuel=gasolina_95_e5" "/api/stats/national?pais=pt" "/api/stats/national?pais=fr" "/" "/gasolineras"; do
+          for P in "/api/stats/national" "/api/stations/near?lat=43.33&lon=-3.0&radius=5&fuel=gasolina_95_e5" "/api/stats/national?pais=pt" "/api/stats/national?pais=fr" "/api/stats/national?pais=it" "/" "/gasolineras"; do
             CODE=000
             for TRY in 1 2 3; do
               CODE=$(curl -sL -o /tmp/answer.txt -w '%{http_code}' "https://gasolineraplus.app$P" || true)

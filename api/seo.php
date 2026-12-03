@@ -23,7 +23,7 @@ $path = rtrim(urldecode($path), '/');
 if ($path === '') {
     $path = '/';
 }
-if (preg_match('#^/(pt|fr)(/.*)?$#', $path, $prefixMatch)) {
+if (preg_match('#^/(' . Country::pattern() . ')(/.*)?$#', $path, $prefixMatch)) {
     $_GET['pais'] = $prefixMatch[1];
     $path = '/';
     if (isset($prefixMatch[2])) {
@@ -81,7 +81,7 @@ ul.cols li{padding:3px 0;break-inside:avoid}
 function seoAlternates(callable $suffix): string
 {
     $html = '';
-    foreach (Country::withData() as $code) {
+    foreach (Country::withSeo() as $code) {
         $profile = Seo::profile($code);
         $url = Seo::siteUrl() . Country::prefix($code) . $suffix($code);
         $html .= '<link rel="alternate" hreflang="' . $profile['lang'] . '-' . $profile['iso'] . '" href="' . Seo::escape($url) . '">';
@@ -95,7 +95,7 @@ function seoAlternates(callable $suffix): string
 function seoCountryNav(): string
 {
     $links = '';
-    foreach (Country::withData() as $code) {
+    foreach (Country::withSeo() as $code) {
         if ($code === Country::code()) {
             continue;
         }
@@ -776,7 +776,7 @@ function seoAreaPage(\PDO $pdo, string $provinceSlug, string $municipalitySlug):
 {
     $provinces = Seo::provinces($pdo);
     if (!isset($provinces[$provinceSlug])) {
-        foreach (Country::withData() as $altCountry) {
+        foreach (Country::withSeo() as $altCountry) {
             if ($altCountry === Country::code()) {
                 continue;
             }
@@ -977,7 +977,7 @@ function seoSitemapIndex(): void
     header('Content-Type: application/xml; charset=utf-8');
     seoCache(21600);
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    foreach (Country::withData() as $code) {
+    foreach (Country::withSeo() as $code) {
         echo '<sitemap><loc>' . Seo::escape($base . '/sitemap-' . $code . '.xml') . '</loc><lastmod>' . date('Y-m-d') . '</lastmod></sitemap>' . "\n";
     }
     echo '</sitemapindex>' . "\n";
@@ -1037,7 +1037,7 @@ function seoLlms(): void
     echo "> Precios de gasolina y diésel de las gasolineras de España, Portugal y Francia, actualizados cada día con los datos oficiales de cada país.\n\n";
     echo "Gasolinera+ permite ver la gasolinera más barata cerca de ti, comparar precios por provincia y municipio, calcular rutas entre los tres países con paradas de repostaje y llevar el gasto y el consumo de tu coche. La web es gratuita y no requiere cuenta. Está en español, portugués y francés.\n\n";
     echo "Mapa de sitio general: " . $base . "/sitemap.xml\n\n";
-    foreach (Country::withData() as $code) {
+    foreach (Country::withSeo() as $code) {
         $country = Country::all()[$code];
         $profile = Seo::profile($code);
         $prefix = Country::prefix($code);
@@ -1075,10 +1075,10 @@ if ($path === '/llms.txt') {
     exit;
 }
 $isCountrySitemap = false;
-if (preg_match('#^/sitemap-(es|pt|fr)\.xml$#', $path, $sitemapMatch)) {
+if (preg_match('#^/sitemap-(' . implode('|', array_map('preg_quote', array_keys(Country::all()))) . ')\.xml$#', $path, $sitemapMatch)) {
     $isCountrySitemap = true;
     $_GET['pais'] = $sitemapMatch[1];
-    if (!Country::hasData()) {
+    if (!Country::hasData() || !in_array($sitemapMatch[1], Country::withSeo(), true)) {
         seoNotFound();
         exit;
     }

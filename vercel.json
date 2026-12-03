@@ -193,7 +193,7 @@
       "destination": "/api/seo.php"
     },
     {
-      "source": "/sitemap-(es|pt|fr).xml",
+      "source": "/sitemap-(es|pt|fr|it).xml",
       "destination": "/api/seo.php"
     },
     {
@@ -213,15 +213,15 @@
       "destination": "/api/seo.php"
     },
     {
-      "source": "/(pt|fr)/stations/(.*)",
+      "source": "/(pt|fr|it)/stations/(.*)",
       "destination": "/api/shell.php"
     },
     {
-      "source": "/(pt|fr)",
+      "source": "/(pt|fr|it)",
       "destination": "/api/shell.php"
     },
     {
-      "source": "/(pt|fr)/",
+      "source": "/(pt|fr|it)/",
       "destination": "/api/shell.php"
     },
     {

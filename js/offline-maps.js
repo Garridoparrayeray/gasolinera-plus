@@ -252,7 +252,7 @@ const GPMaps = (() => {
         const list = document.getElementById('offline-maps-list');
         const note = document.getElementById('offline-maps-note');
 
-        const COUNTRY_NAMES = { es: 'España', pt: 'Portugal', fr: 'Francia' };
+        const COUNTRY_NAMES = Object.fromEntries(Object.entries(window.GP_COUNTRIES).map(([code, country]) => [code, country.name.es]));
 
         function say(text) {
             note.textContent = text;

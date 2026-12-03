@@ -237,7 +237,7 @@ const GarageStore = (() => {
     }
 
     function refuelCountry(value) {
-        if (value === 'pt' || value === 'fr') {
+        if (typeof value === 'string' && ((typeof window !== 'undefined' && window.GP_COUNTRIES && window.GP_COUNTRIES[value]) || ['pt', 'fr', 'it'].includes(value))) {
             return value;
         }
         return 'es';

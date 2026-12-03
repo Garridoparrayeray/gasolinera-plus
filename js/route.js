@@ -72,7 +72,7 @@ const GPRoute = (() => {
         return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
     }
 
-    const COUNTRY_NAMES = { es: 'España', pt: 'Portugal', fr: 'Francia' };
+    const COUNTRY_NAMES = Object.fromEntries(Object.entries(window.GP_COUNTRIES).map(([code, country]) => [code, country.name.es]));
 
     function setStatus(text) {
         el.status.textContent = text;

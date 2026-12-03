@@ -33,7 +33,7 @@ if (!$isNative) {
         $reportMonths = \Services\Seo::archiveMonths($pdo);
         $headline = \Services\Seo::nationalHeadline($pdo);
 
-        if (preg_match('#^/(?:(?:pt|fr)/)?stations/([^/]+)/?$#', $path, $matches)) {
+        if (preg_match('#^/(?:(?:' . \Core\Country::pattern() . ')/)?stations/([^/]+)/?$#', $path, $matches)) {
             $ideess = urldecode($matches[1]);
             $stmt = $pdo->prepare('SELECT * FROM stations WHERE ideess = ?');
             $stmt->execute([$ideess]);
@@ -89,7 +89,7 @@ if (!$isNative) {
                 http_response_code(404);
                 $robotsContent = 'noindex, follow';
             }
-        } elseif (preg_match('#^(/(pt|fr))?/?$#', (string)$path)) {
+        } elseif (preg_match('#^(/(' . \Core\Country::pattern() . '))?/?$#', (string)$path)) {
             foreach (\Core\Country::withData() as $altCode) {
                 $altProfile = \Services\Seo::profile($altCode);
                 $altUrl = $siteUrl . \Core\Country::prefix($altCode) . '/';
@@ -282,7 +282,8 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
                     <svg class="lockup-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
                 <nav id="country-switcher" aria-label="Elegir país" data-i18n-attr="aria-label:switcher.label">
-                    <a class="country-card" data-country="es" href="/?pais=es">
+                    <?php foreach (\Core\Country::all() as $gpCode => $gpCountry): ?>
+                    <a class="country-card" data-country="<?= $gpCode ?>" href="/?pais=<?= $gpCode ?>">
                         <span class="country-card__logo"><svg class="logo-gasolinera" aria-hidden="true" viewBox="0 0 512 512">
                         <rect width="512" height="512" rx="116" fill="#FF7A1A"/>
                         <g transform="translate(112,112) scale(4.5)">
@@ -290,34 +291,11 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
                         </g>
                     </svg></span>
                         <span class="country-card__text">
-                            <strong>GASOLINERA<span class="plus">+</span></strong>
-                            <span data-i18n="switcher.es">Precios de gasolineras en España</span>
+                            <strong>GASOLINERA<span class="plus">+</span><?php if ($gpCode !== \Core\Country::DEFAULT): ?> <span class="country-card__place"><?= htmlspecialchars(mb_strtoupper($gpCountry['native'])) ?></span><?php endif; ?></strong>
+                            <span data-i18n="switcher.<?= $gpCode ?>"><?= htmlspecialchars('Precios de gasolineras en ' . $gpCountry['name']['es']) ?></span>
                         </span>
                     </a>
-                    <a class="country-card" data-country="pt" href="/?pais=pt">
-                        <span class="country-card__logo"><svg class="logo-gasolinera" aria-hidden="true" viewBox="0 0 512 512">
-                        <rect width="512" height="512" rx="116" fill="#FF7A1A"/>
-                        <g transform="translate(112,112) scale(4.5)">
-                            <path d="M32 3c1.6 11.6 10.4 16.2 15.6 24.6 5.6 9.1 2.4 22.3-7.3 27.7-2.7 1.6-5.5 2.3-8.3 2.4 5.5-4.6 7.1-11 3.7-16.3-2.1-3.2-5.6-5.1-5.8-10-3.3 3.3-4.6 7.3-3.9 11.5-4.4-2.7-6.4-6.9-6.5-11.8-4.2 4.6-5.6 10-4.2 15.9C10.8 41.5 10.2 33.8 13.5 26.5 17.4 18 30 14.7 32 3z" fill="#111111"/>
-                        </g>
-                    </svg></span>
-                        <span class="country-card__text">
-                            <strong>GASOLINERA<span class="plus">+</span> <span class="country-card__place">PORTUGAL</span></strong>
-                            <span data-i18n="switcher.pt">Precios de gasolineras en Portugal</span>
-                        </span>
-                    </a>
-                    <a class="country-card" data-country="fr" href="/?pais=fr">
-                        <span class="country-card__logo"><svg class="logo-gasolinera" aria-hidden="true" viewBox="0 0 512 512">
-                        <rect width="512" height="512" rx="116" fill="#FF7A1A"/>
-                        <g transform="translate(112,112) scale(4.5)">
-                            <path d="M32 3c1.6 11.6 10.4 16.2 15.6 24.6 5.6 9.1 2.4 22.3-7.3 27.7-2.7 1.6-5.5 2.3-8.3 2.4 5.5-4.6 7.1-11 3.7-16.3-2.1-3.2-5.6-5.1-5.8-10-3.3 3.3-4.6 7.3-3.9 11.5-4.4-2.7-6.4-6.9-6.5-11.8-4.2 4.6-5.6 10-4.2 15.9C10.8 41.5 10.2 33.8 13.5 26.5 17.4 18 30 14.7 32 3z" fill="#111111"/>
-                        </g>
-                    </svg></span>
-                        <span class="country-card__text">
-                            <strong>GASOLINERA<span class="plus">+</span> <span class="country-card__place">FRANCE</span></strong>
-                            <span data-i18n="switcher.fr">Precios de gasolineras en Francia</span>
-                        </span>
-                    </a>
+<?php endforeach; ?>
                     <div class="switcher-langs">
                         <span data-i18n="switcher.lang">Idioma</span>
                         <button type="button" data-lang="es" lang="es">Español</button>
