@@ -580,6 +580,7 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
                         <div><small>Gasolineras en ruta</small><strong id="route-count">—</strong></div>
                     </div>
                     <p id="route-toll" class="garage-note" hidden>La ruta incluye tramos de peaje.</p>
+                    <p id="route-border" class="garage-note" hidden></p>
                     <div class="garage-actions">
                         <button id="route-navigate" type="button" class="pill pill--primary">Iniciar en Google Maps</button>
                         <button id="route-clear-stop" type="button" class="pill" hidden>Quitar la parada</button>

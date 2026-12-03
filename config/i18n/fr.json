@@ -625,7 +625,8 @@
   "el viernes": "vendredi",
   "el sábado": "samedi",
   "el domingo": "dimanche",
-  "Invitar a un café": "Offrir un café"
+  "Invitar a un café": "Offrir un café",
+  "Cruzas la frontera: {0}. Cambian los peajes, los límites de velocidad y los precios del carburante.": "Vous passez la frontière : {0}. Les péages, les limitations de vitesse et les prix du carburant changent."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km pour l'arrêt)",

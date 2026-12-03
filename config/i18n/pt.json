@@ -625,7 +625,8 @@
   "el viernes": "na sexta-feira",
   "el sábado": "no sábado",
   "el domingo": "no domingo",
-  "Invitar a un café": "Convidar para um café"
+  "Invitar a un café": "Convidar para um café",
+  "Cruzas la frontera: {0}. Cambian los peajes, los límites de velocidad y los precios del carburante.": "Atravessas a fronteira: {0}. Mudam as portagens, os limites de velocidade e os preços dos combustíveis."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km pela paragem)",
