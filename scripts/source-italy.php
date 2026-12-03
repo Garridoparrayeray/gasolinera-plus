@@ -130,6 +130,7 @@ function italianLabel(string $brand, string $name, string $town): string
 
 function fetchItaly(): array
 {
+    $osmHours = array_filter(osmData('it')['hours'], fn($hours) => $hours !== 'L-D: 24H');
     $stations = italianCsv(SOURCE_IT_STATIONS);
     $priceRows = italianCsv(SOURCE_IT_PRICES);
 
@@ -196,7 +197,7 @@ function fetchItaly(): array
             'C.P.' => '',
             'Margen' => '',
             'Tipo Venta' => '',
-            'Horario' => '',
+            'Horario' => hoursOrOsm('', $osmHours, (string)$id),
             'Latitud' => (string)$lat,
             'Longitud (WGS84)' => (string)$lon,
             'prices' => array_map(fn($pair) => $pair[1], $prices[$id]),

@@ -60,7 +60,7 @@ jobs:
           echo "DB=$DB" >> "$GITHUB_ENV"
           echo "LITE=$LITE" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/prev"
-          if [ "$C" = "fr" ] || [ "$C" = "pt" ]; then
+          if [ "$C" != "es" ]; then
             gh release download "data-$C" -p "osm-$C.json" -D data --clobber || echo "::notice::Sin datos nuevos de OSM para $C; se usan los del repositorio"
           fi
           gh release download "data-$C" -p "informes-$C.json" -D "$RUNNER_TEMP" || echo "::notice::Sin copia de los informes mensuales de $C todavía"
