@@ -51,7 +51,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: sqlite3, pdo_sqlite, curl, mbstring
+          extensions: sqlite3, pdo_sqlite, curl, mbstring, zip
 
       - name: Download yesterday's database
         run: |
@@ -72,6 +72,19 @@ jobs:
           else
             echo "::notice::No hay base previa de $C; se crea desde cero"
           fi
+
+      - name: Check yesterday's database (restore the last backup if it is damaged)
+        run: |
+          MIN=$(python3 -c "import json; print(json.load(open('config/countries.json'))['$C']['minStations'])")
+          echo "MIN=$MIN" >> "$GITHUB_ENV"
+          if [ -f "$DB" ] && ! python3 scripts/check-database.py "$DB" "$MIN"; then
+            echo "::warning::$C: la base descargada no pasa la comprobación; se restaura la última copia de seguridad"
+            scripts/restore-backup.sh "$C" "$DB" "$RUNNER_TEMP" || echo "::warning::$C: no se pudo restaurar ninguna copia"
+          fi
+
+      - name: "Install xlrd (plan C de España, XLS del Geoportal)"
+        if: matrix.country == 'es'
+        run: pip install --quiet xlrd || echo "::warning::No se pudo instalar xlrd; sin él no funciona el plan C de España"
 
       - name: Skip if the published snapshot is recent
         id: check
@@ -104,7 +117,14 @@ jobs:
 
       - name: Import and check today's prices
         if: steps.check.outputs.skip != 'true'
-        run: php scripts/build-database.php --mode=daily --country="$C"
+        run: |
+          php scripts/build-database.php --mode=daily --country="$C"
+          python3 scripts/check-database.py "$DB" "$MIN"
+          VIA=$(python3 -c "import sqlite3; r = sqlite3.connect('$DB').execute(\"SELECT value FROM meta WHERE key = 'source_via'\").fetchone(); print(r[0] if r else 'principal')")
+          echo "$C · origen de los datos: $VIA"
+          if [ "$VIA" != "principal" ]; then
+            echo "::warning::$C: hoy los precios vienen del respaldo ($VIA), no de la fuente principal"
+          fi
 
       - name: Save the monthly report snapshot
         if: steps.check.outputs.skip != 'true'
@@ -132,6 +152,22 @@ jobs:
             gh release upload "data-$C" "$RUNNER_TEMP/informes-$C.json" --clobber
           fi
           echo "published" > "$RUNNER_TEMP/published.txt"
+
+      - name: Keep a dated backup of the database
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          # Una copia por día (la última del día) y se guardan las 14 más recientes. Nunca bloquea la publicación.
+          BK="gasolinera-$C-$(date -u +%F).sqlite.gz"
+          cp "$RUNNER_TEMP/gasolinera-$C.sqlite.gz" "$RUNNER_TEMP/$BK"
+          if ! gh release view "backup-$C" > /dev/null 2>&1; then
+            gh release create "backup-$C" --target "$GITHUB_SHA" --latest=false \
+              --title "Copias de seguridad ($C)" \
+              --notes "Una copia por día de la base de datos de '$C' (las 14 más recientes). La usa el workflow Rebuild schedule data si la base publicada está dañada."
+          fi
+          gh release upload "backup-$C" "$RUNNER_TEMP/$BK" --clobber
+          gh release view "backup-$C" --json assets --jq '[.assets[].name | select(endswith(".sqlite.gz"))] | sort | reverse | .[14:] | .[]' \
+            | while read -r OLD; do gh release delete-asset "backup-$C" "$OLD" -y; done
 
       - name: Mark as published
         if: steps.check.outputs.skip != 'true'
@@ -181,6 +217,13 @@ jobs:
               gunzip -c "$RUNNER_TEMP/$C/gasolinera-$C.sqlite.gz" > "$DB"
               cp "$RUNNER_TEMP/$C/$(basename "$LITE")" "$LITE"
               echo "$C: datos de la release"
+              MIN=$(python3 -c "import json; print(json.load(open('config/countries.json'))['$C']['minStations'])")
+              if ! python3 scripts/check-database.py "$DB" "$MIN"; then
+                echo "::warning::$C: la base de la release no pasa la comprobación; se restaura la última copia de seguridad"
+                if scripts/restore-backup.sh "$C" "$DB" "$RUNNER_TEMP"; then
+                  php scripts/build-database.php --mode=lite --country="$C"
+                fi
+              fi
             elif [ -f "$DB" ]; then
               echo "::warning::$C: no hay release; se despliega la base del repositorio"
             else

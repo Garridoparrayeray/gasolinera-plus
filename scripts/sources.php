@@ -8,8 +8,10 @@ const SOURCE_PT = 'https://precoscombustiveis.dgeg.gov.pt/api/PrecoComb/Pesquisa
 const SOURCE_PT_STATION = 'https://precoscombustiveis.dgeg.gov.pt/api/PrecoComb/GetDadosPosto?id=%s';
 const PT_HOURS_REFRESH_DAYS = 7;
 const SOURCE_FR = 'https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/exports/json';
+const SOURCE_FR_XML = 'https://donnees.roulez-eco.fr/opendata/instantane';
 const SOURCE_FR_FIELDS = 'id,latitude,longitude,cp,ville,adresse,pop,departement,code_departement,region,code_region,horaires,horaires_automate_24_24,prix';
 const SOURCE_MAX_PRICE_AGE_DAYS = 10;
+const SOURCE_ES_XLS = 'https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls';
 
 function countriesConfig(): array
 {
@@ -40,6 +42,37 @@ function httpGetWithRetries(string $url, int $timeout): string
         }
     }
     throw $lastError;
+}
+
+/**
+ * Plan C de España: el XLS del Geoportal, que no trae identificadores. Los recupera scripts/xls-to-snapshot.py
+ * emparejando con la base de datos anterior. Si tampoco hay XLS (o no hay Python con xlrd), se vuelve a lanzar
+ * el error del REST: la base de ayer se queda como está y la publicación no se hace.
+ */
+function fetchSpainXls(\PDO $pdo, \Throwable $restError): array
+{
+    $xls = tempnam(sys_get_temp_dir(), 'gp-xls-');
+    $json = tempnam(sys_get_temp_dir(), 'gp-json-');
+    try {
+        file_put_contents($xls, httpGetWithRetries(SOURCE_ES_XLS, 180));
+        $dbPath = (string)$pdo->query('PRAGMA database_list')->fetch(\PDO::FETCH_ASSOC)['file'];
+        $command = 'python3 ' . escapeshellarg(__DIR__ . '/xls-to-snapshot.py') . ' ' . escapeshellarg($xls) . ' ' . escapeshellarg($dbPath) . ' ' . escapeshellarg($json) . ' 2>&1';
+        exec($command, $output, $status);
+        echo implode("\n", $output) . "\n";
+        if ($status !== 0) {
+            throw new \RuntimeException('no se pudo convertir el XLS (¿falta python3 con xlrd?)');
+        }
+        $data = json_decode((string)file_get_contents($json), true);
+        if (!is_array($data) || empty($data['ListaEESSPrecio'])) {
+            throw new \RuntimeException('el XLS convertido no trae gasolineras');
+        }
+        return ['fecha' => (string)$data['Fecha'], 'estaciones' => $data['ListaEESSPrecio'], 'via' => 'xls'];
+    } catch (\Throwable $e) {
+        throw new \RuntimeException('REST: ' . $restError->getMessage() . ' | XLS: ' . $e->getMessage());
+    } finally {
+        @unlink($xls);
+        @unlink($json);
+    }
 }
 
 function snapshotNow(): string
@@ -399,15 +432,118 @@ function hoursOrOsm(string $official, array $osmHours, string $id): string
     return '';
 }
 
-function fetchFrance(): array
+/**
+ * Respaldo de Francia: el mismo flujo instantáneo oficial en XML (donnees.roulez-eco.fr). Se convierte a los
+ * registros del dataset principal para usar el mismo código. El XML no trae los nombres de departamento y región:
+ * se toman de la base de datos anterior (por identificador) o, si es una gasolinera nueva, de otra del mismo departamento.
+ */
+function fetchFranceXmlRecords(?\PDO $pdo): array
+{
+    $zip = httpGetWithRetries(SOURCE_FR_XML, 180);
+    $path = tempnam(sys_get_temp_dir(), 'gp-fr-');
+    file_put_contents($path, $zip);
+    try {
+        $xml = '';
+        if (class_exists('ZipArchive')) {
+            $archive = new \ZipArchive();
+            if ($archive->open($path) === true) {
+                $xml = (string)$archive->getFromIndex(0);
+                $archive->close();
+            }
+        } else {
+            $xml = (string)shell_exec('unzip -p ' . escapeshellarg($path) . ' 2>/dev/null');
+        }
+    } finally {
+        @unlink($path);
+    }
+    if ($xml === '') {
+        throw new \RuntimeException('el zip de roulez-eco no se pudo abrir');
+    }
+    $known = [];
+    $byDepartment = [];
+    if ($pdo !== null) {
+        foreach ($pdo->query('SELECT ideess, provincia, provincia_id, ccaa_id FROM stations') as $row) {
+            $known[$row['ideess']] = $row;
+            $byDepartment[$row['provincia_id']] = $row;
+        }
+    }
+    return frenchRecordsFromXml($xml, $known, $byDepartment);
+}
+
+/** XML de roulez-eco -> registros con la forma del dataset principal. $known y $byDepartment vienen de la base anterior. */
+function frenchRecordsFromXml(string $xml, array $known, array $byDepartment): array
+{
+    $document = simplexml_load_string($xml);
+    if ($document === false || !isset($document->pdv)) {
+        throw new \RuntimeException('el XML de roulez-eco no es válido');
+    }
+    $records = [];
+    foreach ($document->pdv as $pdv) {
+        $id = (string)$pdv['id'];
+        $zip = (string)$pdv['cp'];
+        $meta = $known[$id] ?? null;
+        if ($meta === null) {
+            $code = substr($zip, 0, 2);
+            if ($code === '20') {
+                $code = '2A';
+            }
+            $meta = $byDepartment[$code] ?? ['provincia' => $code, 'provincia_id' => $code, 'ccaa_id' => ''];
+        }
+        $days = [];
+        foreach ($pdv->horaires->jour ?? [] as $day) {
+            $spans = [];
+            foreach ($day->horaire as $span) {
+                $spans[] = ['@ouverture' => (string)$span['ouverture'], '@fermeture' => (string)$span['fermeture']];
+            }
+            $entry = ['@id' => (string)$day['id'], '@ferme' => (string)$day['ferme']];
+            if ($spans) {
+                $entry['horaire'] = $spans;
+            }
+            $days[] = $entry;
+        }
+        $prices = [];
+        foreach ($pdv->prix as $price) {
+            $prices[] = ['@nom' => (string)$price['nom'], '@valeur' => (string)$price['valeur'], '@maj' => (string)$price['maj']];
+        }
+        $automate = 'Non';
+        if ((string)$pdv->horaires['automate-24-24'] === '1') {
+            $automate = 'Oui';
+        }
+        $records[] = [
+            'id' => $id,
+            'latitude' => (string)$pdv['latitude'],
+            'longitude' => (string)$pdv['longitude'],
+            'cp' => $zip,
+            'pop' => (string)$pdv['pop'],
+            'adresse' => (string)$pdv->adresse,
+            'ville' => (string)$pdv->ville,
+            'departement' => $meta['provincia'],
+            'code_departement' => $meta['provincia_id'],
+            'code_region' => $meta['ccaa_id'],
+            'horaires_automate_24_24' => $automate,
+            'horaires' => json_encode(['jour' => $days]),
+            'prix' => json_encode($prices),
+        ];
+    }
+    return $records;
+}
+
+function fetchFrance(?\PDO $pdo = null): array
 {
     $map = fuelSourceMap('fr');
     $osm = osmData('fr');
     $brands = $osm['brands'];
     $osmHours = array_filter($osm['hours'], fn($hours) => $hours !== 'L-D: 24H');
-    $records = json_decode(httpGetWithRetries(SOURCE_FR . '?select=' . SOURCE_FR_FIELDS, 180), true);
-    if (!is_array($records)) {
-        throw new \RuntimeException('respuesta inesperada de data.economie.gouv.fr');
+    $via = 'principal';
+    try {
+        $records = json_decode(httpGetWithRetries(SOURCE_FR . '?select=' . SOURCE_FR_FIELDS, 180), true);
+        if (!is_array($records) || count($records) < 1000) {
+            throw new \RuntimeException('respuesta inesperada de data.economie.gouv.fr');
+        }
+    } catch (\RuntimeException $e) {
+        fwrite(STDERR, "Aviso: data.economie.gouv.fr no responde ({$e->getMessage()}); respaldo: XML de roulez-eco.\n");
+        $records = fetchFranceXmlRecords($pdo);
+        $via = 'xml';
     }
     $rows = [];
     foreach ($records as $record) {
@@ -453,5 +589,5 @@ function fetchFrance(): array
             'prices' => $prices,
         ];
     }
-    return ['fecha' => snapshotNow(), 'estaciones' => $rows];
+    return ['fecha' => snapshotNow(), 'estaciones' => $rows, 'via' => $via];
 }
