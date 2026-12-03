@@ -11,8 +11,14 @@ require __DIR__ . '/sources.php';
 
 use Core\Http;
 
-const SOURCE_CURRENT = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
-const SOURCE_HIST_PREFIX = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestresHist/';
+// El Ministerio movió el servicio a energia.serviciosmin.gob.es (el dominio antiguo devuelve 503 desde el 3 de
+// diciembre de 2026). Se prueba primero el nuevo y, si falla, el antiguo.
+const SOURCE_BASE = 'https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/';
+const SOURCE_BASE_LEGACY = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/';
+const SOURCE_CURRENT = SOURCE_BASE . 'EstacionesTerrestres/';
+const SOURCE_CURRENT_LEGACY = SOURCE_BASE_LEGACY . 'EstacionesTerrestres/';
+const SOURCE_HIST_PREFIX = SOURCE_BASE . 'EstacionesTerrestresHist/';
+const SOURCE_HIST_PREFIX_LEGACY = SOURCE_BASE_LEGACY . 'EstacionesTerrestresHist/';
 const PRICE_HISTORY_RETENTION_DAYS = 10;
 const NATIONAL_AVERAGE_FRESH_DAYS = 10;
 
@@ -217,6 +223,21 @@ function fetchSnapshot(string $url): array
     return ['fecha' => $fecha, 'estaciones' => $data['ListaEESSPrecio']];
 }
 
+/** Descarga el primer origen que responda; un error HTTP o de red pasa al siguiente. */
+function fetchSnapshotFirst(array $urls): array
+{
+    $lastError = null;
+    foreach ($urls as $url) {
+        try {
+            return fetchSnapshot($url);
+        } catch (\RuntimeException $e) {
+            $lastError = $e;
+            fwrite(STDERR, "Aviso: $url no respondió ({$e->getMessage()}); se prueba el siguiente origen.\n");
+        }
+    }
+    throw $lastError;
+}
+
 function loadFuelPrices(array $row): array
 {
     if (isset($row['prices'])) {
@@ -260,11 +281,10 @@ function fetchCountrySnapshot(?string $source, string $country, \PDO $pdo): arra
     if ($country === 'fr') {
         return fetchFrance();
     }
-    $url = $source;
-    if ($url === null) {
-        $url = SOURCE_CURRENT;
+    if ($source === null) {
+        return fetchSnapshotFirst([SOURCE_CURRENT, SOURCE_CURRENT_LEGACY]);
     }
-    return fetchLocalOrRemote($url);
+    return fetchLocalOrRemote($source);
 }
 
 function runDaily(\PDO $pdo, ?string $source, string $country, int $minStations): void
@@ -331,10 +351,11 @@ function runBackfill(\PDO $pdo, int $days): void
         $isoDate = $date->format('Y-m-d');
         $histParam = isoDateToHistParam($isoDate);
         $url = SOURCE_HIST_PREFIX . $histParam;
+        $urlLegacy = SOURCE_HIST_PREFIX_LEGACY . $histParam;
 
         echo "Backfill $isoDate ($i de $days)...\n";
         try {
-            $snapshot = fetchSnapshot($url);
+            $snapshot = fetchSnapshotFirst([$url, $urlLegacy]);
         } catch (\Throwable $e) {
             fwrite(STDERR, "Aviso: no se pudo descargar $isoDate ($url): {$e->getMessage()}. Se omite este día.\n");
             continue;
