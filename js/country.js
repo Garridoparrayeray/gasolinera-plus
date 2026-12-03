@@ -30,7 +30,7 @@ const GPCountry = (() => {
 
     let code = 'es';
     let requestedCountry = params.get('pais');
-    const pathMatch = /^\/(pt|fr)(\/|$)/.exec(window.location.pathname);
+    const pathMatch = new RegExp('^/(' + Object.keys(countries).filter((key) => key !== 'es').join('|') + ')(/|$)').exec(window.location.pathname);
     if (!requestedCountry && pathMatch) {
         requestedCountry = pathMatch[1];
     }
@@ -198,6 +198,9 @@ const GPCountry = (() => {
         const trimmed = value.trim();
         if (!trimmed || !/[a-záéíóúñ]/i.test(trimmed)) {
             return;
+        }
+        if (node.parentElement && node.parentElement.closest('#country-switcher .country-card')) {
+            return; // las tarjetas del selector ya traen su texto: no se les cambia «España» por el país actual
         }
         const found = lookup(trimmed);
         if (found === undefined) {

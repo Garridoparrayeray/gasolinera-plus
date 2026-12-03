@@ -83,7 +83,7 @@ const GPRecap = (() => {
             }
             if (typeof refuel.nationalAvg === 'number') {
                 let country = 'es';
-                if (refuel.pais === 'pt' || refuel.pais === 'fr') {
+                if (window.GP_COUNTRIES && window.GP_COUNTRIES[refuel.pais]) {
                     country = refuel.pais;
                 }
                 versusByCountry[country] = (versusByCountry[country] || 0) + (refuel.nationalAvg - refuel.pricePerUnit) * refuel.liters;
@@ -221,7 +221,7 @@ const GPRecap = (() => {
         }
         function versusLabel(country) {
             if (typeof GPCountry === 'undefined') {
-                return 'Frente a la media de ' + { es: 'España', pt: 'Portugal', fr: 'Francia' }[country];
+                return 'Frente a la media de ' + window.GP_COUNTRIES[country].name.es;
             }
             return GPCountry.tr('Frente a la media de {0}').replace('{0}', GPCountry.countryName(country));
         }

@@ -24,6 +24,8 @@ expectZone('pt', 38.7223, -9.1393, 'Europe/Lisbon');
 expectZone('pt', 32.6669, -16.9241, 'Europe/Lisbon');
 expectZone('pt', 37.7412, -25.6756, 'Atlantic/Azores');
 expectZone('fr', 48.8566, 2.3522, 'Europe/Paris');
+expectZone('it', 41.9028, 12.4964, 'Europe/Rome');
+expectZone('it', 37.5, 15.09, 'Europe/Rome');
 
 if ($failures > 0) {
     echo "timezone: $failures fallos\n";

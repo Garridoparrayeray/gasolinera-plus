@@ -15,12 +15,25 @@ class Country
         return self::$all;
     }
 
+    /** Códigos con prefijo en la URL (todos menos el de por defecto), listos para una expresión regular: «pt|fr|it». */
+    public static function pattern(): string
+    {
+        $codes = array_filter(array_keys(self::all()), fn($code) => $code !== self::DEFAULT);
+        return implode('|', array_map('preg_quote', $codes));
+    }
+
+    /** Países con datos y con páginas de SEO propias (sitemap, secciones, informes). */
+    public static function withSeo(): array
+    {
+        return array_values(array_filter(self::withData(), fn($code) => (\Services\Seo::PROFILES[$code]['seo'] ?? true) !== false));
+    }
+
     public static function code(): string
     {
         $requested = '';
         if (isset($_GET['pais']) && is_string($_GET['pais'])) {
             $requested = strtolower(trim($_GET['pais']));
-        } elseif (isset($_SERVER['REQUEST_URI']) && preg_match('#^/(pt|fr)(/|$|\?)#', (string)$_SERVER['REQUEST_URI'], $match)) {
+        } elseif (isset($_SERVER['REQUEST_URI']) && preg_match('#^/(' . self::pattern() . ')(/|$|\?)#', (string)$_SERVER['REQUEST_URI'], $match)) {
             $requested = $match[1];
         }
         if (isset(self::all()[$requested])) {

@@ -175,5 +175,61 @@
     ],
     "timezone": "Europe/Paris",
     "zones": []
+  },
+  "it": {
+    "native": "Italia",
+    "name": {
+      "es": "Italia",
+      "pt": "Itália",
+      "fr": "Italie"
+    },
+    "lang": "es",
+    "locale": "it-IT",
+    "db": "data/gasolinera-it.sqlite",
+    "lite": "data/stations-lite-it.json",
+    "center": [
+      42.5,
+      12.5
+    ],
+    "zoom": 6,
+    "bbox": [
+      6.6,
+      35.4,
+      18.8,
+      47.1
+    ],
+    "minStations": 15000,
+    "source": "Ministero delle Imprese e del Made in Italy (Osservatorio Prezzi Carburanti)",
+    "labels": {
+      "region": {
+        "es": "Región",
+        "pt": "Região",
+        "fr": "Région"
+      },
+      "province": {
+        "es": "Provincia",
+        "pt": "Província",
+        "fr": "Province"
+      },
+      "municipality": {
+        "es": "Municipio",
+        "pt": "Município",
+        "fr": "Commune"
+      }
+    },
+    "headline": [
+      "gasoleo_a",
+      "gasolina_95_e5"
+    ],
+    "mainFuels": [
+      "gasoleo_a",
+      "gasolina_95_e5",
+      "gasoleo_premium",
+      "gasolina_98_e5",
+      "glp",
+      "gnc"
+    ],
+    "timezone": "Europe/Rome",
+    "zones": []
   }
 }

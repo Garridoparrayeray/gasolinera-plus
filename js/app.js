@@ -2830,7 +2830,7 @@
     loadNationalHeadline();
     applyOpenRequest(window.GP_PENDING_OPEN);
 
-    const pathMatch = window.location.pathname.match(/^\/(pt\/|fr\/)*stations\/([^/]+)/);
+    const pathMatch = window.location.pathname.match(new RegExp('^/(' + Object.keys(window.GP_COUNTRIES).join('|') + '/)*stations/([^/]+)'));
     if (pathMatch) {
         openStationModal(decodeURIComponent(pathMatch[2]));
     }

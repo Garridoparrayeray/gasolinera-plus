@@ -28,6 +28,12 @@ Gasolinera+ muestra los precios oficiales de **España, Portugal y Francia** (ve
 - **Si estás fuera del país elegido.** La app no busca «cerca de ti»: enseña las gasolineras más baratas de ese país y lo avisa.
 - **Garaje.** Cada repostaje se compara con la media oficial de su país.
 
+## Italia
+
+Italia funciona desde `/it` con los precios del Ministero delle Imprese e del Made in Italy (dos ficheros CSV diarios: registro de gasolineras y precios de las 8:00). Cada gasolinera usa el precio en autoservicio si lo hay y, si no, el servido. Los carburantes comerciales con marca (Blue Diesel, V-Power…) se agrupan en «premium» y se queda el más barato; el HVO va aparte. La fuente no trae horarios, así que «abierto ahora» no filtra en Italia, y todavía no hay histórico oficial: se va construyendo con los precios que se guardan cada día. El texto de las páginas es el español (la app no tiene aún italiano). Sin páginas de SEO propias por ahora.
+
+**Añadir otro país:** una entrada en `config/countries.json`, sus carburantes en `config/fuels.json`, una función `fetchXx()` que devuelva el formato común (como `scripts/source-italy.php`) y darlo de alta en la matriz de `rebuild-schedule.yml`, en `vercel.json` y en `.gitignore`. `tests/static-checks.py` avisa si falta alguno de esos sitios; el selector de país, las rutas y los códigos de URL salen solos de la configuración.
+
 ## Matriz de funciones
 
 | Función | Web / PWA | Android | iPhone |

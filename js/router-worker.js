@@ -165,6 +165,9 @@ onmessage = (event) => {
                 const result = await current.route(points, { avoidTolls: Boolean(avoidTolls) });
                 result.ms = Date.now() - started;
                 result.countries = routerCountries;
+                if (result.coords) {
+                    result.path = GPRouter.countryPath(source.manifest, result.coords);
+                }
                 postMessage({ id, result });
                 return;
             }
