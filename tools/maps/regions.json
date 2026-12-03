@@ -41,6 +41,26 @@
     { "id": "fr-occitanie", "country": "fr", "name": "Occitania", "bbox": [-0.33, 42.33, 4.85, 45.05] },
     { "id": "fr-auvergne-rhone-alpes", "country": "fr", "name": "Auvernia-Ródano-Alpes", "bbox": [2.06, 44.11, 7.19, 46.81] },
     { "id": "fr-provence-alpes-cote-d-azur", "country": "fr", "name": "Provenza-Alpes-Costa Azul", "bbox": [4.23, 42.98, 7.72, 45.13] },
-    { "id": "fr-corse", "country": "fr", "name": "Córcega", "bbox": [8.53, 41.33, 9.57, 43.03] }
+    { "id": "fr-corse", "country": "fr", "name": "Córcega", "bbox": [8.53, 41.33, 9.57, 43.03] },
+    { "id": "it-piemonte", "country": "it", "name": "Piemonte", "bbox": [6.62, 44.06, 9.21, 46.46] },
+    { "id": "it-valle-d-aosta", "country": "it", "name": "Valle d'Aosta", "bbox": [6.8, 45.47, 7.94, 45.99] },
+    { "id": "it-lombardia", "country": "it", "name": "Lombardia", "bbox": [8.5, 44.68, 11.43, 46.64] },
+    { "id": "it-trentino-alto-adige", "country": "it", "name": "Trentino-Alto Adige", "bbox": [10.38, 45.67, 12.48, 47.1] },
+    { "id": "it-veneto", "country": "it", "name": "Veneto", "bbox": [10.62, 44.79, 13.1, 46.68] },
+    { "id": "it-friuli-venezia-giulia", "country": "it", "name": "Friuli-Venezia Giulia", "bbox": [12.32, 45.58, 13.92, 46.65] },
+    { "id": "it-liguria", "country": "it", "name": "Liguria", "bbox": [7.49, 43.77, 10.07, 44.68] },
+    { "id": "it-emilia-romagna", "country": "it", "name": "Emilia-Romagna", "bbox": [9.2, 43.73, 12.76, 45.14] },
+    { "id": "it-toscana", "country": "it", "name": "Toscana", "bbox": [9.69, 42.24, 12.37, 44.47] },
+    { "id": "it-umbria", "country": "it", "name": "Umbria", "bbox": [11.89, 42.35, 13.27, 43.62] },
+    { "id": "it-marche", "country": "it", "name": "Marche", "bbox": [12.18, 42.69, 13.92, 43.97] },
+    { "id": "it-lazio", "country": "it", "name": "Lazio", "bbox": [11.45, 40.78, 13.86, 42.84] },
+    { "id": "it-abruzzo", "country": "it", "name": "Abruzzo", "bbox": [13.02, 41.69, 14.78, 42.9] },
+    { "id": "it-molise", "country": "it", "name": "Molise", "bbox": [13.94, 41.36, 15.16, 42.07] },
+    { "id": "it-campania", "country": "it", "name": "Campania", "bbox": [13.76, 39.99, 15.81, 41.51] },
+    { "id": "it-puglia", "country": "it", "name": "Puglia", "bbox": [14.93, 39.79, 18.52, 42.23] },
+    { "id": "it-basilicata", "country": "it", "name": "Basilicata", "bbox": [15.33, 39.89, 16.87, 41.14] },
+    { "id": "it-calabria", "country": "it", "name": "Calabria", "bbox": [15.63, 37.91, 17.21, 40.14] },
+    { "id": "it-sicilia", "country": "it", "name": "Sicilia", "bbox": [11.93, 35.45, 15.66, 38.82] },
+    { "id": "it-sardegna", "country": "it", "name": "Sardegna", "bbox": [8.13, 38.86, 9.84, 41.31] }
   ]
 }

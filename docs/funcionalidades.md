@@ -45,7 +45,7 @@ Italia funciona desde `/it` con los precios del Ministero delle Imprese e del Ma
 | Búsqueda por nombre, calle, municipio, CP o varias palabras ("repsol amorebieta") | Sí | Sí | Sí |
 | Mapa con agrupación de puntos y mapa de calor de precios | Sí | Sí | Sí |
 | Mapas y datos sin conexión | Parcial (caché) | Sí | Sí |
-| Mapas sin conexión por regiones, agrupadas por país (España, Portugal, Francia; Italia pendiente) | No | Sí | Sí |
+| Mapas sin conexión por regiones, agrupadas por país (España, Portugal, Francia, Italia) | No | Sí | Sí |
 | Ruta con desvío y gasolineras en el camino | Sí | Sí | Sí |
 | Ruta entre países (Bilbao–Lisboa, Madrid–Burdeos) con las gasolineras más baratas a ambos lados de la frontera | Sí | Sí | Sí |
 | Favoritas y comparador | Sí | Sí | Sí |
