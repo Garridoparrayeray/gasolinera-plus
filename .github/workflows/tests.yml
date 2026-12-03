@@ -98,6 +98,11 @@ jobs:
           CHROME_PATH: google-chrome
         run: node tests/ui-garage.mjs
 
+      - name: UI mejoras de uso (filtros, ficha y coches)
+        env:
+          CHROME_PATH: google-chrome
+        run: node tests/ui-uso.mjs
+
       - name: UI paises, carburantes y horarios
         env:
           CHROME_PATH: google-chrome

@@ -822,15 +822,18 @@ html[data-view="about"] #national-stats,
 html[data-view="about"] #search-form,
 html[data-view="about"] #back-to-nearby,
 html[data-view="about"] #filters-bar,
+html[data-view="about"] #vehicle-picker,
 html[data-view="about"] #geo-fallback,
 html[data-view="garage"] #national-stats,
 html[data-view="garage"] #search-form,
 html[data-view="garage"] #back-to-nearby,
 html[data-view="garage"] #filters-bar,
+html[data-view="garage"] #vehicle-picker,
 html[data-view="garage"] #geo-fallback,
 html[data-view="route"] #national-stats,
 html[data-view="route"] #search-form,
 html[data-view="route"] #back-to-nearby,
+html[data-view="route"] #vehicle-picker,
 html[data-view="route"] #geo-fallback { display: none !important; }
 html[data-view="route"] #filter-radius,
 html[data-view="route"] #filter-sort { display: none; }
@@ -1580,11 +1583,10 @@ html.desktop[data-view] #national-stats { display: block !important; }
 .desktop #geo-fallback { margin: 0 0 12px; }
 .desktop #view-list { grid-column: 1; min-width: 0; margin: 0 0 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .desktop #stations-geocoded-note { margin: 12px 16px; }
-.desktop #stations-head { display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px 84px; gap: 12px; padding: 10px 16px; background: var(--bg); font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
-.desktop #stations-head span:nth-child(2),
-.desktop #stations-head span:nth-child(3) { text-align: right; }
+.desktop #stations-head { display: grid; grid-template-columns: minmax(0, 1fr) 110px 84px; gap: 12px; padding: 10px 16px; background: var(--bg); font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+.desktop #stations-head span:nth-child(2) { text-align: right; }
 .desktop #stations-list { display: block; }
-.desktop .station-card { display: grid; grid-template-columns: minmax(0, 1fr) 92px 92px 84px; gap: 12px; align-items: center; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--row-line); border-radius: 0; box-shadow: none; background: none; }
+.desktop .station-card { display: grid; grid-template-columns: minmax(0, 1fr) 110px 84px; gap: 12px; align-items: center; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--row-line); border-radius: 0; box-shadow: none; background: none; }
 .desktop .station-card > *,
 .desktop .station-card__prices .price { grid-row: 1; }
 .desktop .station-card:hover { background: var(--row-hover); }
@@ -1597,10 +1599,9 @@ html.desktop[data-view] #national-stats { display: block !important; }
 .desktop .station-card__prices { display: contents; }
 .desktop .station-card__prices .price { display: none; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .desktop .station-card__prices .price.is-primary { display: block; grid-column: 2; font-size: 16px; font-weight: 700; }
-.desktop .station-card__prices .price.is-secondary { display: block; grid-column: 3; font-size: 15px; color: var(--text-secondary); }
 .desktop .price__label { display: none; }
 .desktop .station-card__open { display: none !important; }
-.desktop .station-card__actions { display: flex; grid-column: 4; justify-content: flex-end; gap: 6px; }
+.desktop .station-card__actions { display: flex; grid-column: 3; justify-content: flex-end; gap: 6px; }
 .row-action { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text-secondary); cursor: pointer; }
 .row-action svg { width: 18px; height: 18px; }
 .row-action:hover { color: var(--text); border-color: var(--field-border); }
@@ -1861,3 +1862,21 @@ html:not(.desktop) body { flex-wrap: wrap; }
 html:not(.desktop) plusa-footer[placement="web"] { flex: 0 0 100%; align-self: flex-end; max-width: var(--content-max); margin: 0 auto; }
 .desktop plusa-footer[placement="web"] { margin-left: var(--sidebar-w); }
 .desktop #view-about > plusa-footer { column-span: all; }
+
+/* Coche: icono y color, selector en la lista y elección en el formulario */
+.vehicle-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--vehicle-color, #FF7A1A); color: #111; flex: none; }
+.vehicle-badge svg { width: 15px; height: 15px; }
+#garage-vehicles .pill, #vehicle-picker .pill { display: inline-flex; align-items: center; gap: 6px; }
+#vehicle-picker { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+#vehicle-picker::-webkit-scrollbar { display: none; }
+#vehicle-picker[hidden] { display: none; }
+#vehicle-picker .pill { flex-shrink: 0; white-space: nowrap; scroll-snap-align: start; }
+#vehicle-picker .pill[aria-pressed="true"] { background: var(--accent-bg); color: var(--accent-ink); border-color: var(--accent-bg); }
+.vehicle-look { border: 0; margin: 4px 0 8px; padding: 0; }
+.vehicle-look legend { padding: 0; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px; }
+.vehicle-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.vehicle-choice { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); cursor: pointer; }
+.vehicle-choice svg { width: 22px; height: 22px; }
+.vehicle-choice--color { border-radius: 50%; background: var(--vehicle-color); }
+.vehicle-choice[aria-checked="true"] { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.desktop #vehicle-picker { flex: 1 1 100%; order: -1; padding: 0; }

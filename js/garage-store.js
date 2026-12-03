@@ -178,6 +178,9 @@ const GarageStore = (() => {
 
     const ID_PATTERN = /^[A-Za-z0-9_-]{1,80}$/;
     const FUEL_PATTERN = /^[a-z0-9_]{1,40}$/;
+    // Aspecto del coche (opcional): solo valen estos iconos y colores, así una copia ajena no cuela nada raro.
+    const VEHICLE_ICONS = ['car', 'moto', 'tractor', 'van', 'truck', 'bike'];
+    const VEHICLE_COLORS = ['#FF7A1A', '#3FB68B', '#E2577C', '#4F8CFF', '#B59A72', '#8E6CF0', '#F2C230', '#6B7280'];
     const MAX_IMPORT_ROWS = { vehicles: 50, refuels: 20000, trips: 5000, settings: 10 };
 
     function clean(value, max) {
@@ -216,6 +219,12 @@ const GarageStore = (() => {
             createdAt: clean(row.createdAt, 40),
             updatedAt: clean(row.updatedAt, 40),
         };
+        if (VEHICLE_ICONS.includes(row.icon)) {
+            vehicle.icon = row.icon;
+        }
+        if (VEHICLE_COLORS.includes(row.color)) {
+            vehicle.color = row.color;
+        }
         const startLevel = finite(row.startLevel);
         const startOdometer = finite(row.startOdometer);
         const startAt = clean(row.startAt, 40);
@@ -410,6 +419,7 @@ const GarageStore = (() => {
             save: (trip) => put('trips', trip),
             remove: (id) => remove('trips', id),
         },
+        look: { icons: VEHICLE_ICONS, colors: VEHICLE_COLORS },
         setting,
         saveSetting,
         exportAll,
