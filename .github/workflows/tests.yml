@@ -63,6 +63,9 @@ jobs:
               echo "$C: datos de la release"
             elif [ -f "$DB" ]; then
               echo "::warning::$C: no hay release; se usan los datos del repositorio"
+            else
+              echo "::warning::$C: no hay release ni datos; se descargan de la fuente oficial"
+              php scripts/build-database.php --mode=daily --country="$C" || echo "::warning::$C: no se pudo descargar de la fuente"
             fi
           done
           ls -la data
