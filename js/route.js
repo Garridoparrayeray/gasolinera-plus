@@ -11,6 +11,8 @@ const GPRoute = (() => {
         detour: $('route-detour'),
         avoidTolls: $('route-avoid-tolls'),
         sort: $('route-sort'),
+        show: $('route-show'),
+        more: $('route-more'),
         submit: $('route-submit'),
         status: $('route-status'),
         progress: $('route-progress'),
@@ -38,6 +40,9 @@ const GPRoute = (() => {
     };
 
     const RESERVE_KM = 30;
+    const MAX_LISTED = 150;
+    const PAGE_SIZE = 100;
+    const SPREAD_BUCKETS = 30;
     const KIND_LABELS = ['ciudad', 'pueblo', 'pueblo', 'barrio', 'barrio', 'barrio', 'aldea'];
 
     const state = {
@@ -56,6 +61,8 @@ const GPRoute = (() => {
         map: null,
         routeLayer: null,
         stationLayer: null,
+        canvas: null,
+        listed: PAGE_SIZE,
         pointLayer: null,
         suggestTimers: {},
         tankTouched: false,
@@ -295,6 +302,7 @@ const GPRoute = (() => {
         }
         GPMaps.addBaseLayers(state.map);
         state.routeLayer = L.layerGroup().addTo(state.map);
+        state.canvas = L.canvas({ padding: 0.5 });
         state.stationLayer = L.layerGroup().addTo(state.map);
         state.pointLayer = L.layerGroup().addTo(state.map);
         state.map.on('click', (event) => {
@@ -533,8 +541,6 @@ const GPRoute = (() => {
         return `hsl(${120 - ratio * 120}, 70%, 42%)`;
     }
 
-    const MAX_LISTED = 150;
-    const SPREAD_BUCKETS = 30;
 
     // En rutas largas hay más gasolineras de las que caben en la lista. Si se quedaran solo las más baratas
     // de toda la ruta, un país caro (o un tramo caro) quedaría sin ninguna. Se reparte el cupo por tramos del
@@ -585,43 +591,55 @@ const GPRoute = (() => {
         const prices = list.map((c) => c.price);
         const min = Math.min(...prices);
         const max = Math.max(...prices);
-        const shown = spreadAlongRoute(list, MAX_LISTED);
-        if (el.sort.value === 'price') {
-            shown.sort((a, b) => a.price - b.price);
-        } else {
-            shown.sort((a, b) => a.alongKm - b.alongKm);
+        const showAll = el.show.value === 'all';
+        let shown = list;
+        if (!showAll) {
+            shown = spreadAlongRoute(list, MAX_LISTED);
+            if (el.sort.value === 'price') {
+                shown.sort((a, b) => a.price - b.price);
+            } else {
+                shown.sort((a, b) => a.alongKm - b.alongKm);
+            }
         }
-        for (const entry of shown) {
+        let listed = shown.length;
+        if (showAll) {
+            listed = Math.min(shown.length, state.listed);
+        }
+        el.more.hidden = listed >= shown.length;
+        for (const [index, entry] of shown.entries()) {
             const { station } = entry;
-            const li = document.createElement('li');
-            li.className = 'route-station';
-            if (entry.price === min) {
-                li.classList.add('route-station--cheapest');
+            if (index < listed) {
+                const li = document.createElement('li');
+                li.className = 'route-station';
+                if (entry.price === min) {
+                    li.classList.add('route-station--cheapest');
+                }
+                li.innerHTML = `
+                    <div class="route-station__main">
+                        <strong></strong>
+                        <small></small>
+                    </div>
+                    <div class="route-station__side">
+                        <span class="route-station__price"></span>
+                        <button type="button" class="pill route-station__stop">Parar aquí</button>
+                    </div>`;
+                li.querySelector('strong').textContent = station.rotulo;
+                let details = `km ${number(entry.alongKm, 0)} · a ${number(entry.offKm, 1)} km de la ruta`;
+                if (Number(station.is_24h) === 1) {
+                    details += ' · 24h';
+                }
+                details += ` · ${station.municipio}`;
+                li.querySelector('small').textContent = details;
+                const priceNode = li.querySelector('.route-station__price');
+                priceNode.textContent = `${number(entry.price, 3)} €/${unit}`;
+                priceNode.style.color = priceColor(entry.price, min, max);
+                li.querySelector('.route-station__main').addEventListener('click', () => GP.openStationModal(String(station.ideess), station.pais));
+                li.querySelector('.route-station__stop').addEventListener('click', () => setStop(entry));
+                el.stations.appendChild(li);
             }
-            li.innerHTML = `
-                <div class="route-station__main">
-                    <strong></strong>
-                    <small></small>
-                </div>
-                <div class="route-station__side">
-                    <span class="route-station__price"></span>
-                    <button type="button" class="pill route-station__stop">Parar aquí</button>
-                </div>`;
-            li.querySelector('strong').textContent = station.rotulo;
-            let details = `km ${number(entry.alongKm, 0)} · a ${number(entry.offKm, 1)} km de la ruta`;
-            if (Number(station.is_24h) === 1) {
-                details += ' · 24h';
-            }
-            details += ` · ${station.municipio}`;
-            li.querySelector('small').textContent = details;
-            const priceNode = li.querySelector('.route-station__price');
-            priceNode.textContent = `${number(entry.price, 3)} €/${unit}`;
-            priceNode.style.color = priceColor(entry.price, min, max);
-            li.querySelector('.route-station__main').addEventListener('click', () => GP.openStationModal(String(station.ideess), station.pais));
-            li.querySelector('.route-station__stop').addEventListener('click', () => setStop(entry));
-            el.stations.appendChild(li);
 
             const marker = L.circleMarker([station.lat, station.lon], {
+                renderer: state.canvas,
                 radius: 7,
                 color: 'white',
                 weight: 1,
@@ -656,6 +674,7 @@ const GPRoute = (() => {
             countries = state.direct.countries;
         }
         const stations = await OfflineEngine.loadCountries(countries);
+        state.listed = PAGE_SIZE;
         state.corridor = buildCorridor(state.direct.coords, Number(el.detour.value), stations, el.filterFuel.value, el.filterOpen.value === '24h');
         renderStations();
         renderAdvice();
@@ -878,7 +897,18 @@ const GPRoute = (() => {
     for (const input of [el.detour, el.filterFuel, el.filterOpen]) {
         input.addEventListener('change', refreshCorridor);
     }
-    el.sort.addEventListener('change', renderStations);
+    el.sort.addEventListener('change', () => {
+        state.listed = PAGE_SIZE;
+        renderStations();
+    });
+    el.show.addEventListener('change', () => {
+        state.listed = PAGE_SIZE;
+        renderStations();
+    });
+    el.more.addEventListener('click', () => {
+        state.listed += PAGE_SIZE;
+        renderStations();
+    });
     el.avoidTolls.addEventListener('change', () => GPSectionLoading.track('route', recalculate()));
     document.addEventListener('gp:location', (event) => {
         if (!el.from.value.trim()) {

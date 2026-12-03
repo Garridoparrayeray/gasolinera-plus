@@ -560,6 +560,12 @@ foreach (array_keys($gpLanguages) as $gpLang) {
                                 <option value="price">Más barata</option>
                             </select>
                         </label>
+                        <label>Mostrar
+                            <select id="route-show">
+                                <option value="mix">Las más baratas de cada tramo</option>
+                                <option value="all">Todas las del camino</option>
+                            </select>
+                        </label>
                     </div>
                     </details>
                     <button id="route-submit" type="submit" class="pill pill--primary">Calcular ruta</button>
@@ -602,6 +608,7 @@ foreach (array_keys($gpLanguages) as $gpLang) {
                 <div class="garage-card">
                     <h3>Gasolineras del camino</h3>
                     <ul id="route-stations"></ul>
+                    <button id="route-more" type="button" class="pill" hidden>Ver más</button>
                     <p id="route-stations-empty" class="garage-note" hidden>No hay gasolineras con ese carburante a esa distancia de la ruta. Prueba con un desvío mayor.</p>
                 </div>
             </div>
