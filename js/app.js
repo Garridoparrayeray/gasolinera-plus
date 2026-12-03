@@ -71,7 +71,6 @@
         mapToggle: document.getElementById('map-toggle'),
         stationsList: document.getElementById('stations-list'),
         stationsHeadPrimary: document.getElementById('stations-head-primary'),
-        stationsHeadSecondary: document.getElementById('stations-head-secondary'),
         searchNearby: document.getElementById('search-nearby'),
         nationalLine: document.getElementById('national-line'),
         modalRoute: document.getElementById('modal-route'),
@@ -1274,16 +1273,7 @@
         }
 
         const filterFuel = el.filterFuel.value;
-        let secondaryFuel = HEADLINE_SECOND;
-        if (filterFuel === HEADLINE_SECOND) {
-            secondaryFuel = 'gasoleo_a';
-        }
-        const priceSlugs = ['gasoleo_a', HEADLINE_SECOND];
-        if (!priceSlugs.includes(filterFuel)) {
-            priceSlugs.push(filterFuel);
-        }
         el.stationsHeadPrimary.textContent = GPCountry.fuelShort(filterFuel);
-        el.stationsHeadSecondary.textContent = GPCountry.fuelShort(secondaryFuel);
         for (const station of stations) {
             const li = document.createElement('li');
             li.className = 'station-card';
@@ -1300,20 +1290,13 @@
             if (distance) {
                 distanceHtml = `<span class="station-card__distance">${distance}</span>`;
             }
+            // La ficha enseña solo el carburante elegido; el resto de precios están en la ficha completa.
             let pricesHtml = '';
-            for (const slug of priceSlugs) {
-                const text = fuelPriceLabel(station, slug);
-                let role = '';
-                if (slug === filterFuel) {
-                    role = ' is-primary';
-                } else if (slug === secondaryFuel) {
-                    role = ' is-secondary';
-                }
-                if (text) {
-                    pricesHtml += `<span class="price${role}"><span class="price__label">${escapeHtml(GPCountry.fuelShort(slug))}: </span>${text}</span>`;
-                } else if (role) {
-                    pricesHtml += `<span class="price${role} price--empty">—</span>`;
-                }
+            const text = fuelPriceLabel(station, filterFuel);
+            if (text) {
+                pricesHtml = `<span class="price is-primary"><span class="price__label">${escapeHtml(GPCountry.fuelShort(filterFuel))}: </span>${text}</span>`;
+            } else {
+                pricesHtml = '<span class="price is-primary price--empty">—</span>';
             }
 
             li.innerHTML = `
@@ -2303,6 +2286,7 @@
 
     [el.filterFuel, el.filterRadius, el.filterSort, el.filterOpen].forEach((input) => {
         input.addEventListener('change', () => {
+            saveFilterPreferences();
             if (el.searchInput.value.trim().length >= 2) {
                 performSearch(el.searchInput.value.trim());
             } else {
@@ -2666,7 +2650,41 @@
         }
     }).catch(() => {});
 
+    // Radio, orden y apertura se recuerdan por país, igual que el carburante: al volver a abrir la app
+    // la búsqueda cercana ya usa los criterios de la última vez.
+    const FILTER_PREFS_KEY = 'gasolinera_filters';
+
+    function saveFilterPreferences() {
+        try {
+            localStorage.setItem(GPCountry.storageKey(FILTER_PREFS_KEY), JSON.stringify({
+                radius: el.filterRadius.value,
+                sort: el.filterSort.value,
+                open: el.filterOpen.value,
+            }));
+        } catch (e) {
+            // sin almacenamiento local: la elección sigue valiendo durante esta sesión
+        }
+    }
+
+    function restoreFilterPreferences() {
+        let saved = null;
+        try {
+            saved = JSON.parse(localStorage.getItem(GPCountry.storageKey(FILTER_PREFS_KEY)) || 'null');
+        } catch (e) {
+            saved = null;
+        }
+        if (!saved || typeof saved !== 'object') {
+            return;
+        }
+        for (const [select, value] of [[el.filterRadius, saved.radius], [el.filterSort, saved.sort], [el.filterOpen, saved.open]]) {
+            if (typeof value === 'string' && [...select.options].some((option) => option.value === value)) {
+                select.value = value;
+            }
+        }
+    }
+
     function restoreFuelPreference() {
+        restoreFilterPreferences();
         let saved = null;
         try {
             saved = localStorage.getItem(GPCountry.storageKey(FUEL_PREF_KEY));
