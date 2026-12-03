@@ -77,6 +77,7 @@ const ZONE_SPEED = {
     'ES:urban': 50, 'ES:rural': 90, 'ES:motorway': 120, 'ES:trunk': 100, 'ES:living_street': 20,
     'PT:urban': 50, 'PT:rural': 90, 'PT:motorway': 120, 'PT:trunk': 100,
     'FR:urban': 50, 'FR:rural': 80, 'FR:motorway': 130, 'FR:trunk': 110, 'FR:zone30': 30, 'FR:walk': 20,
+    'IT:urban': 50, 'IT:rural': 90, 'IT:motorway': 130, 'IT:trunk': 110,
 };
 
 function parseMaxspeed(value) {

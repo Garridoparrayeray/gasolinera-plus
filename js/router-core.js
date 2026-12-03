@@ -1,5 +1,13 @@
 const GPRouter = (() => {
     const MAX_SPEED_MS = 120 / 3.6;
+    // Cada tramo del grafo acaba en un cruce, y el tiempo guardado solo cuenta la velocidad de la vía. Aquí se
+    // suma lo que se pierde en cada cruce (semáforos, pasos de peatones, giros, cedas), en décimas de segundo
+    // y según la clase de vía (el orden es el de CLASSES en tools/graph/build-graph.mjs). Solo suma tiempo, así
+    // que la heurística de A* (120 km/h) sigue siendo admisible.
+    const JUNCTION_DELAY_TENTHS = [5, 10, 10, 15, 20, 15, 25, 15, 16, 10, 16, 20, 16, 16];
+    function withJunctionDelay(time, segClass) {
+        return time + (JUNCTION_DELAY_TENTHS[segClass] || 0);
+    }
     const SNAP_RADIUS_M = 2500;
     const FAST_ROAD_SNAP_PENALTY_M = 40;
     const SNAP_ALTERNATIVES = 4;
@@ -171,7 +179,7 @@ const GPRouter = (() => {
                 for (let e = p.firstEdge[i]; e < p.firstEdge[i + 1]; e++) {
                     if (m.nodeLoaded[p.edgeTarget[e]]) {
                         m.edgeTarget[k] = p.edgeTarget[e];
-                        m.edgeTime[k] = p.edgeTime[e];
+                        m.edgeTime[k] = withJunctionDelay(p.edgeTime[e], m.segClass[Math.floor(p.edgeSeg[e] / 2)]);
                         m.edgeSeg[k] = p.edgeSeg[e];
                         k++;
                     }
@@ -347,10 +355,10 @@ const GPRouter = (() => {
                 const ref = { tile, s };
                 const oneway = tile.segOneway[s];
                 if (oneway !== -1) {
-                    this.addDetailEdge(tile.segFrom[s], tile.segTo[s], tile.segTime[s], ref, false);
+                    this.addDetailEdge(tile.segFrom[s], tile.segTo[s], withJunctionDelay(tile.segTime[s], tile.segClass[s]), ref, false);
                 }
                 if (oneway !== 1) {
-                    this.addDetailEdge(tile.segTo[s], tile.segFrom[s], tile.segTime[s], ref, true);
+                    this.addDetailEdge(tile.segTo[s], tile.segFrom[s], withJunctionDelay(tile.segTime[s], tile.segClass[s]), ref, true);
                 }
             }
         }
@@ -398,7 +406,7 @@ const GPRouter = (() => {
                     from: t.segFrom[s],
                     to: t.segTo[s],
                     length: t.segLength[s],
-                    time: t.segTime[s] / 10,
+                    time: withJunctionDelay(t.segTime[s], t.segClass[s]) / 10,
                     oneway: t.segOneway[s],
                     toll: false,
                 };
