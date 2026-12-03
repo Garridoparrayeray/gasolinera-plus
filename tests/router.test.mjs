@@ -45,13 +45,17 @@ const cases = [
     { name: 'Lisboa → Oporto', from: [38.7223, -9.1393], to: [41.1579, -8.6291], km: [290, 350], hours: [2.6, 4.2] },
     { name: 'Bilbao → Lisboa', from: [43.2630, -2.9350], to: [38.7223, -9.1393], km: [850, 1000], hours: [8, 11.5] },
     { name: 'Bilbao → Burdeos', from: [43.2630, -2.9350], to: [44.8378, -0.5792], km: [300, 380], hours: [3, 4.8] },
-    { name: 'Roma → Milán', from: [41.9028, 12.4964], to: [45.4642, 9.1900], km: [560, 640], hours: [5, 7.5] },
-    { name: 'Niza → Génova (frontera Francia-Italia)', from: [43.7102, 7.2620], to: [44.4056, 8.9463], km: [170, 240], hours: [1.8, 3.4] },
+    { name: 'Roma → Milán', needs: 'it', from: [41.9028, 12.4964], to: [45.4642, 9.1900], km: [560, 640], hours: [5, 7.5] },
+    { name: 'Niza → Génova (frontera Francia-Italia)', needs: 'it', from: [43.7102, 7.2620], to: [44.4056, 8.9463], km: [170, 240], hours: [1.8, 3.4] },
     { name: 'París → Versalles', from: [48.8566, 2.3522], to: [48.8049, 2.1204], km: [15, 30], hours: [0.3, 1.0] },
 ];
 
 let failures = 0;
 for (const c of cases) {
+    if (c.needs && !manifest.countries.includes(c.needs)) {
+        console.log(`SKIP ${c.name}: el grafo no incluye ${c.needs}`);
+        continue;
+    }
     const points = [c.from];
     if (c.via) {
         points.push(c.via);
@@ -87,9 +91,14 @@ const island = await routerFor([[40.4168, -3.7038], [39.5696, 2.6502]]).route([[
 assert.equal(island.error, 'no-connection', 'Madrid → Palma no tiene conexión por carretera');
 console.log('OK  Madrid → Palma responde sin conexión por carretera');
 
-const toll = await routerFor([[45.4642, 9.19], [45.4408, 12.3155]]).route([[45.4642, 9.19], [45.4408, 12.3155]]);
-assert.equal(toll.toll, true, 'Milán → Venecia por la autostrada lleva peaje');
-console.log('OK  Milán → Venecia marca el peaje de la autostrada');
+if (manifest.countries.includes('it')) {
+    const toll = await routerFor([[45.4642, 9.19], [45.4408, 12.3155]]).route([[45.4642, 9.19], [45.4408, 12.3155]]);
+    assert.equal(toll.toll, true, 'Milán → Venecia por la autostrada lleva peaje');
+    console.log('OK  Milán → Venecia marca el peaje de la autostrada');
+
+} else {
+    console.log('SKIP peaje de Milán → Venecia: el grafo no incluye it');
+}
 
 const sea = await routerFor([[43.6, -3.2], [43.2630, -2.9350]]).route([[43.6, -3.2], [43.2630, -2.9350]]);
 assert.equal(sea.error, 'no-road', 'un punto en el mar no tiene carretera');
