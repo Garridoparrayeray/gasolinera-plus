@@ -52,6 +52,9 @@ const GPGarage = (() => {
         vehicleOdometerInput: $('vehicle-odometer'),
         vehicleLevelInput: $('vehicle-level'),
         vehicleError: $('vehicle-error'),
+        vehicleIcons: $('vehicle-icons'),
+        vehicleColors: $('vehicle-colors'),
+        picker: $('vehicle-picker'),
         vehicleDelete: $('vehicle-delete'),
         vehicleCancel: $('vehicle-cancel'),
         refuelDialog: $('refuel-dialog'),
@@ -106,6 +109,8 @@ const GPGarage = (() => {
     };
 
     const state = {
+        formIcon: 'car',
+        formColor: '#FF7A1A',
         loaded: false,
         vehicles: [],
         activeId: null,
@@ -169,6 +174,106 @@ const GPGarage = (() => {
         return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
     }
 
+    // Pictogramas del coche: trazos sencillos de 24×24, sin texto del usuario, por eso se pueden insertar como HTML.
+    const VEHICLE_SVG = {
+        car: '<path d="M3 14l2-6h14l2 6v4h-3a2 2 0 0 1-4 0H10a2 2 0 0 1-4 0H3z"/><path d="M5 14h14"/>',
+        moto: '<circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-6h5l3 6M10 10l-1-3H7M14 10l2-3h2"/>',
+        tractor: '<circle cx="7" cy="16" r="3.5"/><circle cx="18" cy="17" r="2.5"/><path d="M10.5 16H15.5M4 12.5V7h6l2 5h6v2M10 7V4h2"/>',
+        van: '<path d="M2 17V8h12v9M14 11h4l3 3v3"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+        truck: '<path d="M2 16V7h11v9M13 10h4l4 3v3"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+        bike: '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h4l4 7M10 9H8M14 9l-2 7"/>',
+    };
+    const ICON_NAMES = { car: 'Coche', moto: 'Moto', tractor: 'Tractor', van: 'Furgoneta', truck: 'Camión', bike: 'Bici' };
+    const DEFAULT_ICON = 'car';
+    const DEFAULT_COLOR = '#FF7A1A';
+
+    function vehicleIconName(vehicle) {
+        if (vehicle && GarageStore.look.icons.includes(vehicle.icon)) {
+            return vehicle.icon;
+        }
+        return DEFAULT_ICON;
+    }
+
+    function vehicleColor(vehicle) {
+        if (vehicle && GarageStore.look.colors.includes(vehicle.color)) {
+            return vehicle.color;
+        }
+        return DEFAULT_COLOR;
+    }
+
+    function iconSvg(name) {
+        return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${VEHICLE_SVG[name]}</svg>`;
+    }
+
+    function vehicleBadge(vehicle) {
+        const badge = document.createElement('span');
+        badge.className = 'vehicle-badge';
+        badge.style.setProperty('--vehicle-color', vehicleColor(vehicle));
+        badge.innerHTML = iconSvg(vehicleIconName(vehicle));
+        return badge;
+    }
+
+    // Selector de coche en la lista de gasolineras: solo aparece con dos coches o más.
+    function renderPicker() {
+        el.picker.innerHTML = '';
+        el.picker.hidden = state.vehicles.length < 2;
+        if (el.picker.hidden) {
+            return;
+        }
+        for (const vehicle of state.vehicles) {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'pill vehicle-chip';
+            chip.setAttribute('aria-pressed', String(vehicle.id === state.activeId));
+            chip.append(vehicleBadge(vehicle), document.createTextNode(vehicle.name));
+            chip.addEventListener('click', () => {
+                if (vehicle.id !== state.activeId) {
+                    setActive(vehicle.id);
+                }
+            });
+            el.picker.appendChild(chip);
+        }
+        const active = el.picker.querySelector('[aria-pressed="true"]');
+        if (active && el.picker.scrollWidth > el.picker.clientWidth) {
+            el.picker.scrollLeft = Math.max(0, active.offsetLeft - 8);
+        }
+    }
+
+    function renderLookChoices() {
+        el.vehicleIcons.innerHTML = '';
+        for (const name of GarageStore.look.icons) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'vehicle-choice';
+            button.dataset.icon = name;
+            button.setAttribute('role', 'radio');
+            button.setAttribute('aria-label', ICON_NAMES[name]);
+            button.setAttribute('aria-checked', String(name === state.formIcon));
+            button.innerHTML = iconSvg(name);
+            button.addEventListener('click', () => {
+                state.formIcon = name;
+                renderLookChoices();
+            });
+            el.vehicleIcons.appendChild(button);
+        }
+        el.vehicleColors.innerHTML = '';
+        for (const color of GarageStore.look.colors) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'vehicle-choice vehicle-choice--color';
+            button.dataset.color = color;
+            button.style.setProperty('--vehicle-color', color);
+            button.setAttribute('role', 'radio');
+            button.setAttribute('aria-label', `Color ${color}`);
+            button.setAttribute('aria-checked', String(color === state.formColor));
+            button.addEventListener('click', () => {
+                state.formColor = color;
+                renderLookChoices();
+            });
+            el.vehicleColors.appendChild(button);
+        }
+    }
+
     function activeVehicle() {
         return state.vehicles.find((vehicle) => vehicle.id === state.activeId) || null;
     }
@@ -220,6 +325,7 @@ const GPGarage = (() => {
 
     async function refresh() {
         await load();
+        renderPicker();
         render();
     }
 
@@ -253,7 +359,7 @@ const GPGarage = (() => {
             chip.className = 'pill';
             chip.setAttribute('role', 'tab');
             chip.setAttribute('aria-selected', String(vehicle.id === state.activeId));
-            chip.textContent = vehicle.name;
+            chip.append(vehicleBadge(vehicle), document.createTextNode(vehicle.name));
             chip.addEventListener('click', () => setActive(vehicle.id));
             el.vehicles.appendChild(chip);
         }
@@ -857,6 +963,8 @@ const GPGarage = (() => {
             el.vehicleHomologatedInput.value = vehicle.homologated;
             el.vehicleOdometerInput.value = vehicle.odometer;
             el.vehicleLevelInput.value = '';
+            state.formIcon = vehicleIconName(vehicle);
+            state.formColor = vehicleColor(vehicle);
             el.vehicleDelete.hidden = false;
         } else {
             el.vehicleDialogTitle.textContent = 'Añadir coche';
@@ -865,8 +973,11 @@ const GPGarage = (() => {
             if (!el.vehicleFuelInput.value) {
                 el.vehicleFuelInput.value = 'gasoleo_a';
             }
+            state.formIcon = DEFAULT_ICON;
+            state.formColor = DEFAULT_COLOR;
             el.vehicleDelete.hidden = true;
         }
+        renderLookChoices();
         updateVehicleUnits();
         el.vehicleDialog.showModal();
     }
@@ -888,9 +999,9 @@ const GPGarage = (() => {
         const now = new Date().toISOString();
         let vehicle = state.editingVehicle;
         if (vehicle) {
-            vehicle = { ...vehicle, name, fuel: el.vehicleFuelInput.value, tankCapacity: tank, homologated, odometer, odometerAt: now, updatedAt: now };
+            vehicle = { ...vehicle, name, fuel: el.vehicleFuelInput.value, icon: state.formIcon, color: state.formColor, tankCapacity: tank, homologated, odometer, odometerAt: now, updatedAt: now };
         } else {
-            vehicle = { id: GarageStore.newId(), name, fuel: el.vehicleFuelInput.value, tankCapacity: tank, homologated, odometer, odometerAt: now, createdAt: now, updatedAt: now };
+            vehicle = { id: GarageStore.newId(), name, fuel: el.vehicleFuelInput.value, icon: state.formIcon, color: state.formColor, tankCapacity: tank, homologated, odometer, odometerAt: now, createdAt: now, updatedAt: now };
         }
         if (el.vehicleLevelInput.value !== '') {
             vehicle = { ...vehicle, startLevel: Number(el.vehicleLevelInput.value), startOdometer: odometer, startAt: now };
@@ -1854,6 +1965,7 @@ const GPGarage = (() => {
     });
 
     load().then(() => {
+        renderPicker();
         announceActive();
         if (GP.currentView() === 'garage') {
             render();

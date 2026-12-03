@@ -33,8 +33,8 @@
     ul, ol.steps { margin: 0 0 4mm; padding-left: 6mm; }
     li { margin-bottom: 1.5mm; }
     ol.steps { counter-reset: step; list-style: none; padding: 0; }
-    ol.steps li { counter-increment: step; display: flex; gap: 4mm; padding: 3mm 4mm; background: var(--soft); border-left: 4px solid var(--orange); margin-bottom: 2.5mm; break-inside: avoid; }
-    ol.steps li::before { content: counter(step); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14pt; color: var(--orange-dark); min-width: 6mm; }
+    ol.steps li { counter-increment: step; position: relative; padding: 3mm 4mm 3mm 13mm; background: var(--soft); border-left: 4px solid var(--orange); margin-bottom: 2.5mm; break-inside: avoid; }
+    ol.steps li::before { content: counter(step); position: absolute; left: 4mm; top: 2.2mm; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14pt; color: var(--orange-dark); }
     .tip { border: 2px solid var(--ink); background: var(--soft); padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
     .tip strong.label { display: inline-block; background: var(--ink); color: #FFFFFF; padding: 0.5mm 2.5mm; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 2mm; }
     .warn { border-left: 5px solid var(--orange); background: #FFF0E3; padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
@@ -55,15 +55,16 @@
     <div>
         <h1>GASOLINERA<span class="plus">+</span></h1>
         <div class="subtitle">Guía de uso</div>
-        <p class="lead">Encuentra la gasolina más barata cerca de ti o en tu ruta, lleva las cuentas de tu coche y descubre cuánto ahorras. Todo lo personal se queda en tu móvil.</p>
+        <p class="lead">Encuentra la gasolina más barata cerca de ti o en tu ruta, en España, Portugal y Francia. Lleva las cuentas de tus coches y descubre cuánto ahorras. Todo lo personal se queda en tu móvil.</p>
     </div>
-    <div class="foot">Precios oficiales del Ministerio para la Transición Ecológica · Mapas de OpenStreetMap · Proyecto independiente</div>
+    <div class="foot">Precios oficiales de España, Portugal y Francia · Mapas de OpenStreetMap · Proyecto independiente</div>
 </div>
 
 <div class="toc">
     <h2>Contenido</h2>
     <ol>
         <li>Primeros pasos</li>
+        <li>Países e idiomas</li>
         <li>Buscar gasolineras</li>
         <li>La ficha de una gasolinera</li>
         <li>Favoritas y comparador</li>
@@ -86,30 +87,49 @@
         <tr><td>Listado</td><td>Gasolineras cerca de ti, en lista y en mapa a la vez.</td></tr>
         <tr><td>Ruta</td><td>Calcular un viaje y ver dónde te conviene repostar por el camino.</td></tr>
         <tr><td>Coche</td><td>Tu coche, tus repostajes, tus viajes y tus comparaciones.</td></tr>
-        <tr><td>Estad.</td><td>Cómo evolucionan los precios en España.</td></tr>
+        <tr><td>Estad.</td><td>Cómo evolucionan los precios del país que estás viendo.</td></tr>
         <tr><td>Info</td><td>Quién hace la app, aviso legal y esta guía.</td></tr>
     </table>
     <h3>Al abrir la app por primera vez</h3>
     <ol class="steps">
         <li>Te pedirá permiso para usar tu ubicación. Con ella verás las gasolineras que tienes cerca. Si prefieres no darlo, puedes buscar por pueblo, calle o marca.</li>
-        <li>Elige tu carburante en el primer selector (Gasóleo A, Gasolina 95 E5…). La app lo recordará.</li>
-        <li>Si tienes coche, ve a <span class="pill dark">Coche</span> y añádelo: así la app adapta el carburante y hace todos los cálculos por ti.</li>
+        <li>Elige tu carburante en el primer selector (Gasóleo A, Gasolina 95 E5…). La app lo recordará, igual que el radio, el orden y «abierto ahora» de cada país.</li>
+        <li>Si tienes coche, ve a <span class="pill dark">Coche</span> y añádelo: así la app adapta el carburante y hace todos los cálculos por ti. Si tienes varios, al abrir la app eliges con cuál sales.</li>
     </ol>
     <div class="tip"><strong class="label">Sin cuentas</strong> No hay registro ni contraseñas. Tus coches, repostajes y viajes se guardan solo en tu dispositivo.</div>
 </section>
 
 <section class="chapter">
-    <h2><span class="num">02</span> Buscar gasolineras</h2>
+    <h2><span class="num">02</span> Países e idiomas</h2>
+    <p>Gasolinera+ muestra los precios oficiales de tres países. Toca el logo de arriba y elige:</p>
+    <table>
+        <tr><th>País</th><th>Fuente de los precios</th></tr>
+        <tr><td>España</td><td>Ministerio para la Transición Ecológica.</td></tr>
+        <tr><td>Portugal</td><td>DGEG (Direção-Geral de Energia e Geologia).</td></tr>
+        <tr><td>Francia</td><td>prix-carburants.gouv.fr.</td></tr>
+    </table>
+    <ul>
+        <li>La app está en <strong>español, portugués y francés</strong>. El país y el idioma son independientes: puedes ver Portugal en español.</li>
+        <li>Cada país guarda lo suyo: favoritas, comparador, carburante, radio, orden y «abierto ahora».</li>
+        <li>Si estás fuera del país elegido, la app no busca «cerca de ti»: te enseña las más baratas de ese país y te lo avisa.</li>
+        <li>Tu coche puede usar cualquier carburante de los tres países, para viajar sin cambiar su configuración.</li>
+        <li>Las <strong>rutas entre países</strong> (por ejemplo Bilbao–Lisboa o Madrid–Burdeos) enseñan las gasolineras más baratas a ambos lados de la frontera. La primera vez, la app descarga el mapa de carreteras de Portugal o Francia.</li>
+    </ul>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">03</span> Buscar gasolineras</h2>
     <p>En <span class="pill dark">Listado</span> ves las gasolineras cercanas ordenadas por precio y un mapa con todas ellas.</p>
     <h3>Los filtros</h3>
     <table>
         <tr><th>Filtro</th><th>Opciones</th></tr>
         <tr><td>Carburante</td><td>Gasóleo A, Gasolina 95 y 98, GLP y muchos más.</td></tr>
-        <tr><td>Radio</td><td>1, 3, 5, 10 o 25 km alrededor de ti.</td></tr>
-        <tr><td>Orden</td><td>Más barata o más cercana.</td></tr>
-        <tr><td>Horario</td><td>Cualquiera, abiertas 24 horas o abiertas ahora.</td></tr>
+        <tr><td>Radio</td><td>1, 3, 5, 10 o 25 km alrededor de ti. Se recuerda.</td></tr>
+        <tr><td>Orden</td><td>Más barata o más cercana. Se recuerda.</td></tr>
+        <tr><td>Horario</td><td>Cualquiera, abiertas 24 horas o abiertas ahora. Se recuerda.</td></tr>
     </table>
-    <p>Cambia cualquiera y pulsa <span class="pill">Buscar gasolineras</span>. Mientras busca, verás «Buscando…».</p>
+    <p>Cambia cualquiera y pulsa <span class="pill">Buscar gasolineras</span>. Mientras busca, verás «Buscando…». La próxima vez que abras la app, los filtros estarán como los dejaste, uno por país.</p>
+    <p>Cada gasolinera de la lista muestra <strong>solo el precio del carburante que has elegido</strong>, grande y claro. Los demás precios están dentro de la ficha.</p>
     <h3>Buscar por nombre</h3>
     <p>Escribe en el buscador un pueblo, una calle, un código postal o una marca. Puedes juntar varias palabras: <em>repsol amorebieta</em> encuentra las REPSOL de Amorebieta.</p>
     <div class="warn">Si buscas una marca o una calle con tu ubicación activada, solo salen las que están dentro del radio elegido. Si no aparece ninguna, sube el radio o escribe el nombre de otro lugar.</div>
@@ -125,12 +145,12 @@
 </section>
 
 <section class="chapter">
-    <h2><span class="num">03</span> La ficha de una gasolinera</h2>
+    <h2><span class="num">04</span> La ficha de una gasolinera</h2>
     <p>Pulsa <span class="pill dark">Ver ficha</span> en cualquier gasolinera. Mientras se prepara, verás «Cargando…» y la ficha se abrirá cuando esté completa, con su gráfico.</p>
     <table>
         <tr><th>Elemento</th><th>Qué muestra o hace</th></tr>
         <tr><td>Marca</td><td>El nombre de la gasolinera en una etiqueta negra.</td></tr>
-        <tr><td>Precios</td><td>Todos los carburantes, con una flecha: ▲ sube, ▼ baja, = igual que ayer.</td></tr>
+        <tr><td>Precios</td><td>Todos los carburantes (en la lista solo sale el que elegiste), con una flecha: ▲ sube, ▼ baja, = igual que ayer.</td></tr>
         <tr><td>Horario</td><td>Si está abierta ahora, o cuándo abre.</td></tr>
         <tr><td>Media de la zona</td><td>Cómo está su precio frente a las demás del mismo municipio.</td></tr>
         <tr><td>Gráfico</td><td>Los precios de los últimos 14 días.</td></tr>
@@ -140,7 +160,7 @@
 </section>
 
 <section class="chapter">
-    <h2><span class="num">04</span> Favoritas y comparador</h2>
+    <h2><span class="num">05</span> Favoritas y comparador</h2>
     <h3>Favoritas ♥</h3>
     <p>Pulsa el corazón de la ficha para guardar una gasolinera. Las tienes todas en el botón del corazón de arriba. Desde ahí puedes activar los <strong>avisos de bajada de precio</strong>: te avisaremos cuando una favorita baje.</p>
     <h3>Comparador</h3>
@@ -148,7 +168,7 @@
 </section>
 
 <section class="chapter">
-    <h2><span class="num">05</span> Planificar una ruta</h2>
+    <h2><span class="num">06</span> Planificar una ruta</h2>
     <p>En <span class="pill dark">Ruta</span> indica el origen y el destino. Puedes usar <strong>Mi ubicación</strong>, escribir un pueblo o una dirección, o tocar el mapa para elegir el destino.</p>
     <ol class="steps">
         <li>Marca <strong>Evitar peajes</strong> si no quieres pagar: la ruta se recalcula sin autopistas de pago (puede tardar algo más).</li>
@@ -162,9 +182,11 @@
 </section>
 
 <section class="chapter">
-    <h2><span class="num">06</span> Tu coche y tus repostajes</h2>
+    <h2><span class="num">07</span> Tu coche y tus repostajes</h2>
     <h3>Añadir tu coche</h3>
-    <p>En <span class="pill dark">Coche</span> pulsa <strong>Añadir mi coche</strong> y rellena nombre, carburante, capacidad del depósito, consumo homologado y kilómetros actuales. Puedes tener varios coches y cambiar de uno a otro.</p>
+    <p>En <span class="pill dark">Coche</span> pulsa <strong>Añadir mi coche</strong> y rellena nombre, carburante, capacidad del depósito, consumo homologado y kilómetros actuales.</p>
+    <h3>Varios coches, con su icono y su color</h3>
+    <p>En <strong>Icono y color</strong> elige un dibujo (coche, moto, tractor, furgoneta, camión o bici) y un color para cada vehículo. Si tienes más de uno, arriba verás un selector para cambiar de coche y, al abrir la app, eliges con cuál sales. El carburante de ese coche pasa a ser el de la búsqueda.</p>
     <h3>Lo que ves</h3>
     <ul>
         <li>Una barra con lo que te queda en el depósito y tu autonomía estimada.</li>
@@ -188,20 +210,20 @@
 </section>
 
 <section class="chapter">
-    <h2><span class="num">07</span> Comparar lo que pagas con la media</h2>
+    <h2><span class="num">08</span> Comparar lo que pagas con la media</h2>
     <p>La app guarda en tu móvil la media de precios de cada día. Así sabe si lo que pagaste estuvo por encima o por debajo.</p>
     <table>
         <tr><th>Botón</th><th>Qué compara</th></tr>
-        <tr><td>Por repostaje</td><td>Cada repostaje frente a la media de España y de tu zona ese día.</td></tr>
+        <tr><td>Por repostaje</td><td>Cada repostaje frente a la media de su país y de tu zona ese día.</td></tr>
         <tr><td>Por semana</td><td>Todo lo que repostaste cada semana frente a la media de esa semana.</td></tr>
         <tr><td>Por mes</td><td>Lo mismo por meses.</td></tr>
     </table>
-    <p>Debajo del gráfico verás un texto claro: «Gracias a Gasolinera+ llevas ahorrados unos X €» o «Vas unos X € por encima de la media», por separado frente a España y frente a tu zona.</p>
+    <p>Debajo del gráfico verás un texto claro: «Gracias a Gasolinera+ llevas ahorrados unos X €» o «Vas unos X € por encima de la media», por separado frente a tu país y frente a tu zona.</p>
     <div class="tip"><strong class="label">Para que salga bien</strong> Elige siempre la gasolinera al anotar el repostaje: sin ella no se puede comparar con tu zona. La comparación por semanas y meses funciona en la app instalada.</div>
 </section>
 
 <section class="chapter">
-    <h2><span class="num">08</span> Viajes</h2>
+    <h2><span class="num">09</span> Viajes</h2>
     <p>La app puede grabar tus viajes con el GPS para saber cuántos kilómetros haces, a qué velocidad y cuánto combustible gastas.</p>
     <table>
         <tr><th>Forma</th><th>Cómo funciona</th></tr>
@@ -214,21 +236,21 @@
 </section>
 
 <section class="chapter">
-    <h2><span class="num">09</span> Tu resumen, para guardar y compartir</h2>
+    <h2><span class="num">10</span> Tu resumen, para guardar y compartir</h2>
     <p>En <span class="pill dark">Coche</span>, la tarjeta <strong>Tu resumen</strong> convierte tu gasto en una imagen vertical con los datos clave.</p>
     <ol class="steps">
         <li>Elige el periodo: <em>Este mes</em>, <em>Este año</em> o <em>Todo</em>.</li>
         <li><strong>Guardar imagen</strong> o <strong>Guardar PDF</strong> las deja en tu dispositivo.</li>
         <li><strong>Compartir imagen</strong> abre el menú de compartir de tu móvil.</li>
     </ol>
-    <p>La imagen incluye lo gastado, litros, precio medio, kilómetros, consumo, coste por km, tu repostaje más barato, dónde has repostado más veces y a qué precio, y cuánto ahorras o pagas de más frente a la media de España.</p>
+    <p>La imagen incluye lo gastado, litros, precio medio, kilómetros, consumo, coste por km, tu repostaje más barato, dónde has repostado más veces y a qué precio, y cuánto ahorras o pagas de más frente a la media de tu país.</p>
 </section>
 
 <section class="chapter">
-    <h2><span class="num">10</span> Estadísticas de precios</h2>
+    <h2><span class="num">11</span> Estadísticas de precios</h2>
     <p>En <span class="pill dark">Estad.</span> ves cómo se mueven los precios:</p>
     <ul>
-        <li>Media nacional de un carburante, por día o por mes, con la variación del periodo.</li>
+        <li>Media nacional (del país que estés viendo) de un carburante, por día o por mes, con la variación del periodo.</li>
         <li>Comparación de los carburantes principales.</li>
         <li>Precio medio por provincia, de la más barata a la más cara.</li>
         <li>Cuántas gasolineras hay en cada tramo de precio.</li>
@@ -238,7 +260,7 @@
 </section>
 
 <section class="chapter">
-    <h2><span class="num">11</span> Sin conexión, avisos y copia de seguridad</h2>
+    <h2><span class="num">12</span> Sin conexión, avisos y copia de seguridad</h2>
     <h3>Sin conexión</h3>
     <p>Cuando pierdes la cobertura verás un aviso amarillo. En la app, las gasolineras cercanas, el mapa, tu garaje y tus rutas siguen funcionando con los datos guardados. El histórico de precios y las estadísticas necesitan internet.</p>
     <h3>Mapas sin conexión</h3>
@@ -254,12 +276,12 @@
 </section>
 
 <section class="chapter">
-    <h2><span class="num">12</span> Preguntas frecuentes</h2>
+    <h2><span class="num">13</span> Preguntas frecuentes</h2>
     <dl class="qa">
         <dt>¿Por qué no sale la gasolinera que busco?</dt>
         <dd>Comprueba el radio y el carburante. Si buscas por nombre, prueba con la marca y el pueblo juntos. Algunas gasolineras no venden todos los carburantes.</dd>
         <dt>¿Los precios son de hoy?</dt>
-        <dd>Se actualizan cada día con los datos oficiales del Ministerio. Pueden haber cambiado en el surtidor durante el día.</dd>
+        <dd>Se actualizan cada día con los datos oficiales de cada país. Pueden haber cambiado en el surtidor durante el día.</dd>
         <dt>¿Por qué mi consumo aparece como «homologado»?</dt>
         <dd>Para medir tu consumo real hacen falta al menos dos repostajes con el depósito lleno. Hasta entonces usamos el del fabricante.</dd>
         <dt>Me salté anotar un repostaje. ¿Qué hago?</dt>
@@ -271,7 +293,7 @@
         <dt>Los mapas o los gráficos no cargan.</dt>
         <dd>Comprueba la conexión. Si es muy lenta verás «Cargando…» hasta que termine.</dd>
     </dl>
-    <div class="tip"><strong class="label">Proyecto</strong> Gasolinera+ es un proyecto independiente y sin ánimo de lucro. No está afiliado al Ministerio ni a ninguna marca de gasolineras.</div>
+    <div class="tip"><strong class="label">Proyecto</strong> Gasolinera+ es un proyecto independiente y sin ánimo de lucro. No está afiliado a ningún organismo oficial ni a ninguna marca de gasolineras.</div>
 </section>
 
 </body>

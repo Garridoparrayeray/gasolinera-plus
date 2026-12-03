@@ -438,6 +438,8 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
         </form>
         <button id="back-to-nearby" type="button" hidden>« Volver a gasolineras cerca de mí</button>
 
+        <div id="vehicle-picker" role="group" aria-label="Coche" hidden></div>
+
         <div id="filters-bar">
             <label class="filter-field"><span class="field-label">Carburante</span>
             <select id="filter-fuel" aria-label="Carburante">
@@ -507,7 +509,6 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
             <div id="stations-head" class="desktop-only" aria-hidden="true">
                 <span>Gasolinera</span>
                 <span id="stations-head-primary">Gasóleo A</span>
-                <span id="stations-head-secondary">Gasolina 95</span>
                 <span></span>
             </div>
             <ul id="stations-list"></ul>
@@ -1104,6 +1105,11 @@ foreach (array('es', 'pt', 'fr') as $gpLang) {
             <label>Carburante <select id="vehicle-fuel" required></select></label>
             <label><span id="vehicle-tank-label">Capacidad del depósito (L)</span> <input id="vehicle-tank" type="number" min="5" max="300" step="1" required></label>
             <label><span id="vehicle-homologated-label">Consumo homologado (L/100 km)</span> <input id="vehicle-homologated" type="number" min="1" max="40" step="0.1" required></label>
+            <fieldset class="vehicle-look">
+                <legend>Icono y color</legend>
+                <div id="vehicle-icons" class="vehicle-choices" role="radiogroup" aria-label="Icono"></div>
+                <div id="vehicle-colors" class="vehicle-choices" role="radiogroup" aria-label="Color"></div>
+            </fieldset>
             <label>Kilómetros actuales <input id="vehicle-odometer" type="number" min="0" step="1" required></label>
             <label>Combustible en el depósito ahora
                 <select id="vehicle-level">
