@@ -7,12 +7,14 @@ const GPPriceIndex = (() => {
         es: { tag: 'price-index', folder: 'price-index', syncKey: 'gp_price_index_sync', seed: true },
         pt: { tag: 'price-index-pt', folder: 'price-index-pt', syncKey: 'gp_price_index_sync_pt', seed: false },
         fr: { tag: 'price-index-fr', folder: 'price-index-fr', syncKey: 'gp_price_index_sync_fr', seed: false },
+        it: { tag: 'price-index-it', folder: 'price-index-it', syncKey: 'gp_price_index_sync_it', seed: false },
     };
 
     const state = {
         es: { months: {}, manifest: null, syncing: null },
         pt: { months: {}, manifest: null, syncing: null },
         fr: { months: {}, manifest: null, syncing: null },
+        it: { months: {}, manifest: null, syncing: null },
     };
 
     function filesystem() {

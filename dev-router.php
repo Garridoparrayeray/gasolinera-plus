@@ -1,6 +1,9 @@
 <?php
 
 $uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+$gpCountries = array_keys(json_decode((string)file_get_contents(__DIR__ . '/config/countries.json'), true));
+$gpCodes = implode('|', $gpCountries);
+$gpPrefixes = implode('|', array_filter($gpCountries, fn($code) => $code !== 'es'));
 
 if ($uri === '/api/shell.php' || preg_match('#\.(sqlite|sqlite3|db|env|log)$#i', $uri) || str_contains($uri, '/.')) {
     http_response_code(404);
@@ -27,11 +30,11 @@ if (str_starts_with($uri, '/api/')) {
     require __DIR__ . '/api/index.php';
     return true;
 }
-if ($uri === '/robots.txt' || $uri === '/sitemap.xml' || $uri === '/llms.txt' || preg_match('#^/sitemap-(es|pt|fr)\.xml$#', $uri) || preg_match('#^(/gasolineras|/pt/postos|/fr/stations-service)(/|$)#', $uri)) {
+if ($uri === '/robots.txt' || $uri === '/sitemap.xml' || $uri === '/llms.txt' || preg_match('#^/sitemap-(' . $gpCodes . ')\.xml$#', $uri) || preg_match('#^(/gasolineras|/pt/postos|/fr/stations-service)(/|$)#', $uri)) {
     require __DIR__ . '/api/seo.php';
     return true;
 }
-if ($uri === '/' || preg_match('#^(/(pt|fr))?/stations/#', $uri) || preg_match('#^/(pt|fr)/?$#', $uri)) {
+if ($uri === '/' || preg_match('#^(/(' . $gpPrefixes . '))?/stations/#', $uri) || preg_match('#^/(' . $gpPrefixes . ')/?$#', $uri)) {
     require __DIR__ . '/api/shell.php';
     return true;
 }

@@ -9,6 +9,7 @@ await s.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, de
 const cases = [
     { code: 'pt', lat: 38.7223, lon: -9.1393, query: 'Porto' },
     { code: 'fr', lat: 48.8566, lon: 2.3522, query: 'Lyon' },
+    { code: 'it', lat: 41.9028, lon: 12.4964, query: 'Milano' },
 ];
 
 await go('/?pais=es', 1500);

@@ -15,7 +15,8 @@
   "sources": {
    "es": "Precio Gasoleo A",
    "pt": "Gasóleo simples",
-   "fr": "gazole"
+   "fr": "gazole",
+   "it": "Gasolio"
   },
   "group": "main",
   "color": "#E8710A"
@@ -36,7 +37,8 @@
   "sources": {
    "es": "Precio Gasolina 95 E5",
    "pt": "Gasolina simples 95",
-   "fr": "sp95"
+   "fr": "sp95",
+   "it": "Benzina"
   },
   "group": "main",
   "color": "#1D4E89"
@@ -66,7 +68,8 @@
   },
   "sources": {
    "es": "Precio Gasoleo Premium",
-   "pt": "Gasóleo especial"
+   "pt": "Gasóleo especial",
+   "it": "Gasolio premium"
   },
   "group": "main",
   "color": "#8A3A00"
@@ -82,7 +85,8 @@
   "sources": {
    "es": "Precio Gasolina 98 E5",
    "pt": "Gasolina 98",
-   "fr": "sp98"
+   "fr": "sp98",
+   "it": "Benzina premium"
   },
   "group": "main",
   "color": "#4A90D9"
@@ -127,7 +131,8 @@
   "sources": {
    "es": "Precio Gases licuados del petróleo",
    "pt": "GPL Auto",
-   "fr": "gplc"
+   "fr": "gplc",
+   "it": "GPL"
   },
   "group": "main",
   "color": "#B3261E"
@@ -214,7 +219,8 @@
   },
   "sources": {
    "es": "Precio Gas Natural Comprimido",
-   "pt": "GNC (gás natural comprimido) - €/kg"
+   "pt": "GNC (gás natural comprimido) - €/kg",
+   "it": "Metano"
   },
   "group": "alt",
   "color": "#00897B"
@@ -229,7 +235,8 @@
   },
   "sources": {
    "es": "Precio Gas Natural Licuado",
-   "pt": "GNL (gás natural liquefeito) - €/kg"
+   "pt": "GNL (gás natural liquefeito) - €/kg",
+   "it": "GNL"
   },
   "group": "alt",
   "color": "#5E35B1"
@@ -286,7 +293,8 @@
    "fr": "Gazole renouvelable (HVO)"
   },
   "sources": {
-   "es": "Precio Diésel Renovable"
+   "es": "Precio Diésel Renovable",
+   "it": "HVO"
   },
   "group": "alt",
   "color": "#3E8E41"

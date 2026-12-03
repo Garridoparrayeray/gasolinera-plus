@@ -94,6 +94,32 @@ print('archivos del precache que no existen:', missing_files or 'ninguno')
 if missing_files:
     failures.append('precache con archivos inexistentes')
 
+# Añadir un país: todo lo que no sale solo de config/countries.json tiene que listarlo.
+import json
+countries = list(json.loads(read('config/countries.json')).keys())
+others = [code for code in countries if code != 'es']
+vercel = read('vercel.json')
+lacking = []
+for code in others:
+    if not re.search(r'"/\(([a-z]+\|)*' + code + r'(\|[a-z]+)*\)/stations/', vercel):
+        lacking.append('vercel.json: /' + code + '/stations')
+    if not re.search(r'sitemap-\(([a-z]+\|)*' + code + r'(\|[a-z]+)*\)', vercel):
+        lacking.append('vercel.json: sitemap-' + code)
+rebuild = read('.github/workflows/rebuild-schedule.yml')
+matrix = re.search(r'country: \[([^\]]+)\]', rebuild)
+matrix_codes = [c.strip() for c in matrix.group(1).split(',')] if matrix else []
+for code in countries:
+    if code not in matrix_codes:
+        lacking.append('rebuild-schedule.yml: matriz sin ' + code)
+    if 'data/gasolinera' + ('' if code == 'es' else '-' + code) + '.sqlite' not in rebuild:
+        lacking.append('rebuild-schedule.yml: slim-database sin ' + code)
+    db = json.loads(read('config/countries.json'))[code]['db']
+    if db not in read('.gitignore') and code != 'es':
+        lacking.append('.gitignore: ' + db)
+print('países sin dar de alta en algún sitio:', lacking or 'ninguno')
+if lacking:
+    failures.append('país sin dar de alta: ' + ', '.join(lacking))
+
 for unit in own_files('tests/*-test.php'):
     result = subprocess.run([PHP, unit], capture_output=True, text=True)
     print(os.path.basename(unit), result.stdout.strip()[-300:])

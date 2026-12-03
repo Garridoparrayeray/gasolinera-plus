@@ -23,6 +23,7 @@ const GPRoute = (() => {
         costNote: $('route-cost-note'),
         count: $('route-count'),
         toll: $('route-toll'),
+        border: $('route-border'),
         navigate: $('route-navigate'),
         clearStop: $('route-clear-stop'),
         tank: $('route-tank'),
@@ -72,7 +73,7 @@ const GPRoute = (() => {
         return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
     }
 
-    const COUNTRY_NAMES = { es: 'España', pt: 'Portugal', fr: 'Francia' };
+    const COUNTRY_NAMES = Object.fromEntries(Object.entries(window.GP_COUNTRIES).map(([code, country]) => [code, country.name.es]));
 
     function setStatus(text) {
         el.status.textContent = text;
@@ -632,6 +633,11 @@ const GPRoute = (() => {
         }
         el.duration.textContent = duration;
         el.toll.hidden = !result.toll;
+        const path = (result.path || []).map((code) => GPCountry.countryName(code));
+        el.border.hidden = path.length < 2;
+        if (path.length > 1) {
+            el.border.textContent = GPCountry.tr('Cruzas la frontera: {0}. Cambian los peajes, los límites de velocidad y los precios del carburante.').replace('{0}', path.join(' → '));
+        }
         el.clearStop.hidden = !state.stop;
         el.result.hidden = false;
     }

@@ -228,6 +228,39 @@ const GPRouter = (() => {
         return countries;
     }
 
+    // Países por los que pasa una ruta, en orden. Se ignoran los tramos de menos de 3 km (el borde de una casilla
+    // no coincide al metro con la frontera).
+    function countryPath(manifest, coords) {
+        const size = manifest.tileDeg;
+        const runs = [];
+        for (let i = 0; i < coords.length; i++) {
+            const country = manifest.cells[`${Math.floor(coords[i][0] / size)}_${Math.floor(coords[i][1] / size)}`];
+            if (!country) {
+                continue;
+            }
+            let length = 0;
+            if (i > 0) {
+                length = metersBetween(coords[i - 1][0], coords[i - 1][1], coords[i][0], coords[i][1]);
+            }
+            const last = runs[runs.length - 1];
+            if (last && last.country === country) {
+                last.meters += length;
+            } else {
+                runs.push({ country, meters: length });
+            }
+        }
+        const path = [];
+        for (const run of runs) {
+            if (run.meters < 3000 && runs.length > 1) {
+                continue;
+            }
+            if (path[path.length - 1] !== run.country) {
+                path.push(run.country);
+            }
+        }
+        return path;
+    }
+
     function parseTile(buffer) {
         const magic = String.fromCharCode(...new Uint8Array(buffer, 0, 4));
         if (magic !== 'GPRT') {
@@ -945,5 +978,5 @@ const GPRouter = (() => {
         }
     }
 
-    return { Router, parsePart, parseTile, metersBetween, tileKeysAround, countriesFor };
+    return { Router, parsePart, parseTile, metersBetween, tileKeysAround, countriesFor, countryPath };
 })();

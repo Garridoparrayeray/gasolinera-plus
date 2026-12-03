@@ -492,7 +492,7 @@ const GPGarage = (() => {
     }
 
     function refuelCountry(refuel) {
-        if (refuel.pais === 'pt' || refuel.pais === 'fr') {
+        if (window.GP_COUNTRIES && window.GP_COUNTRIES[refuel.pais]) {
             return refuel.pais;
         }
         return 'es';

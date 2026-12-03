@@ -11,6 +11,7 @@ class Seo
     public const PROFILES = [
         'es' => ['section' => 'gasolineras', 'report' => 'informe', 'archive' => 'historico', 'lang' => 'es', 'locale' => 'es_ES', 'iso' => 'ES', 'fuels' => ['gasoleo_a', 'gasolina_95_e5', 'gasoleo_premium', 'gasolina_98_e5']],
         'pt' => ['section' => 'postos', 'report' => 'relatorio', 'archive' => 'historico', 'lang' => 'pt', 'locale' => 'pt_PT', 'iso' => 'PT', 'fuels' => ['gasoleo_a', 'gasolina_95_e5', 'gasoleo_premium', 'gasolina_98_premium']],
+        'it' => ['section' => 'distributori', 'report' => 'rapporto', 'archive' => 'archivio', 'lang' => 'es', 'locale' => 'es_ES', 'iso' => 'IT', 'seo' => false, 'fuels' => ['gasoleo_a', 'gasolina_95_e5', 'gasoleo_premium', 'gasolina_98_e5']],
         'fr' => ['section' => 'stations-service', 'report' => 'rapport', 'archive' => 'archives', 'lang' => 'fr', 'locale' => 'fr_FR', 'iso' => 'FR', 'fuels' => ['gasoleo_a', 'gasolina_95_e10', 'gasolina_98_e5', 'gasolina_95_e85']],
     ];
 

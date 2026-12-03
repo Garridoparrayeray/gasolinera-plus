@@ -53,7 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for C in es pt fr; do
+          for C in $(python3 -c "import json; print(' '.join(json.load(open('config/countries.json'))))"); do
             DB=$(python3 -c "import json; print(json.load(open('config/countries.json'))['$C']['db'])")
             LITE=$(python3 -c "import json; print(json.load(open('config/countries.json'))['$C']['lite'])")
             mkdir -p "$RUNNER_TEMP/$C"
@@ -63,6 +63,9 @@ jobs:
               echo "$C: datos de la release"
             elif [ -f "$DB" ]; then
               echo "::warning::$C: no hay release; se usan los datos del repositorio"
+            else
+              echo "::warning::$C: no hay release ni datos; se descargan de la fuente oficial"
+              php scripts/build-database.php --mode=daily --country="$C" || echo "::warning::$C: no se pudo descargar de la fuente"
             fi
           done
           ls -la data

@@ -11,6 +11,7 @@ const cases = [
     { code: 'es', lat: 43.263, lon: -2.935, place: '', fuel: 'Gasóleo A' },
     { code: 'pt', lat: 38.7223, lon: -9.1393, place: 'Portugal', fuel: 'Gasóleo' },
     { code: 'fr', lat: 48.8566, lon: 2.3522, place: 'France', fuel: 'Gazole' },
+    { code: 'it', lat: 41.9028, lon: 12.4964, place: 'Italia', fuel: 'Gasóleo A', lang: 'es' },
 ];
 
 await go('/?pais=es', 1500);
@@ -21,7 +22,7 @@ for (const c of cases) {
     await s.setGeolocation(c.lat, c.lon);
     await go(`/?pais=${c.code}`, 3000);
     check(`${c.code}: país activo`, (await ev('GPCountry.code')) === c.code);
-    check(`${c.code}: idioma del país`, (await ev('document.documentElement.lang')) === c.code);
+    check(`${c.code}: idioma del país`, (await ev('document.documentElement.lang')) === (c.lang || c.code));
     check(`${c.code}: nombre en la cabecera`, (await ev("document.getElementById('app-title-country').textContent")) === c.place);
     const loaded = await waitFor("document.querySelectorAll('.station-card, #stations-list li').length > 0", 12000);
     check(`${c.code}: lista con gasolineras`, loaded);

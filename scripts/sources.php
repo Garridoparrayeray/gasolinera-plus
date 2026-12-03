@@ -13,6 +13,8 @@ const SOURCE_FR_FIELDS = 'id,latitude,longitude,cp,ville,adresse,pop,departement
 const SOURCE_MAX_PRICE_AGE_DAYS = 10;
 const SOURCE_ES_XLS = 'https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls';
 
+require_once __DIR__ . '/source-italy.php';
+
 function countriesConfig(): array
 {
     return json_decode((string)file_get_contents(__DIR__ . '/../config/countries.json'), true);

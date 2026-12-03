@@ -280,6 +280,9 @@ function fetchCountrySnapshot(?string $source, string $country, \PDO $pdo): arra
     if ($country === 'fr') {
         return fetchFrance($pdo);
     }
+    if ($country === 'it') {
+        return fetchItaly();
+    }
     if ($source === null) {
         try {
             return fetchSnapshotFirst([SOURCE_CURRENT, SOURCE_CURRENT_LEGACY]);
