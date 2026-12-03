@@ -199,7 +199,7 @@ Sentido único: `onewayOf` interpreta `oneway` (`yes/1/true` → 1, `-1/reverse`
 
 ## 6. Mapas sin conexión
 
-`tools/maps/build-maps.mjs` extrae de la última compilación de **Protomaps** (mapa vectorial de OpenStreetMap en formato PMTiles) una región por zona, definidas en `tools/maps/regions.json` con su `id`, país (`country`), nombre y caja (`bbox`), `minzoom 12` y `maxzoom 15`. Hay 39 regiones: 19 de España (una por comunidad autónoma), 7 de Portugal y 13 de Francia. Se publican como assets de la release `offline-maps` junto con un `index.json` con país, nombre, fichero y tamaño; la app los agrupa por país. El límite de tamaño de un asset de GitHub es 2 GB (`maxBytes`). Al publicar, `offline-maps.yml` borra de la release los ficheros que ya no figuran en `index.json`.
+`tools/maps/build-maps.mjs` extrae de la última compilación de **Protomaps** (mapa vectorial de OpenStreetMap en formato PMTiles) una región por zona, definidas en `tools/maps/regions.json` con su `id`, país (`country`), nombre y caja (`bbox`), `minzoom 12` y `maxzoom 15`. Hay 59 regiones: 19 de España (una por comunidad autónoma), 7 de Portugal, 13 de Francia y 20 de Italia (una por región). Se publican como assets de la release `offline-maps` junto con un `index.json` con país, nombre, fichero y tamaño; la app los agrupa por país. El límite de tamaño de un asset de GitHub es 2 GB (`maxBytes`). Al publicar, `offline-maps.yml` borra de la release los ficheros que ya no figuran en `index.json`.
 
 ## 7. Procesos automáticos (GitHub Actions)
 
