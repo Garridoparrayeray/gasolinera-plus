@@ -1034,8 +1034,8 @@ function seoLlms(): void
     header('Content-Type: text/plain; charset=utf-8');
     seoCache(86400);
     echo "# Gasolinera+\n\n";
-    echo "> Precios de gasolina y diésel de las gasolineras de España, Portugal y Francia, actualizados cada día con los datos oficiales de cada país.\n\n";
-    echo "Gasolinera+ permite ver la gasolinera más barata cerca de ti, comparar precios por provincia y municipio, calcular rutas entre los tres países con paradas de repostaje y llevar el gasto y el consumo de tu coche. La web es gratuita y no requiere cuenta. Está en español, portugués y francés.\n\n";
+    echo "> Precios de gasolina y diésel de las gasolineras de España, Portugal, Francia e Italia, actualizados cada día con los datos oficiales de cada país.\n\n";
+    echo "Gasolinera+ permite ver la gasolinera más barata cerca de ti, comparar precios por provincia y municipio, calcular rutas entre los países con paradas de repostaje y llevar el gasto y el consumo de tu coche. La web es gratuita y no requiere cuenta. Está en español, portugués, francés e italiano.\n\n";
     echo "Mapa de sitio general: " . $base . "/sitemap.xml\n\n";
     foreach (Country::withSeo() as $code) {
         $country = Country::all()[$code];

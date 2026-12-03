@@ -153,13 +153,10 @@ def main():
     else:
         passing.append(f'sitemap.xml con {len(locs)} entradas')
     for path in PAGES:
-        lang = None
-        if path.startswith('/pt'):
-            lang = 'pt'
-        elif path.startswith('/fr'):
-            lang = 'fr'
-        else:
-            lang = 'es'
+        first = path.strip('/').split('/')[0]
+        lang = 'es'
+        if first in ('pt', 'fr', 'it'):
+            lang = first
         audit(path, lang)
     print('CRÍTICOS')
     print('\n'.join(' - ' + c for c in critical) or ' (ninguno)')
