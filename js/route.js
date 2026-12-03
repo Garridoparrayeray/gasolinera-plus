@@ -302,8 +302,10 @@ const GPRoute = (() => {
         }
         GPMaps.addBaseLayers(state.map);
         state.routeLayer = L.layerGroup().addTo(state.map);
-        state.canvas = L.canvas({ padding: 0.5 });
+        state.map.createPane('stationsPane').style.zIndex = 450;
+        state.canvas = L.canvas({ padding: 0.5, pane: 'stationsPane' });
         state.stationLayer = L.layerGroup().addTo(state.map);
+        state.map.on('zoomend', resizeMarkers);
         state.pointLayer = L.layerGroup().addTo(state.map);
         state.map.on('click', (event) => {
             state.to = { lat: event.latlng.lat, lon: event.latlng.lng, label: `Punto del mapa (${number(event.latlng.lat, 4)}, ${number(event.latlng.lng, 4)})` };
@@ -572,6 +574,27 @@ const GPRoute = (() => {
         return picked;
     }
 
+    // Con el mapa alejado, una ruta larga tiene decenas de gasolineras muy juntas: puntos pequeños para
+    // que se vea la línea; crecen al acercar el mapa.
+    function markerRadius() {
+        const zoom = state.map.getZoom();
+        if (zoom <= 6) {
+            return 3.5;
+        }
+        if (zoom <= 8) {
+            return 5;
+        }
+        if (zoom <= 10) {
+            return 6;
+        }
+        return 7;
+    }
+
+    function resizeMarkers() {
+        const radius = markerRadius();
+        state.stationLayer.eachLayer((marker) => marker.setRadius(radius));
+    }
+
     function renderStations() {
         const fuel = el.filterFuel.value;
         const unit = AlertsStore.unitFor(fuel);
@@ -640,7 +663,7 @@ const GPRoute = (() => {
 
             const marker = L.circleMarker([station.lat, station.lon], {
                 renderer: state.canvas,
-                radius: 7,
+                radius: markerRadius(),
                 color: 'white',
                 weight: 1,
                 fillColor: priceColor(entry.price, min, max),
