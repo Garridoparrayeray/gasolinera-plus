@@ -1,10 +1,10 @@
 # Funcionalidades por versión
 
-Gasolinera+ muestra los precios oficiales de **España, Portugal y Francia** (versión 1.9.2) y existe en cuatro formas. Este documento dice qué hace cada una y qué necesita.
+Gasolinera+ muestra los precios oficiales de **España, Portugal, Francia e Italia** (versión 1.9.2) y existe en cuatro formas. Este documento dice qué hace cada una y qué necesita.
 
 | Versión | Cómo se usa | Datos de gasolineras |
 |---|---|---|
-| **Web** | Navegador, `gasolineraplus.app` (España), `/pt` (Portugal) y `/fr` (Francia) | Servidor (API PHP) y, si están descargados, copia local |
+| **Web** | Navegador, `gasolineraplus.app` (España), `/pt` (Portugal), `/fr` (Francia) y `/it` (Italia) | Servidor (API PHP) y, si están descargados, copia local |
 | **Web instalable (PWA)** | "Añadir a pantalla de inicio" | Igual que la web, con caché del navegador |
 | **Android** | APK (prueba: enlace en la pestaña Info) | Copia local descargada; el servidor solo si falta |
 | **iPhone** | Compilación de iOS (Capacitor) | Igual que Android |
@@ -23,8 +23,8 @@ Gasolinera+ muestra los precios oficiales de **España, Portugal y Francia** (ve
 | Histórico oficial de precios | 400 días | 400 días | 400 días |
 
 - **Cambiar de país o de idioma.** Se toca el logo y aparece el selector. El país y el idioma son independientes: se puede ver Portugal en español. La app recuerda la última elección y cada país guarda sus propias favoritas, comparador, carburante elegido y copia de precios sin conexión.
-- **Idiomas.** Toda la app (menús, avisos, resumen, ficha, horarios) está en español, portugués y francés. Los avisos de bajada de precio llegan en el idioma de la app.
-- **Coche.** El coche puede usar cualquier carburante de los tres países, para viajar con él sin cambiar su configuración.
+- **Idiomas.** Toda la app (menús, avisos, resumen, ficha, horarios) está en español, portugués, francés e italiano. Los avisos de bajada de precio llegan en el idioma de la app.
+- **Coche.** El coche puede usar cualquier carburante de los países, para viajar con él sin cambiar su configuración.
 - **Si estás fuera del país elegido.** La app no busca «cerca de ti»: enseña las gasolineras más baratas de ese país y lo avisa.
 - **Garaje.** Cada repostaje se compara con la media oficial de su país.
 
@@ -38,14 +38,14 @@ Italia funciona desde `/it` con los precios del Ministero delle Imprese e del Ma
 
 | Función | Web / PWA | Android | iPhone |
 |---|---|---|---|
-| Elegir país (España, Portugal, Francia) e idioma (es, pt, fr) | Sí | Sí | Sí |
+| Elegir país (España, Portugal, Francia, Italia) e idioma (es, pt, fr, it) | Sí | Sí | Sí |
 | Buscar gasolineras cerca, por radio, combustible, horario y orden | Sí | Sí | Sí |
 | «Abierto ahora» con la hora local de la gasolinera y horario escrito día por día en la ficha | Sí | Sí (sin red, la ficha enseña el horario sin interpretar) | Sí (igual) |
 | Estadísticas y mapa de calor de cada país con sus propios carburantes principales | Sí | Sí | Sí |
 | Búsqueda por nombre, calle, municipio, CP o varias palabras ("repsol amorebieta") | Sí | Sí | Sí |
 | Mapa con agrupación de puntos y mapa de calor de precios | Sí | Sí | Sí |
 | Mapas y datos sin conexión | Parcial (caché) | Sí | Sí |
-| Mapas sin conexión por regiones, agrupadas por país (España, Portugal, Francia) | No | Sí | Sí |
+| Mapas sin conexión por regiones, agrupadas por país (España, Portugal, Francia; Italia pendiente) | No | Sí | Sí |
 | Ruta con desvío y gasolineras en el camino | Sí | Sí | Sí |
 | Ruta entre países (Bilbao–Lisboa, Madrid–Burdeos) con las gasolineras más baratas a ambos lados de la frontera | Sí | Sí | Sí |
 | Favoritas y comparador | Sí | Sí | Sí |
@@ -57,11 +57,11 @@ Italia funciona desde `/it` con los precios del Ministero delle Imprese e del Ma
 | Detección automática de viajes (actividad física) | No | Sí | Sí |
 | Viaje automático al conectar el Bluetooth del coche | No | No incluido en la 1.0 (desactivado) | No (iOS no lo permite) |
 | Avisos de precio de favoritas | Se pueden activar, pero en el navegador puede que no lleguen con la web cerrada (funcionan en Chrome de Android con la web instalada) | Sí | Sí |
-| Copia de seguridad del garaje (exportar e importar), con las favoritas de los tres países | Sí | Sí | Sí |
+| Copia de seguridad del garaje (exportar e importar), con las favoritas de los países | Sí | Sí | Sí |
 
 ## Rutas entre países
 
-El mapa de carreteras de España viene dentro de la app. Los de Portugal (unos 14 MB) y Francia (unos 87 MB) se descargan la primera vez que una ruta pasa por allí y se quedan en el móvil; sin ellos, la ruta no se puede calcular fuera de España. Para buscar gasolineras a lo largo de la ruta, la app carga también las gasolineras de cada país que atraviesa. El origen y el destino se pueden escribir en cualquiera de los tres países.
+El mapa de carreteras de España viene dentro de la app. Los de Portugal (unos 14 MB), Francia (unos 87 MB) e Italia se descargan la primera vez que una ruta pasa por allí y se quedan en el móvil; sin ellos, la ruta no se puede calcular fuera de España. Para buscar gasolineras a lo largo de la ruta, la app carga también las gasolineras de cada país que atraviesa. El origen y el destino se pueden escribir en cualquiera de los países.
 
 ## Dónde se guardan tus datos
 

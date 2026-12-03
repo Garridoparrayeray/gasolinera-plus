@@ -213,6 +213,14 @@
       "destination": "/api/seo.php"
     },
     {
+      "source": "/it/distributori",
+      "destination": "/api/seo.php"
+    },
+    {
+      "source": "/it/distributori/(.*)",
+      "destination": "/api/seo.php"
+    },
+    {
       "source": "/(pt|fr|it)/stations/(.*)",
       "destination": "/api/shell.php"
     },

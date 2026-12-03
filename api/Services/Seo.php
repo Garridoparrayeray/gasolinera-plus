@@ -11,7 +11,7 @@ class Seo
     public const PROFILES = [
         'es' => ['section' => 'gasolineras', 'report' => 'informe', 'archive' => 'historico', 'lang' => 'es', 'locale' => 'es_ES', 'iso' => 'ES', 'fuels' => ['gasoleo_a', 'gasolina_95_e5', 'gasoleo_premium', 'gasolina_98_e5']],
         'pt' => ['section' => 'postos', 'report' => 'relatorio', 'archive' => 'historico', 'lang' => 'pt', 'locale' => 'pt_PT', 'iso' => 'PT', 'fuels' => ['gasoleo_a', 'gasolina_95_e5', 'gasoleo_premium', 'gasolina_98_premium']],
-        'it' => ['section' => 'distributori', 'report' => 'rapporto', 'archive' => 'archivio', 'lang' => 'es', 'locale' => 'es_ES', 'iso' => 'IT', 'seo' => false, 'fuels' => ['gasoleo_a', 'gasolina_95_e5', 'gasoleo_premium', 'gasolina_98_e5']],
+        'it' => ['section' => 'distributori', 'report' => 'rapporto', 'archive' => 'archivio', 'lang' => 'it', 'locale' => 'it_IT', 'iso' => 'IT', 'fuels' => ['gasoleo_a', 'gasolina_95_e5', 'gasoleo_premium', 'gasolina_98_e5']],
         'fr' => ['section' => 'stations-service', 'report' => 'rapport', 'archive' => 'archives', 'lang' => 'fr', 'locale' => 'fr_FR', 'iso' => 'FR', 'fuels' => ['gasoleo_a', 'gasolina_95_e10', 'gasolina_98_e5', 'gasolina_95_e85']],
     ];
 
@@ -110,6 +110,7 @@ class Seo
             'es' => ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
             'pt' => ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
             'fr' => ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+            'it' => ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
         ];
         $parts = explode('-', $iso);
         if (count($parts) !== 3) {
@@ -117,7 +118,7 @@ class Seo
         }
         $lang = self::lang();
         $month = $months[$lang][(int)$parts[1] - 1];
-        if ($lang === 'fr') {
+        if ($lang === 'fr' || $lang === 'it') {
             return (int)$parts[2] . ' ' . $month . ' ' . $parts[0];
         }
         return (int)$parts[2] . ' de ' . $month . ' de ' . $parts[0];

@@ -105,6 +105,11 @@ for code in others:
         lacking.append('vercel.json: /' + code + '/stations')
     if not re.search(r'sitemap-\(([a-z]+\|)*' + code + r'(\|[a-z]+)*\)', vercel):
         lacking.append('vercel.json: sitemap-' + code)
+seo_sections = re.findall(r"'(\w+)' => \['section' => '([^']+)'(?:(?!\]).)*?(?!'seo' => false)", read('api/Services/Seo.php'))
+for code, section in seo_sections:
+    prefix = '' if code == 'es' else '/' + code
+    if '"source": "' + prefix + '/' + section + '/(.*)"' not in vercel:
+        lacking.append('vercel.json: ' + prefix + '/' + section + '/(.*)')
 rebuild = read('.github/workflows/rebuild-schedule.yml')
 matrix = re.search(r'country: \[([^\]]+)\]', rebuild)
 matrix_codes = [c.strip() for c in matrix.group(1).split(',')] if matrix else []

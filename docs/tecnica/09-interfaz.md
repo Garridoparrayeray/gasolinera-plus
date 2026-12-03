@@ -251,7 +251,7 @@ La sección «Conseguir la app» se oculta dentro de la app y en modo instalado 
 
 ## Convenciones de interfaz
 
-- **Idiomas:** español, portugués y francés. Los textos están escritos en español en el código y `GPCountry.tr` (y el traductor del DOM de `country.js`) los pasa al idioma elegido con los diccionarios `config/i18n/*.json`; lo que no tenga traducción queda en español. El castellano usa tuteo. Números y fechas con la configuración regional del idioma (`GPCountry.uiLocale`: `es-ES`, `pt-PT` o `fr-FR`).
+- **Idiomas:** español, portugués, francés e italiano. Los textos están escritos en español en el código y `GPCountry.tr` (y el traductor del DOM de `country.js`) los pasa al idioma elegido con los diccionarios `config/i18n/*.json`; lo que no tenga traducción queda en español. El castellano usa tuteo. Números y fechas con la configuración regional del idioma (`GPCountry.uiLocale`, tomada de `config/languages.json`: `es-ES`, `pt-PT`, `fr-FR` o `it-IT`).
 - **Contraste:** paleta negro + naranja. Tokens en `:root` de `style.css` con variantes para modo claro y oscuro (`prefers-color-scheme`): `--bg`, `--surface`, `--border`, `--primary`, `--accent-bg`, `--btn-bg`… Cualquier color nuevo debe definirse como token y comprobarse en ambos modos.
 - **Tipografía:** una sola, Bricolage Grotesque, para títulos, cifras y texto, también en los gráficos (ficheros locales en `vendor/fonts`).
 - **Movimiento:** se respeta `prefers-reduced-motion`.

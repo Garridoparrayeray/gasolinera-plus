@@ -4,8 +4,8 @@
     "shortcuts": [
         {
             "id": "map",
-            "name": { "eu": "Prezioen mapa", "es": "Mapa de precios", "en": "Price map", "fr": "Carte des prix", "pt": "Mapa de preços" },
-            "description": { "eu": "Ireki gasolindegien mapa", "es": "Abrir el mapa de gasolineras", "en": "Open the fuel station map", "fr": "Ouvrir la carte des stations", "pt": "Abrir o mapa dos postos" },
+            "name": { "eu": "Prezioen mapa", "es": "Mapa de precios", "en": "Price map", "fr": "Carte des prix", "pt": "Mapa de preços", "it": "Mappa dei prezzi" },
+            "description": { "eu": "Ireki gasolindegien mapa", "es": "Abrir el mapa de gasolineras", "en": "Open the fuel station map", "fr": "Ouvrir la carte des stations", "pt": "Abrir o mapa dos postos", "it": "Apri la mappa dei distributori" },
             "url": "/?view=map",
             "color": "#FF7A1A",
             "text_color": "#111111",
@@ -13,8 +13,8 @@
         },
         {
             "id": "stats",
-            "name": { "eu": "Estatistikak", "es": "Estadísticas", "en": "Statistics", "fr": "Statistiques", "pt": "Estatísticas" },
-            "description": { "eu": "Erregaien prezioen bilakaera", "es": "Evolución de precios de carburantes", "en": "Fuel price trends", "fr": "Évolution des prix des carburants", "pt": "Evolução dos preços dos combustíveis" },
+            "name": { "eu": "Estatistikak", "es": "Estadísticas", "en": "Statistics", "fr": "Statistiques", "pt": "Estatísticas", "it": "Statistiche" },
+            "description": { "eu": "Erregaien prezioen bilakaera", "es": "Evolución de precios de carburantes", "en": "Fuel price trends", "fr": "Évolution des prix des carburants", "pt": "Evolução dos preços dos combustíveis", "it": "Andamento dei prezzi dei carburanti" },
             "url": "/?view=stats",
             "color": "#FF7A1A",
             "text_color": "#111111",
@@ -22,8 +22,8 @@
         },
         {
             "id": "favorites",
-            "name": { "eu": "Gasolindegi gogokoak", "es": "Gasolineras favoritas", "en": "Favorite stations", "fr": "Stations favorites", "pt": "Postos favoritos" },
-            "description": { "eu": "Ikusi gordetako gasolindegiak", "es": "Ver mis gasolineras guardadas", "en": "See your saved stations", "fr": "Voir vos stations enregistrées", "pt": "Ver os seus postos guardados" },
+            "name": { "eu": "Gasolindegi gogokoak", "es": "Gasolineras favoritas", "en": "Favorite stations", "fr": "Stations favorites", "pt": "Postos favoritos", "it": "Distributori preferiti" },
+            "description": { "eu": "Ikusi gordetako gasolindegiak", "es": "Ver mis gasolineras guardadas", "en": "See your saved stations", "fr": "Voir vos stations enregistrées", "pt": "Ver os seus postos guardados", "it": "Vedi i miei distributori salvati" },
             "url": "/?panel=favorites",
             "color": "#FF7A1A",
             "text_color": "#111111",
@@ -31,8 +31,8 @@
         },
         {
             "id": "route",
-            "name": { "eu": "Ibilbidea planifikatu", "es": "Planificar una ruta", "en": "Plan a route", "fr": "Planifier un itinéraire", "pt": "Planear uma rota" },
-            "description": { "eu": "Bideko gasolindegirik merkeenak", "es": "Las gasolineras más baratas de tu camino", "en": "The cheapest stations on your way", "fr": "Les stations les moins chères du trajet", "pt": "Os postos mais baratos do caminho" },
+            "name": { "eu": "Ibilbidea planifikatu", "es": "Planificar una ruta", "en": "Plan a route", "fr": "Planifier un itinéraire", "pt": "Planear uma rota", "it": "Pianifica un percorso" },
+            "description": { "eu": "Bideko gasolindegirik merkeenak", "es": "Las gasolineras más baratas de tu camino", "en": "The cheapest stations on your way", "fr": "Les stations les moins chères du trajet", "pt": "Os postos mais baratos do caminho", "it": "I distributori più economici lungo la tua strada" },
             "url": "/?view=route",
             "color": "#FF7A1A",
             "text_color": "#111111",
@@ -40,8 +40,8 @@
         },
         {
             "id": "garage",
-            "name": { "eu": "Zure autoa", "es": "Tu coche", "en": "Your car", "fr": "Votre voiture", "pt": "O seu carro" },
-            "description": { "eu": "Zure autoaren hornidurak, kontsumoa eta gastua", "es": "Repostajes, consumo y gasto de tu coche", "en": "Your car's refuels, consumption and costs", "fr": "Pleins, consommation et dépenses de votre voiture", "pt": "Abastecimentos, consumo e gastos do seu carro" },
+            "name": { "eu": "Zure autoa", "es": "Tu coche", "en": "Your car", "fr": "Votre voiture", "pt": "O seu carro", "it": "La tua auto" },
+            "description": { "eu": "Zure autoaren hornidurak, kontsumoa eta gastua", "es": "Repostajes, consumo y gasto de tu coche", "en": "Your car's refuels, consumption and costs", "fr": "Pleins, consommation et dépenses de votre voiture", "pt": "Abastecimentos, consumo e gastos do seu carro", "it": "Rifornimenti, consumo e spesa della tua auto" },
             "url": "/?view=garage",
             "color": "#FF7A1A",
             "text_color": "#111111",
