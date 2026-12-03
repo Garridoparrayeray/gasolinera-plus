@@ -110,6 +110,9 @@ for code, section in seo_sections:
     prefix = '' if code == 'es' else '/' + code
     if '"source": "' + prefix + '/' + section + '/(.*)"' not in vercel:
         lacking.append('vercel.json: ' + prefix + '/' + section + '/(.*)')
+vbuild = read('scripts/vercel-build.mjs')
+if 'countries.json' not in vbuild:
+    lacking.append('scripts/vercel-build.mjs: debe copiar el lite de cada país desde config/countries.json')
 rebuild = read('.github/workflows/rebuild-schedule.yml')
 matrix = re.search(r'country: \[([^\]]+)\]', rebuild)
 matrix_codes = [c.strip() for c in matrix.group(1).split(',')] if matrix else []

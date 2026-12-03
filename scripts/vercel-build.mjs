@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,6 +15,8 @@ try {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
+const countries = JSON.parse(readFileSync(join(root, 'config', 'countries.json'), 'utf8'));
+
 const copies = [
     'js',
     'vendor',
@@ -26,9 +28,7 @@ const copies = [
     'favicon.ico',
     'privacidad.html',
     '.well-known',
-    'data/stations-lite.json',
-    'data/stations-lite-pt.json',
-    'data/stations-lite-fr.json',
+    ...Object.values(countries).map((country) => country.lite),
     'data/road-graph',
     'docs/guia-usuario.pdf',
 ];
