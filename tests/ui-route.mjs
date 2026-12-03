@@ -121,4 +121,31 @@ if (tollBefore && avoidStatus.includes('Ruta calculada')) {
     skip('evitar peajes', 'la ruta de prueba no tiene peajes en el grafo');
 }
 
+s.where = 'ruta larga';
+const manifest = await (await fetch(BASE_URL + '/data/road-graph/manifest.json')).json();
+const liteIt = await fetch(BASE_URL + '/data/stations-lite-it.json').catch(() => null);
+if (manifest.countries.includes('it') && liteIt && liteIt.ok) {
+    await pickPlace('route-from', 'Getx', 'Getxo');
+    await pickPlace('route-to', 'Roma', 'Roma');
+    check('ruta Getxo-Roma calculada', await calculate(180000), await ev("document.getElementById('route-status').textContent"));
+    await waitFor("document.querySelectorAll('#route-stations li').length > 0", 20000);
+    const farthest = await ev("Math.max(...[...document.querySelectorAll('#route-stations li small')].map((n) => Number((/km (\\d+)/.exec(n.textContent) || [0, 0])[1])))");
+    const total = await ev("parseFloat(document.getElementById('route-distance').textContent.replace('.', '').replace(',', '.'))");
+    check('hay gasolineras hasta el final de una ruta larga por tres paises', farthest > total * 0.9, `${farthest} de ${total} km`);
+    await ev("(()=>{const m=document.getElementById('route-show');m.value='all';m.dispatchEvent(new Event('change',{bubbles:true}));})()");
+    await sleep(500);
+    const firstPage = await ev("document.querySelectorAll('#route-stations li').length");
+    const totalOnRoute = await ev("Number(document.getElementById('route-count').textContent)");
+    check('Todas las del camino: la lista va por paginas', firstPage === 100 && totalOnRoute > 300, `${firstPage} de ${totalOnRoute}`);
+    check('Todas las del camino: ofrece ver mas', (await ev("!document.getElementById('route-more').hidden")) === true);
+    await ev("document.getElementById('route-more').click()");
+    await sleep(500);
+    check('Ver mas amplia la lista', (await ev("document.querySelectorAll('#route-stations li').length")) === 200);
+    await ev("(()=>{const m=document.getElementById('route-show');m.value='mix';m.dispatchEvent(new Event('change',{bubbles:true}));})()");
+    await sleep(500);
+    check('Volver a las mas baratas de cada tramo', (await ev("document.querySelectorAll('#route-stations li').length")) <= 150 && (await ev("document.getElementById('route-more').hidden")) === true);
+} else {
+    skip('ruta larga por tres paises', 'sin grafo o gasolineras de Italia en este servidor');
+}
+
 s.finish('RUTA');
