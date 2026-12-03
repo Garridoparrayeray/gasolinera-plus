@@ -679,7 +679,11 @@
   "el sábado": "il sabato",
   "el domingo": "la domenica",
   "Invitar a un café": "Offrimi un caffè",
-  "Cruzas la frontera: {0}. Cambian los peajes, los límites de velocidad y los precios del carburante.": "Attraversi il confine: {0}. Cambiano i pedaggi, i limiti di velocità e i prezzi del carburante."
+  "Cruzas la frontera: {0}. Cambian los peajes, los límites de velocidad y los precios del carburante.": "Attraversi il confine: {0}. Cambiano i pedaggi, i limiti di velocità e i prezzi del carburante.",
+  "Mostrar": "Mostra",
+  "Las más baratas de cada tramo": "I più economici di ogni tratto",
+  "Todas las del camino": "Tutti quelli lungo la strada",
+  "Ver más": "Vedi altri"
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km per la sosta)",
