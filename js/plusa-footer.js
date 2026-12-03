@@ -22,6 +22,7 @@ const COPY = {
     en: { productOf: 'A product by', privacy: 'Privacy', help: 'Help' },
     fr: { productOf: 'Un produit de', privacy: 'Confidentialité', help: 'Aide' },
     pt: { productOf: 'Um produto de', privacy: 'Privacidade', help: 'Ajuda' },
+    it: { productOf: 'Un prodotto di', privacy: 'Privacy', help: 'Aiuto' },
 };
 
 const INSTALLED_QUERIES = ['(display-mode: standalone)', '(display-mode: fullscreen)', '(display-mode: minimal-ui)'];

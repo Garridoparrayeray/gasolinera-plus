@@ -4,7 +4,8 @@
     "name": {
       "es": "España",
       "pt": "Espanha",
-      "fr": "Espagne"
+      "fr": "Espagne",
+      "it": "Spagna"
     },
     "lang": "es",
     "locale": "es-ES",
@@ -27,17 +28,20 @@
       "region": {
         "es": "Comunidad autónoma",
         "pt": "Comunidade autónoma",
-        "fr": "Communauté autonome"
+        "fr": "Communauté autonome",
+        "it": "Comunità autonoma"
       },
       "province": {
         "es": "Provincia",
         "pt": "Província",
-        "fr": "Province"
+        "fr": "Province",
+        "it": "Provincia"
       },
       "municipality": {
         "es": "Municipio",
         "pt": "Município",
-        "fr": "Commune"
+        "fr": "Commune",
+        "it": "Comune"
       }
     },
     "headline": [
@@ -65,7 +69,8 @@
     "name": {
       "es": "Portugal",
       "pt": "Portugal",
-      "fr": "Portugal"
+      "fr": "Portugal",
+      "it": "Portogallo"
     },
     "lang": "pt",
     "locale": "pt-PT",
@@ -88,17 +93,20 @@
       "region": {
         "es": "Región",
         "pt": "Região",
-        "fr": "Région"
+        "fr": "Région",
+        "it": "Regione"
       },
       "province": {
         "es": "Distrito",
         "pt": "Distrito",
-        "fr": "District"
+        "fr": "District",
+        "it": "Distretto"
       },
       "municipality": {
         "es": "Concejo",
         "pt": "Concelho",
-        "fr": "Commune"
+        "fr": "Commune",
+        "it": "Comune"
       }
     },
     "headline": [
@@ -125,7 +133,8 @@
     "name": {
       "es": "Francia",
       "pt": "França",
-      "fr": "France"
+      "fr": "France",
+      "it": "Francia"
     },
     "lang": "fr",
     "locale": "fr-FR",
@@ -148,17 +157,20 @@
       "region": {
         "es": "Región",
         "pt": "Região",
-        "fr": "Région"
+        "fr": "Région",
+        "it": "Regione"
       },
       "province": {
         "es": "Departamento",
         "pt": "Departamento",
-        "fr": "Département"
+        "fr": "Département",
+        "it": "Dipartimento"
       },
       "municipality": {
         "es": "Municipio",
         "pt": "Comuna",
-        "fr": "Commune"
+        "fr": "Commune",
+        "it": "Comune"
       }
     },
     "headline": [
@@ -181,9 +193,10 @@
     "name": {
       "es": "Italia",
       "pt": "Itália",
-      "fr": "Italie"
+      "fr": "Italie",
+      "it": "Italia"
     },
-    "lang": "es",
+    "lang": "it",
     "locale": "it-IT",
     "db": "data/gasolinera-it.sqlite",
     "lite": "data/stations-lite-it.json",
@@ -204,17 +217,20 @@
       "region": {
         "es": "Región",
         "pt": "Região",
-        "fr": "Région"
+        "fr": "Région",
+        "it": "Regione"
       },
       "province": {
         "es": "Provincia",
         "pt": "Província",
-        "fr": "Province"
+        "fr": "Province",
+        "it": "Provincia"
       },
       "municipality": {
         "es": "Municipio",
         "pt": "Município",
-        "fr": "Commune"
+        "fr": "Commune",
+        "it": "Comune"
       }
     },
     "headline": [

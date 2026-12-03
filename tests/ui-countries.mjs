@@ -11,7 +11,7 @@ const cases = [
     { code: 'es', lat: 43.263, lon: -2.935, place: '', fuel: 'Gasóleo A' },
     { code: 'pt', lat: 38.7223, lon: -9.1393, place: 'Portugal', fuel: 'Gasóleo' },
     { code: 'fr', lat: 48.8566, lon: 2.3522, place: 'France', fuel: 'Gazole' },
-    { code: 'it', lat: 41.9028, lon: 12.4964, place: 'Italia', fuel: 'Gasóleo A', lang: 'es' },
+    { code: 'it', lat: 41.9028, lon: 12.4964, place: 'Italia', fuel: 'Gasolio', lang: 'it' },
 ];
 
 await go('/?pais=es', 1500);
