@@ -111,7 +111,7 @@ function seoHead(string $title, string $description, string $canonical, string $
     $verification = '<meta name="google-site-verification" content="' . Seo::escape(Seo::verificationToken()) . '">';
     $description = Seo::trim($description, 160);
     return '<!DOCTYPE html><html lang="' . Seo::lang() . '"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        . '<title>' . Seo::escape($title) . '</title>'
+        . '<title>' . Seo::escape(Seo::fitTitle($title)) . '</title>'
         . '<meta name="description" content="' . Seo::escape($description) . '">'
         . '<meta name="robots" content="' . Seo::escape($robots) . '">'
         . '<link rel="canonical" href="' . Seo::escape($canonical) . '">'
