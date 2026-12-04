@@ -214,6 +214,27 @@ class Seo
         return number_format($value, 3, ',', '.');
     }
 
+    /**
+     * Los buscadores cortan el título hacia los 60 caracteres. Si se pasa, se quita la marca del final y, si todavía es
+     * largo, se recorta por palabras con puntos suspensivos. El H1 y los datos estructurados conservan el texto entero.
+     */
+    public static function fitTitle(string $title): string
+    {
+        $brand = ' | ' . self::brand()['name'];
+        if (mb_strlen($title) > 60 && str_ends_with($title, $brand)) {
+            $title = mb_substr($title, 0, mb_strlen($title) - mb_strlen($brand));
+        }
+        if (mb_strlen($title) > 70) {
+            $cut = mb_substr($title, 0, 69);
+            $space = mb_strrpos($cut, ' ');
+            if ($space !== false && $space > 40) {
+                $cut = mb_substr($cut, 0, $space);
+            }
+            $title = rtrim($cut, " ,;:·-–|") . '…';
+        }
+        return $title;
+    }
+
     /** Marca, empresa madre y autor: una sola fuente (config/brand.json) para los datos estructurados y los pies de página. */
     public static function brand(): array
     {

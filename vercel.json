@@ -138,6 +138,17 @@
   ],
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gasolineraplus.app"
+        }
+      ],
+      "destination": "https://gasolineraplus.app/$1",
+      "permanent": true
+    },
+    {
       "source": "/data/(.*).sqlite",
       "destination": "/",
       "permanent": false

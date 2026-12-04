@@ -185,7 +185,7 @@ function headlineDelta(array $headline, string $fuel): string
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Gasolinera+">
-    <title><?= htmlspecialchars($ogTitle) ?></title>
+    <title><?= htmlspecialchars(\Services\Seo::fitTitle($ogTitle)) ?></title>
     <meta name="description" content="<?= htmlspecialchars($ogDescription) ?>">
     <meta property="og:title" content="<?= htmlspecialchars($ogTitle) ?>">
     <meta property="og:description" content="<?= htmlspecialchars($ogDescription) ?>">
