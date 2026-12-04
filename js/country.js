@@ -608,6 +608,20 @@ const GPCountry = (() => {
         });
     }
 
+    // La guía en PDF existe en cada idioma: guia-usuario.pdf (es) y guia-usuario-<idioma>.pdf
+    function setGuideLinks() {
+        if (lang === 'es') {
+            return;
+        }
+        const swap = (value) => value.replace(/guia-usuario\.pdf$/, 'guia-usuario-' + lang + '.pdf');
+        document.querySelectorAll('a[href$="guia-usuario.pdf"]').forEach((link) => {
+            link.setAttribute('href', swap(link.getAttribute('href')));
+        });
+        document.querySelectorAll('plusa-footer[help$="guia-usuario.pdf"]').forEach((footer) => {
+            footer.setAttribute('help', swap(footer.getAttribute('help')));
+        });
+    }
+
     fillFuelSelects();
     if (lang !== 'es' || code !== 'es') {
         applyTranslations();
@@ -615,6 +629,7 @@ const GPCountry = (() => {
     }
     wireHeader();
     setPlusaFooterLangs();
+    setGuideLinks();
 
     return {
         code,

@@ -32,6 +32,9 @@ const copies = [
     ...Object.values(countries).map((country) => country.lite),
     'data/road-graph',
     'docs/guia-usuario.pdf',
+    'docs/guia-usuario-fr.pdf',
+    'docs/guia-usuario-it.pdf',
+    'docs/guia-usuario-pt.pdf',
 ];
 
 for (const entry of copies) {

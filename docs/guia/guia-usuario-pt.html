@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Gasolinera+ · Guia de utilização</title>
+<link rel="stylesheet" href="../../vendor/fonts/fonts.css">
+<style>
+    @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+    @page :first { margin: 0; }
+    :root { --orange: #FF7A1A; --orange-dark: #C2540A; --ink: #111111; --paper: #FFFFFF; --soft: #F6F5F3; --line: #CFCBC3; --muted: #45423D; }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 10.5pt; line-height: 1.5; color: var(--ink); background: var(--paper); }
+    h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; margin: 0; letter-spacing: -0.01em; }
+    .cover { height: 297mm; padding: 26mm 20mm; background: var(--ink); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; break-after: page; }
+    .cover .bar { height: 8mm; background: var(--orange); margin: -26mm -20mm 0; }
+    .cover h1 { font-size: 46pt; line-height: 1; font-weight: 800; }
+    .cover h1 .plus { color: var(--orange); }
+    .cover .subtitle { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22pt; font-weight: 500; margin-top: 8mm; }
+    .cover .lead { max-width: 120mm; color: #D0CCC4; font-size: 12pt; margin-top: 10mm; }
+    .cover .foot { color: #D0CCC4; font-size: 10pt; border-top: 1px solid #444444; padding-top: 6mm; }
+    .toc { page-break-after: always; break-after: page; }
+    .toc h2 { font-size: 24pt; margin-bottom: 8mm; border-bottom: 4px solid var(--orange); padding-bottom: 3mm; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: item; }
+    .toc li { counter-increment: item; display: flex; gap: 6mm; padding: 3mm 0; border-bottom: 1px solid var(--line); font-size: 12pt; }
+    .toc li::before { content: counter(item, decimal-leading-zero); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: var(--orange-dark); min-width: 10mm; }
+    section.chapter { page-break-before: always; break-before: page; }
+    section.chapter:first-of-type { page-break-before: auto; break-before: auto; }
+    .chapter h2 { font-size: 22pt; margin-bottom: 6mm; padding-bottom: 3mm; border-bottom: 4px solid var(--orange); display: flex; gap: 5mm; align-items: baseline; }
+    .chapter h2 .num { color: var(--orange-dark); }
+    h3 { font-size: 13pt; margin: 6mm 0 2mm; }
+    p { margin: 0 0 3mm; }
+    ul, ol.steps { margin: 0 0 4mm; padding-left: 6mm; }
+    li { margin-bottom: 1.5mm; }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; }
+    ol.steps li { counter-increment: step; position: relative; padding: 3mm 4mm 3mm 13mm; background: var(--soft); border-left: 4px solid var(--orange); margin-bottom: 2.5mm; break-inside: avoid; }
+    ol.steps li::before { content: counter(step); position: absolute; left: 4mm; top: 2.2mm; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14pt; color: var(--orange-dark); }
+    .tip { border: 2px solid var(--ink); background: var(--soft); padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
+    .tip strong.label { display: inline-block; background: var(--ink); color: #FFFFFF; padding: 0.5mm 2.5mm; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 2mm; }
+    .warn { border-left: 5px solid var(--orange); background: #FFF0E3; padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
+    table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 10pt; break-inside: avoid; }
+    th { background: var(--ink); color: #FFFFFF; text-align: left; padding: 2.5mm 3mm; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; }
+    td { padding: 2.5mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:first-child { font-weight: 700; white-space: nowrap; }
+    .pill { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 700; padding: 0.4mm 2.5mm; font-size: 9.5pt; }
+    .pill.dark { background: var(--ink); color: #FFFFFF; }
+    .qa dt { font-weight: 700; margin-top: 4mm; }
+    .qa dd { margin: 1mm 0 0; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+    <div class="bar"></div>
+    <div>
+        <h1>GASOLINERA<span class="plus">+</span></h1>
+        <div class="subtitle">Guia de utilização</div>
+        <p class="lead">Encontre o combustível mais barato perto de si ou no seu percurso, em Espanha, Portugal, França e Itália. Acompanhe as contas dos seus carros e descubra quanto poupa. Tudo o que é pessoal fica no seu telemóvel.</p>
+    </div>
+    <div class="foot">Preços oficiais de Espanha, Portugal, França e Itália · Mapas do OpenStreetMap · Projeto independente</div>
+</div>
+
+<div class="toc">
+    <h2>Índice</h2>
+    <ol>
+        <li>Primeiros passos</li>
+        <li>Países e idiomas</li>
+        <li>Procurar postos</li>
+        <li>A ficha de um posto</li>
+        <li>Favoritos e comparador</li>
+        <li>Planear uma rota</li>
+        <li>O seu carro e os seus abastecimentos</li>
+        <li>Comparar o que paga com a média</li>
+        <li>Viagens</li>
+        <li>O seu resumo, para guardar e partilhar</li>
+        <li>Estatísticas de preços</li>
+        <li>Sem ligação, avisos e cópia de segurança</li>
+        <li>Perguntas frequentes</li>
+    </ol>
+</div>
+
+<section class="chapter">
+    <h2><span class="num">01</span> Primeiros passos</h2>
+    <p>Em baixo tem cinco botões grandes para se movimentar pela aplicação:</p>
+    <table>
+        <tr><th>Botão</th><th>Para que serve</th></tr>
+        <tr><td>Lista</td><td>Postos perto de si, em lista e no mapa ao mesmo tempo.</td></tr>
+        <tr><td>Rota</td><td>Calcular uma viagem e ver onde lhe convém abastecer pelo caminho.</td></tr>
+        <tr><td>Carro</td><td>O seu carro, os seus abastecimentos, as suas viagens e as suas comparações.</td></tr>
+        <tr><td>Estat.</td><td>Como evoluem os preços do país que está a ver.</td></tr>
+        <tr><td>Info</td><td>Quem faz a app, aviso legal e este guia.</td></tr>
+    </table>
+    <h3>Ao abrir a app pela primeira vez</h3>
+    <ol class="steps">
+        <li>A app pede-lhe autorização para usar a sua localização. Com ela vê os postos que tem perto. Se preferir não a dar, pode procurar por localidade, rua ou marca.</li>
+        <li>Escolha o seu combustível no primeiro seletor (Gasóleo A, Gasolina 95 E5…). A app lembra-se dele, tal como do raio, da ordem e de «aberto agora» de cada país.</li>
+        <li>Se tem carro, vá a <span class="pill dark">Carro</span> e adicione-o: assim a app adapta o combustível e faz todos os cálculos por si. Se tem vários, ao abrir a app escolhe com qual sai.</li>
+    </ol>
+    <div class="tip"><strong class="label">Sem contas</strong> Não há registo nem palavras-passe. Os seus carros, abastecimentos e viagens ficam guardados apenas no seu dispositivo.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">02</span> Países e idiomas</h2>
+    <p>O Gasolinera+ mostra os preços oficiais de quatro países. Toque no logótipo em cima e escolha:</p>
+    <table>
+        <tr><th>País</th><th>Fonte dos preços</th></tr>
+        <tr><td>Espanha</td><td>Ministerio para la Transición Ecológica.</td></tr>
+        <tr><td>Portugal</td><td>DGEG (Direção-Geral de Energia e Geologia).</td></tr>
+        <tr><td>França</td><td>prix-carburants.gouv.fr.</td></tr>
+        <tr><td>Itália</td><td>Ministero delle Imprese e del Made in Italy (Osservatorio Prezzi Carburanti, mimit.gov.it).</td></tr>
+    </table>
+    <ul>
+        <li>A app está em <strong>espanhol, português, francês e italiano</strong>. O país e o idioma são independentes: pode ver a Itália em português, por exemplo.</li>
+        <li>Cada país guarda o que é seu: favoritos, comparador, combustível, raio, ordem e «aberto agora».</li>
+        <li>Se estiver fora do país escolhido, a app não procura «perto de si»: mostra os mais baratos desse país e avisa-o.</li>
+        <li>O seu carro pode usar qualquer combustível dos países, para viajar sem mudar a sua configuração.</li>
+        <li>As <strong>rotas entre países</strong> (por exemplo Bilbau–Lisboa ou Madrid–Bordéus) mostram os postos mais baratos de ambos os lados da fronteira. Na primeira vez, a app descarrega o mapa de estradas de Portugal ou de França.</li>
+    </ul>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">03</span> Procurar postos</h2>
+    <p>Em <span class="pill dark">Lista</span> vê os postos próximos ordenados por preço e um mapa com todos eles.</p>
+    <h3>Os filtros</h3>
+    <table>
+        <tr><th>Filtro</th><th>Opções</th></tr>
+        <tr><td>Combustível</td><td>Gasóleo A, Gasolina 95 e 98, GPL e muitos mais.</td></tr>
+        <tr><td>Raio</td><td>1, 3, 5, 10 ou 25 km à sua volta. Fica guardado.</td></tr>
+        <tr><td>Ordem</td><td>Mais barato ou mais próximo. Fica guardada.</td></tr>
+        <tr><td>Horário</td><td>Qualquer, abertos 24 horas ou abertos agora. Fica guardado.</td></tr>
+    </table>
+    <p>Altere o que quiser e toque em <span class="pill">Procurar postos</span>. Enquanto procura, vê «A procurar…». Da próxima vez que abrir a app, os filtros estarão como os deixou, um conjunto por país.</p>
+    <p>Cada posto da lista mostra <strong>apenas o preço do combustível que escolheu</strong>, grande e claro. Os restantes preços estão dentro da ficha.</p>
+    <h3>Procurar por nome</h3>
+    <p>Escreva no campo de pesquisa uma localidade, uma rua, um código postal ou uma marca. Pode juntar várias palavras: <em>repsol amorebieta</em> encontra os REPSOL de Amorebieta.</p>
+    <div class="warn">Se procurar uma marca ou uma rua com a localização ativada, só aparecem os que estão dentro do raio escolhido. Se não aparecer nenhum, aumente o raio ou escreva o nome de outro local.</div>
+    <h3>O mapa</h3>
+    <ul>
+        <li><strong>Ocultar mapa</strong> esconde-o para percorrer a lista sem que atrapalhe. A sua escolha fica guardada.</li>
+        <li>As cores mostram o preço: verde barato, vermelho caro.</li>
+        <li><strong>Mapa de calor de preço</strong> colore as zonas mais baratas e mais caras.</li>
+        <li><strong>A minha localização</strong> centra o mapa em si.</li>
+        <li>No telemóvel, toque em «Toque para mover o mapa» para o mover sem que a página se desloque.</li>
+        <li>Ao tocar num posto na lista ou no mapa, fica marcado nos dois sítios. <strong>Ver todos</strong> anula a seleção.</li>
+    </ul>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">04</span> A ficha de um posto</h2>
+    <p>Toque em <span class="pill dark">Ver ficha</span> em qualquer posto. Enquanto se prepara, vê «A carregar…» e a ficha abre quando estiver completa, com o seu gráfico.</p>
+    <table>
+        <tr><th>Elemento</th><th>O que mostra ou faz</th></tr>
+        <tr><td>Marca</td><td>O nome do posto numa etiqueta preta.</td></tr>
+        <tr><td>Preços</td><td>Todos os combustíveis (na lista só aparece o que escolheu), com uma seta: ▲ sobe, ▼ desce, = igual a ontem.</td></tr>
+        <tr><td>Horário</td><td>Se está aberto agora, ou quando abre.</td></tr>
+        <tr><td>Média da zona</td><td>Como está o seu preço face aos restantes do mesmo concelho.</td></tr>
+        <tr><td>Gráfico</td><td>Os preços dos últimos 14 dias.</td></tr>
+        <tr><td>Como chegar</td><td>Abre o Google Maps com o destino já indicado.</td></tr>
+        <tr><td>Abastecer aqui</td><td>Abre o assistente de abastecimento com este posto já escolhido.</td></tr>
+    </table>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">05</span> Favoritos e comparador</h2>
+    <h3>Favoritos ♥</h3>
+    <p>Toque no coração da ficha para guardar um posto. Tem-nos todos no botão do coração em cima. A partir daí pode ativar os <strong>avisos de descida de preço</strong>: avisamo-lo quando um favorito baixar.</p>
+    <h3>Comparador</h3>
+    <p>Adicione até 5 postos para comparar a partir da sua ficha. No botão das barras em cima vê uma tabela com uma coluna por posto e uma linha por combustível, para ver os preços lado a lado. Retire qualquer um com o botão <strong>Retirar</strong>.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">06</span> Planear uma rota</h2>
+    <p>Em <span class="pill dark">Rota</span> indique a origem e o destino. Pode usar <strong>A minha localização</strong>, escrever uma localidade ou uma morada, ou tocar no mapa para escolher o destino.</p>
+    <ol class="steps">
+        <li>Marque <strong>Evitar portagens</strong> se não quiser pagar: a rota é recalculada sem autoestradas com portagem (pode demorar um pouco mais).</li>
+        <li>Escolha até quantos quilómetros do percurso aceita desviar-se para abastecer.</li>
+        <li>Toque em <span class="pill">Calcular rota</span>. A rota é calculada no seu telemóvel; na primeira vez descarrega o mapa de estradas.</li>
+        <li>Vê a distância, o tempo, um aviso se tiver portagem e os postos do caminho, do mais barato ao mais caro ou por quilómetro.</li>
+        <li>Toque em <strong>Parar aqui</strong> num posto para recalcular a rota passando por ele e ver quanto se alonga.</li>
+        <li>Com <strong>Iniciar no Google Maps</strong> sai a navegar com a sua paragem incluída.</li>
+    </ol>
+    <div class="tip"><strong class="label">Com o seu carro</strong> Se adicionou o seu carro, a app calcula quanto combustível vai gastar, o custo aproximado e diz-lhe onde parar consoante o que lhe resta no depósito. Pode mover o seletor do depósito se souber quanto leva.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">07</span> O seu carro e os seus abastecimentos</h2>
+    <h3>Adicionar o seu carro</h3>
+    <p>Em <span class="pill dark">Carro</span> toque em <strong>Adicionar o meu carro</strong> e preencha o nome, o combustível, a capacidade do depósito, o consumo homologado e os quilómetros atuais.</p>
+    <h3>Vários carros, cada um com o seu ícone e a sua cor</h3>
+    <p>Em <strong>Ícone e cor</strong> escolha um desenho (carro, mota, trator, carrinha, camião ou bicicleta) e uma cor para cada veículo. Se tiver mais do que um, em cima vê um seletor para mudar de carro e, ao abrir a app, escolhe com qual sai. O combustível desse carro passa a ser o da pesquisa.</p>
+    <h3>O que vê</h3>
+    <ul>
+        <li>Uma barra com o que lhe resta no depósito e a sua autonomia estimada.</li>
+        <li><strong>Consumo médio</strong>: no início o do fabricante; depois, o seu real.</li>
+        <li><strong>Custo por km</strong>, <strong>gasto deste mês</strong> e <strong>conta-quilómetros</strong>.</li>
+        <li>Gráficos de consumo e de gasto por meses.</li>
+    </ul>
+    <h3>Registar um abastecimento, passo a passo</h3>
+    <p>Toque em <span class="pill">Registar abastecimento</span>. Um assistente guia-o por seis passos e pode <strong>cancelar</strong> a qualquer momento.</p>
+    <ol class="steps">
+        <li><strong>Posto.</strong> Ao tocar no campo vê os seus favoritos e os mais próximos. Procure por nome ou continue sem nome se não se lembrar. Com o nome, o seu resumo dirá onde abastece mais.</li>
+        <li><strong>Data, hora e preço.</strong> O preço preenche-se sozinho com o desse dia; pode alterá-lo.</li>
+        <li><strong>Total pago.</strong> O que marcou a bomba.</li>
+        <li><strong>Litros.</strong> Calculam-se sozinhos. Perguntamos-lhe se estão corretos: <em>Sim, está correto</em> ou <em>Não, editar</em>.</li>
+        <li><strong>Quilómetros.</strong> Propomos-lhe um valor consoante o seu ritmo; corrija-o com o do conta-quilómetros. Se algo não bater certo, avisamo-lo e decide você.</li>
+        <li><strong>Verificação.</strong> Revê tudo, marca se encheu o depósito e guarda.</li>
+    </ol>
+    <div class="warn">Se marcar «Enchi o depósito» mas os litros forem muito poucos para o encher, a app desmarca a caixa sozinha: assim o seu consumo não é calculado mal.</div>
+    <h3>Corrigir ou apagar</h3>
+    <p>Toque em qualquer abastecimento da lista para o editar por inteiro ou apagar. <strong>Atualizar km</strong> atualiza o conta-quilómetros sem registar abastecimento.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">08</span> Comparar o que paga com a média</h2>
+    <p>A app guarda no seu telemóvel a média de preços de cada dia. Assim sabe se o que pagou ficou acima ou abaixo.</p>
+    <table>
+        <tr><th>Botão</th><th>O que compara</th></tr>
+        <tr><td>Por abastecimento</td><td>Cada abastecimento face à média do seu país e da sua zona nesse dia.</td></tr>
+        <tr><td>Por semana</td><td>Tudo o que abasteceu em cada semana face à média dessa semana.</td></tr>
+        <tr><td>Por mês</td><td>O mesmo por meses.</td></tr>
+    </table>
+    <p>Debaixo do gráfico vê um texto claro: «Graças ao Gasolinera+ já poupou cerca de X €» ou «Está cerca de X € acima da média», em separado face ao seu país e face à sua zona.</p>
+    <div class="tip"><strong class="label">Para que corra bem</strong> Escolha sempre o posto ao registar o abastecimento: sem ele não é possível comparar com a sua zona. A comparação por semanas e meses funciona na app instalada.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">09</span> Viagens</h2>
+    <p>A app pode gravar as suas viagens com o GPS para saber quantos quilómetros faz, a que velocidade e quanto combustível gasta.</p>
+    <table>
+        <tr><th>Modo</th><th>Como funciona</th></tr>
+        <tr><td>Manual</td><td>Toque em <em>Começar viagem</em> e <em>Terminar viagem</em>. Na app pode bloquear o telemóvel; no navegador tem de deixar o ecrã aceso.</td></tr>
+        <tr><td>Automático</td><td>Ative <em>Detetar automaticamente as minhas viagens de carro</em>. Começa e termina sozinho. Precisa de localização «sempre» e de atividade física.</td></tr>
+    </table>
+    <h3>Ao terminar</h3>
+    <p>Vê um resumo: distância, duração, velocidade média e máxima, um percurso no mapa colorido por velocidade e o consumo e custo estimados. Os quilómetros somam-se ao seu conta-quilómetros.</p>
+    <div class="warn">Para que as viagens automáticas funcionem com a app fechada, deixe o Gasolinera+ ignorar a poupança de bateria. Um botão leva-o às definições.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">10</span> O seu resumo, para guardar e partilhar</h2>
+    <p>Em <span class="pill dark">Carro</span>, o cartão <strong>O seu resumo</strong> transforma o seu gasto numa imagem vertical com os dados principais.</p>
+    <ol class="steps">
+        <li>Escolha o período: <em>Este mês</em>, <em>Este ano</em> ou <em>Tudo</em>.</li>
+        <li><strong>Guardar imagem</strong> ou <strong>Guardar PDF</strong> deixam-nos no seu dispositivo.</li>
+        <li><strong>Partilhar imagem</strong> abre o menu de partilha do seu telemóvel.</li>
+    </ol>
+    <p>A imagem inclui o valor gasto, os litros, o preço médio, os quilómetros, o consumo, o custo por km, o seu abastecimento mais barato, onde abasteceu mais vezes e a que preço, e quanto poupa ou paga a mais face à média do seu país.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">11</span> Estatísticas de preços</h2>
+    <p>Em <span class="pill dark">Estat.</span> vê como se movem os preços:</p>
+    <ul>
+        <li>Média nacional (do país que está a ver) de um combustível, por dia ou por mês, com a variação do período.</li>
+        <li>Comparação dos principais combustíveis.</li>
+        <li>Preço médio por província, da mais barata à mais cara.</li>
+        <li>Quantos postos há em cada faixa de preço.</li>
+        <li>O histórico de um posto concreto: procure-o pelo nome.</li>
+    </ul>
+    <p>As estatísticas precisam de ligação à internet.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">12</span> Sem ligação, avisos e cópia de segurança</h2>
+    <h3>Sem ligação</h3>
+    <p>Quando perde a cobertura vê um aviso amarelo. Na app, os postos próximos, o mapa, a sua garagem e as suas rotas continuam a funcionar com os dados guardados. O histórico de preços e as estatísticas precisam de internet.</p>
+    <h3>Mapas sem ligação</h3>
+    <p>Em <span class="pill dark">Carro</span>, mais abaixo, pode descarregar o mapa da sua região para o ver sem cobertura. Ocupa bastante: faça-o com Wi-Fi.</p>
+    <h3>Avisos de descida de preço</h3>
+    <p>No painel de favoritos, ative o interruptor. Avisamo-lo no máximo uma vez por dia quando o preço de algum favorito baixar o que tiver escolhido (1, 2, 3, 5 ou 10 cêntimos; por defeito 3). Se quiser, marque também «Avisar-me também quando subirem».</p>
+    <h3>Permissões e privacidade</h3>
+    <p>Em <span class="pill dark">Info</span>, o cartão <strong>Permissões e privacidade</strong> mostra cada permissão (localização, avisos de preço e, na app, viagens automáticas e bateria) com o seu estado. A partir daí pode ativar ou desativar a localização e os avisos. As permissões dadas pelo sistema só se retiram nas definições do telemóvel: o botão <em>Abrir definições</em> leva-o diretamente.</p>
+    <p>A app nunca faz nada por conta própria sem a sua autorização: a localização, as notificações e as viagens automáticas só são pedidas quando as ativa.</p>
+    <h3>Cópia de segurança</h3>
+    <p>Como os seus dados só estão no seu dispositivo, guarde uma cópia de vez em quando com <strong>Exportar cópia</strong>. Se mudar de telemóvel, use <strong>Importar cópia</strong>. Pode incluir ou não os percursos das viagens.</p>
+    <div class="tip"><strong class="label">Importante</strong> Se apagar os dados da aplicação sem ter exportado uma cópia, perde os seus carros, abastecimentos e viagens.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">13</span> Perguntas frequentes</h2>
+    <dl class="qa">
+        <dt>Porque é que não aparece o posto que procuro?</dt>
+        <dd>Verifique o raio e o combustível. Se procurar por nome, experimente a marca e a localidade juntas. Alguns postos não vendem todos os combustíveis.</dd>
+        <dt>Os preços são de hoje?</dt>
+        <dd>Atualizam-se todos os dias com os dados oficiais de cada país. Podem ter mudado na bomba durante o dia.</dd>
+        <dt>Porque é que o meu consumo aparece como «homologado»?</dt>
+        <dd>Para medir o seu consumo real são precisos pelo menos dois abastecimentos com o depósito cheio. Até lá usamos o do fabricante.</dd>
+        <dt>Esqueci-me de registar um abastecimento. O que faço?</dt>
+        <dd>Registe o seguinte na mesma. Se os quilómetros indicarem que falta um, a app deteta-o e não conta esse troço para o seu consumo.</dd>
+        <dt>Guardam a minha localização?</dt>
+        <dd>Não. Não há contas nem servidor com os seus dados. As suas viagens e a sua garagem ficam no seu telemóvel.</dd>
+        <dt>Funciona no iPhone?</dt>
+        <dd>Sim. No iPhone a deteção automática usa o movimento do telefone; o arranque automático pelo Bluetooth do carro ainda não está disponível.</dd>
+        <dt>Os mapas ou os gráficos não carregam.</dt>
+        <dd>Verifique a ligação. Se for muito lenta, vê «A carregar…» até terminar.</dd>
+    </dl>
+    <div class="tip"><strong class="label">Projeto</strong> O Gasolinera+ é um projeto independente e sem fins lucrativos. Não está afiliado a nenhum organismo oficial nem a nenhuma marca de postos de abastecimento.</div>
+</section>
+
+</body>
+</html>
