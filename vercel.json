@@ -13,6 +13,7 @@
   "functions": {
     "api/*.php": {
       "runtime": "vercel-php@0.9.0",
+      "memory": 1024,
       "excludeFiles": "{public/**,docs/**,data/stations-lite*.json,data/road-graph/**,data/places.json,tests/**,tools/**,scripts/**,screenshots/**,icons/**,vendor/**,js/**,*.css,*.md,node_modules/**,android/**,ios/**,www/**}"
     }
   },
