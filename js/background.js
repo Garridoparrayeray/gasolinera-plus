@@ -20,6 +20,7 @@ const GPBackground = (() => {
         GPCountry.fuels.forEach((fuel) => {
             details.labels[fuel.slug] = GPCountry.fuelLabel(fuel.slug);
         });
+        details.noticeContext = { lang: GPCountry.lang, country: GPCountry.code };
         details.texts = {
             changed: GPCountry.tr('ha cambiado de precio'),
             down: GPCountry.tr('ha bajado de precio'),

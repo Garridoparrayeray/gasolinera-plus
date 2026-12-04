@@ -1,6 +1,7 @@
 importScripts('/js/alerts-store.js');
+importScripts('/js/notices-core.js');
 
-const CACHE_VERSION = 'v28';
+const CACHE_VERSION = 'v29';
 const CACHE_NAME = 'gasolinera-shell-' + CACHE_VERSION;
 const API_CACHE_NAME = 'gasolinera-api-' + CACHE_VERSION;
 const SHELL_FILES = [
@@ -15,6 +16,9 @@ const SHELL_FILES = [
     '/js/background.js',
     '/js/api.js',
     '/js/alerts-store.js',
+    '/js/notices-core.js',
+    '/js/notices.js',
+    '/mantenimiento.html',
     '/js/app.js',
     '/js/price-index-core.js',
     '/js/price-index.js',
@@ -77,6 +81,10 @@ async function offlineFallback(request) {
         if (shell) {
             return shell;
         }
+        const maintenance = await caches.match('/mantenimiento.html');
+        if (maintenance) {
+            return maintenance;
+        }
     }
     return Response.error();
 }
@@ -108,10 +116,18 @@ self.addEventListener('fetch', (event) => {
     if (url.origin === self.location.origin || isCDN) {
         event.respondWith(
             fetch(event.request)
-                .then((response) => {
+                .then(async (response) => {
                     if (response.ok) {
                         const clone = response.clone();
                         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                        return response;
+                    }
+                    // Con el servidor caído (5xx) una página de la app sirve la copia guardada o la de mantenimiento, no el error.
+                    if (event.request.mode === 'navigate' && response.status >= 500) {
+                        const fallback = await offlineFallback(event.request);
+                        if (fallback.type !== 'error') {
+                            return fallback;
+                        }
                     }
                     return response;
                 })
@@ -131,15 +147,48 @@ async function notifyPriceDrops() {
     }
 }
 
+// Avisos del proyecto con la app cerrada: se notifican una sola vez los que lo piden (notify) y siguen vigentes.
+async function notifyNotices() {
+    if (!(await AlertsStore.get('enabled'))) {
+        return;
+    }
+    const feed = await GPNoticesCore.fetchFeed(fetch);
+    if (!feed) {
+        return;
+    }
+    const context = (await AlertsStore.get('noticeContext')) || { lang: 'es', country: 'es' };
+    const notices = GPNoticesCore.activeNotices(feed, { lang: context.lang, country: context.country });
+    const notified = (await AlertsStore.get('noticesNotified')) || [];
+    const pending = GPNoticesCore.pendingNotifications(notices, notified);
+    for (const notice of pending) {
+        await self.registration.showNotification(notice.title || 'Gasolinera+', {
+            body: notice.text,
+            tag: 'notice-' + notice.id,
+            data: { url: '/' },
+            icon: '/icons/icon-192.png',
+        });
+    }
+    await AlertsStore.set('noticesNotified', GPNoticesCore.trimNotified(notified, feed).concat(pending.map((notice) => notice.id)));
+}
+
 self.addEventListener('periodicsync', (event) => {
     if (event.tag === 'price-drop-check') {
         event.waitUntil(notifyPriceDrops());
+    }
+    if (event.tag === 'notices-check') {
+        event.waitUntil(notifyNotices());
     }
 });
 
 self.addEventListener('notificationclick', (event) => {
     event.notification.close();
-    const url = '/?station=' + encodeURIComponent(event.notification.data.ideess);
+    const data = event.notification.data || {};
+    let url = '/';
+    if (data.url) {
+        url = data.url;
+    } else if (data.ideess) {
+        url = '/?station=' + encodeURIComponent(data.ideess);
+    }
     event.waitUntil((async () => {
         const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });
         for (const client of windows) {

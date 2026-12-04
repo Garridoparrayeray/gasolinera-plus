@@ -265,6 +265,8 @@ foreach (array_keys($gpLanguages) as $gpLang) {
 
     <main class="app-container">
 
+        <div id="site-notice" class="site-notices" role="region" aria-label="Avisos" hidden></div>
+
         <h1 class="sr-only"><?= htmlspecialchars($pageHeading) ?></h1>
         <h2 class="sr-only"><?= htmlspecialchars(\Services\Seo::t('seo.home.h2')) ?></h2>
 
@@ -1365,6 +1367,8 @@ foreach (array_keys($gpLanguages) as $gpLang) {
     <script defer src="/js/offline-maps.js"></script>
     <script defer src="/js/background.js"></script>
     <script defer src="/js/alerts-store.js"></script>
+    <script defer src="/js/notices-core.js"></script>
+    <script defer src="/js/notices.js"></script>
     <script defer src="/js/api.js"></script>
     <script defer src="/js/privacy.js"></script>
     <script defer src="/js/app.js"></script>
