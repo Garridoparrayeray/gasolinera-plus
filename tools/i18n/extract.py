@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8099'
-JS_FILES = ['app', 'api', 'garage', 'trips', 'route', 'history', 'recap', 'permissions', 'feedback', 'offline-maps', 'native', 'alerts-store', 'backup', 'garage-store', 'splash', 'map-guard', 'price-index']
+JS_FILES = ['privacy', 'app', 'api', 'garage', 'trips', 'route', 'history', 'recap', 'permissions', 'feedback', 'offline-maps', 'native', 'alerts-store', 'backup', 'garage-store', 'splash', 'map-guard', 'price-index']
 ATTRS = {'placeholder', 'aria-label', 'title', 'alt'}
 LETTER = re.compile(r'[A-Za-zÁÉÍÓÚáéíóúÑñ]{2,}')
 
