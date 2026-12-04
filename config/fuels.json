@@ -6,13 +6,15 @@
    "es": "Gasóleo A",
    "pt": "Gasóleo",
    "fr": "Gazole",
-   "it": "Gasolio"
+   "it": "Gasolio",
+   "eu": "Gasolioa"
   },
   "label": {
    "es": "Gasóleo A",
    "pt": "Gasóleo simples",
    "fr": "Gazole",
-   "it": "Gasolio"
+   "it": "Gasolio",
+   "eu": "Gasolioa A"
   },
   "sources": {
    "es": "Precio Gasoleo A",
@@ -30,13 +32,15 @@
    "es": "Gasolina 95",
    "pt": "Gasolina 95",
    "fr": "SP95",
-   "it": "Benzina 95"
+   "it": "Benzina 95",
+   "eu": "Gasolina 95"
   },
   "label": {
    "es": "Gasolina 95",
    "pt": "Gasolina simples 95",
    "fr": "SP95",
-   "it": "Benzina 95"
+   "it": "Benzina 95",
+   "eu": "Gasolina 95"
   },
   "sources": {
    "es": "Precio Gasolina 95 E5",
@@ -54,7 +58,8 @@
    "es": "Gasolina 95 E10",
    "pt": "Gasolina 95 E10",
    "fr": "SP95-E10",
-   "it": "Benzina 95 E10"
+   "it": "Benzina 95 E10",
+   "eu": "Gasolina 95 E10"
   },
   "sources": {
    "es": "Precio Gasolina 95 E10",
@@ -70,7 +75,8 @@
    "es": "Gasóleo Premium",
    "pt": "Gasóleo especial",
    "fr": "Gazole premium",
-   "it": "Gasolio premium"
+   "it": "Gasolio premium",
+   "eu": "Gasolioa premium"
   },
   "sources": {
    "es": "Precio Gasoleo Premium",
@@ -87,7 +93,8 @@
    "es": "Gasolina 98",
    "pt": "Gasolina 98",
    "fr": "SP98",
-   "it": "Benzina 98"
+   "it": "Benzina 98",
+   "eu": "Gasolina 98"
   },
   "sources": {
    "es": "Precio Gasolina 98 E5",
@@ -105,7 +112,8 @@
    "es": "Gasolina 95 Premium",
    "pt": "Gasolina especial 95",
    "fr": "SP95 premium",
-   "it": "Benzina 95 premium"
+   "it": "Benzina 95 premium",
+   "eu": "Gasolina 95 Premium"
   },
   "sources": {
    "es": "Precio Gasolina 95 E5 Premium",
@@ -121,7 +129,8 @@
    "es": "Gasolina 98 Premium",
    "pt": "Gasolina especial 98",
    "fr": "SP98 premium",
-   "it": "Benzina 98 premium"
+   "it": "Benzina 98 premium",
+   "eu": "Gasolina 98 Premium"
   },
   "sources": {
    "pt": "Gasolina especial 98"
@@ -136,7 +145,8 @@
    "es": "GLP",
    "pt": "GPL Auto",
    "fr": "GPLc",
-   "it": "GPL"
+   "it": "GPL",
+   "eu": "GLP"
   },
   "sources": {
    "es": "Precio Gases licuados del petróleo",
@@ -154,7 +164,8 @@
    "es": "AdBlue",
    "pt": "AdBlue",
    "fr": "AdBlue",
-   "it": "AdBlue"
+   "it": "AdBlue",
+   "eu": "AdBlue"
   },
   "sources": {
    "es": "Precio Adblue"
@@ -169,7 +180,8 @@
    "es": "Gasóleo B",
    "pt": "Gasóleo colorido",
    "fr": "Gazole non routier",
-   "it": "Gasolio B"
+   "it": "Gasolio B",
+   "eu": "Gasolioa B"
   },
   "sources": {
    "es": "Precio Gasoleo B",
@@ -185,7 +197,8 @@
    "es": "Gasolina 98 E10",
    "pt": "Gasolina 98 E10",
    "fr": "SP98-E10",
-   "it": "Benzina 98 E10"
+   "it": "Benzina 98 E10",
+   "eu": "Gasolina 98 E10"
   },
   "sources": {
    "es": "Precio Gasolina 98 E10"
@@ -200,7 +213,8 @@
    "es": "Gasolina 95 E25",
    "pt": "Gasolina 95 E25",
    "fr": "SP95-E25",
-   "it": "Benzina 95 E25"
+   "it": "Benzina 95 E25",
+   "eu": "Gasolina 95 E25"
   },
   "sources": {
    "es": "Precio Gasolina 95 E25"
@@ -215,7 +229,8 @@
    "es": "Gasolina 95 E85",
    "pt": "Etanol E85",
    "fr": "Superéthanol E85",
-   "it": "Benzina 95 E85"
+   "it": "Benzina 95 E85",
+   "eu": "Gasolina 95 E85"
   },
   "sources": {
    "es": "Precio Gasolina 95 E85",
@@ -231,7 +246,8 @@
    "es": "Gas Natural Comprimido",
    "pt": "GNC (gás natural comprimido)",
    "fr": "GNV (gaz naturel comprimé)",
-   "it": "Gas naturale compresso"
+   "it": "Gas naturale compresso",
+   "eu": "Gas natural konprimitua"
   },
   "sources": {
    "es": "Precio Gas Natural Comprimido",
@@ -248,7 +264,8 @@
    "es": "Gas Natural Licuado",
    "pt": "GNL (gás natural liquefeito)",
    "fr": "GNL (gaz naturel liquéfié)",
-   "it": "Gas naturale liquefatto"
+   "it": "Gas naturale liquefatto",
+   "eu": "Gas natural likidotua"
   },
   "sources": {
    "es": "Precio Gas Natural Licuado",
@@ -265,7 +282,8 @@
    "es": "Hidrógeno",
    "pt": "Hidrogénio",
    "fr": "Hydrogène",
-   "it": "Idrogeno"
+   "it": "Idrogeno",
+   "eu": "Hidrogenoa"
   },
   "sources": {
    "es": "Precio Hidrogeno"
@@ -280,7 +298,8 @@
    "es": "Biodiésel",
    "pt": "Biodiesel B15",
    "fr": "Biodiesel",
-   "it": "Biodiesel"
+   "it": "Biodiesel",
+   "eu": "Biodiesela"
   },
   "sources": {
    "es": "Precio Biodiesel",
@@ -296,7 +315,8 @@
    "es": "Bioetanol",
    "pt": "Bioetanol",
    "fr": "Bioéthanol",
-   "it": "Bioetanolo"
+   "it": "Bioetanolo",
+   "eu": "Bioetanola"
   },
   "sources": {
    "es": "Precio Bioetanol"
@@ -311,7 +331,8 @@
    "es": "Diésel Renovable",
    "pt": "Gasóleo renovável",
    "fr": "Gazole renouvelable (HVO)",
-   "it": "Diesel rinnovabile"
+   "it": "Diesel rinnovabile",
+   "eu": "Diesel berriztagarria"
   },
   "sources": {
    "es": "Precio Diésel Renovable",
@@ -327,7 +348,8 @@
    "es": "Gasolina Renovable",
    "pt": "Gasolina renovável",
    "fr": "Essence renouvelable",
-   "it": "Benzina rinnovabile"
+   "it": "Benzina rinnovabile",
+   "eu": "Gasolina berriztagarria"
   },
   "sources": {
    "es": "Precio Gasolina Renovable"
@@ -342,7 +364,8 @@
    "es": "Biogás Natural Comprimido",
    "pt": "Biogás comprimido",
    "fr": "Bio-GNV",
-   "it": "Biogas naturale compresso"
+   "it": "Biogas naturale compresso",
+   "eu": "Biogas natural konprimitua"
   },
   "sources": {
    "es": "Precio Biogas Natural Comprimido"
@@ -357,7 +380,8 @@
    "es": "Biogás Natural Licuado",
    "pt": "Biogás liquefeito",
    "fr": "Bio-GNL",
-   "it": "Biogas naturale liquefatto"
+   "it": "Biogas naturale liquefatto",
+   "eu": "Biogas natural likidotua"
   },
   "sources": {
    "es": "Precio Biogas Natural Licuado"
@@ -372,7 +396,8 @@
    "es": "Amoniaco",
    "pt": "Amoníaco",
    "fr": "Ammoniac",
-   "it": "Ammoniaca"
+   "it": "Ammoniaca",
+   "eu": "Amoniakoa"
   },
   "sources": {
    "es": "Precio Amoniaco"
@@ -387,7 +412,8 @@
    "es": "Metanol",
    "pt": "Metanol",
    "fr": "Méthanol",
-   "it": "Metanolo"
+   "it": "Metanolo",
+   "eu": "Metanola"
   },
   "sources": {
    "es": "Precio Metanol"
@@ -402,7 +428,8 @@
    "es": "Gasolina mezcla 2T",
    "pt": "Gasolina de mistura (2 tempos)",
    "fr": "Essence mélange 2 temps",
-   "it": "Miscela benzina 2T"
+   "it": "Miscela benzina 2T",
+   "eu": "2T nahasketa-gasolina"
   },
   "sources": {
    "pt": "Gasolina de mistura (motores a 2 tempos)"
@@ -417,7 +444,8 @@
    "es": "GNC (€/m³)",
    "pt": "GNC (€/m³)",
    "fr": "GNV (€/m³)",
-   "it": "GNC (€/m³)"
+   "it": "GNC (€/m³)",
+   "eu": "Gas natural konprimitua (€/m³)"
   },
   "sources": {
    "pt": "GNC (gás natural comprimido) - €/m3"

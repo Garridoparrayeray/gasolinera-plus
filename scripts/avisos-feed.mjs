@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const LANGS = ['es', 'pt', 'fr', 'it'];
+const LANGS = ['es', 'pt', 'fr', 'it', 'eu'];
 const LEVELS = ['info', 'warning', 'maintenance'];
 export const AUTO_ID = 'mantenimiento-auto';
 export const AUTO_TEXT = {
@@ -14,6 +14,7 @@ export const AUTO_TEXT = {
     pt: 'Estamos com problemas técnicos. Os dados guardados continuam disponíveis e voltaremos em breve.',
     fr: 'Nous rencontrons des problèmes techniques. Les données enregistrées restent disponibles et nous revenons très vite.',
     it: 'Stiamo avendo problemi tecnici. I dati salvati restano disponibili e torneremo presto.',
+    eu: 'Arazo teknikoak ditugu. Gordetako datuak eskuragarri jarraitzen dute eta laster itzuliko gara.',
 };
 
 export function emptyFeed() {
@@ -113,7 +114,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         next = publish(feed, {
             id: process.env.NOTICE_ID,
             level: process.env.NOTICE_LEVEL,
-            text: { es: process.env.NOTICE_ES, pt: process.env.NOTICE_PT, fr: process.env.NOTICE_FR, it: process.env.NOTICE_IT },
+            text: { es: process.env.NOTICE_ES, pt: process.env.NOTICE_PT, fr: process.env.NOTICE_FR, it: process.env.NOTICE_IT, eu: process.env.NOTICE_EU },
             countries: (process.env.NOTICE_COUNTRIES || '').split(',').map((code) => code.trim()).filter(Boolean),
             hours: process.env.NOTICE_HOURS,
             notify: process.env.NOTICE_NOTIFY === 'true',

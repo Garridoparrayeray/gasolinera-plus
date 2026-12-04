@@ -5,7 +5,8 @@
       "es": "España",
       "pt": "Espanha",
       "fr": "Espagne",
-      "it": "Spagna"
+      "it": "Spagna",
+      "eu": "Espainia"
     },
     "lang": "es",
     "locale": "es-ES",
@@ -29,19 +30,22 @@
         "es": "Comunidad autónoma",
         "pt": "Comunidade autónoma",
         "fr": "Communauté autonome",
-        "it": "Comunità autonoma"
+        "it": "Comunità autonoma",
+        "eu": "Autonomia erkidegoa"
       },
       "province": {
         "es": "Provincia",
         "pt": "Província",
         "fr": "Province",
-        "it": "Provincia"
+        "it": "Provincia",
+        "eu": "Probintzia"
       },
       "municipality": {
         "es": "Municipio",
         "pt": "Município",
         "fr": "Commune",
-        "it": "Comune"
+        "it": "Comune",
+        "eu": "Udalerria"
       }
     },
     "headline": [
@@ -70,7 +74,8 @@
       "es": "Portugal",
       "pt": "Portugal",
       "fr": "Portugal",
-      "it": "Portogallo"
+      "it": "Portogallo",
+      "eu": "Portugal"
     },
     "lang": "pt",
     "locale": "pt-PT",
@@ -94,19 +99,22 @@
         "es": "Región",
         "pt": "Região",
         "fr": "Région",
-        "it": "Regione"
+        "it": "Regione",
+        "eu": "Eskualdea"
       },
       "province": {
         "es": "Distrito",
         "pt": "Distrito",
         "fr": "District",
-        "it": "Distretto"
+        "it": "Distretto",
+        "eu": "Barrutia"
       },
       "municipality": {
         "es": "Concejo",
         "pt": "Concelho",
         "fr": "Commune",
-        "it": "Comune"
+        "it": "Comune",
+        "eu": "Udalerria"
       }
     },
     "headline": [
@@ -134,7 +142,8 @@
       "es": "Francia",
       "pt": "França",
       "fr": "France",
-      "it": "Francia"
+      "it": "Francia",
+      "eu": "Frantzia"
     },
     "lang": "fr",
     "locale": "fr-FR",
@@ -158,19 +167,22 @@
         "es": "Región",
         "pt": "Região",
         "fr": "Région",
-        "it": "Regione"
+        "it": "Regione",
+        "eu": "Eskualdea"
       },
       "province": {
         "es": "Departamento",
         "pt": "Departamento",
         "fr": "Département",
-        "it": "Dipartimento"
+        "it": "Dipartimento",
+        "eu": "Departamendua"
       },
       "municipality": {
         "es": "Municipio",
         "pt": "Comuna",
         "fr": "Commune",
-        "it": "Comune"
+        "it": "Comune",
+        "eu": "Udalerria"
       }
     },
     "headline": [
@@ -194,7 +206,8 @@
       "es": "Italia",
       "pt": "Itália",
       "fr": "Italie",
-      "it": "Italia"
+      "it": "Italia",
+      "eu": "Italia"
     },
     "lang": "it",
     "locale": "it-IT",
@@ -218,19 +231,22 @@
         "es": "Región",
         "pt": "Região",
         "fr": "Région",
-        "it": "Regione"
+        "it": "Regione",
+        "eu": "Eskualdea"
       },
       "province": {
         "es": "Provincia",
         "pt": "Província",
         "fr": "Province",
-        "it": "Provincia"
+        "it": "Provincia",
+        "eu": "Probintzia"
       },
       "municipality": {
         "es": "Municipio",
         "pt": "Município",
         "fr": "Commune",
-        "it": "Comune"
+        "it": "Comune",
+        "eu": "Udalerria"
       }
     },
     "headline": [
