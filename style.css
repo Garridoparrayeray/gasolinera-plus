@@ -1880,3 +1880,26 @@ html:not(.desktop) plusa-footer[placement="web"] { flex: 0 0 100%; align-self: f
 .vehicle-choice--color { border-radius: 50%; background: var(--vehicle-color); }
 .vehicle-choice[aria-checked="true"] { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
 .desktop #vehicle-picker { flex: 1 1 100%; order: -1; padding: 0; }
+
+/* Barras de desplazamiento propias en el modo escritorio: finas y del color del menú, en vez de la gris del navegador. */
+.desktop header,
+.desktop #country-switcher,
+.desktop #route-stations,
+.desktop #compare-panel {
+    scrollbar-width: thin;
+    scrollbar-color: #3A3A3A transparent;
+}
+.desktop header::-webkit-scrollbar,
+.desktop #country-switcher::-webkit-scrollbar,
+.desktop #route-stations::-webkit-scrollbar,
+.desktop #compare-panel::-webkit-scrollbar { width: 8px; }
+.desktop header::-webkit-scrollbar-track,
+.desktop #country-switcher::-webkit-scrollbar-track,
+.desktop #route-stations::-webkit-scrollbar-track,
+.desktop #compare-panel::-webkit-scrollbar-track { background: transparent; }
+.desktop header::-webkit-scrollbar-thumb,
+.desktop #country-switcher::-webkit-scrollbar-thumb,
+.desktop #route-stations::-webkit-scrollbar-thumb,
+.desktop #compare-panel::-webkit-scrollbar-thumb { background: #3A3A3A; border-radius: 8px; }
+.desktop header::-webkit-scrollbar-thumb:hover,
+.desktop #country-switcher::-webkit-scrollbar-thumb:hover { background: #FF7A1A; }
