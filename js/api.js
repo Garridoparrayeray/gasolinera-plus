@@ -340,14 +340,6 @@ const Api = (() => {
         return Number(value).toFixed(3);
     }
 
-    function snapDown(value) {
-        return (Math.floor(Number(value) * 100) / 100).toFixed(2);
-    }
-
-    function snapUp(value) {
-        return (Math.ceil(Number(value) * 100) / 100).toFixed(2);
-    }
-
     function canUseLocal(params) {
         return GPNative.isNative() && params.open !== 'now';
     }
@@ -428,8 +420,8 @@ const Api = (() => {
             if (canUseLocal(params)) {
                 return localResult(await OfflineEngine.bbox(params));
             }
-            const { north, south, east, west, fuel, open } = params;
-            const p = new URLSearchParams({ north: snapUp(north), south: snapDown(south), east: snapUp(east), west: snapDown(west) });
+            const { fuel, open } = params;
+            const p = new URLSearchParams(GPBboxGrid.snap(params));
             if (fuel) p.set('fuel', fuel);
             if (open) p.set('open', open);
             try {
