@@ -1,0 +1,124 @@
+name: Avisos
+
+# Publicar o retirar un aviso (formulario «Run workflow») y vigilar la web: si deja de responder, activa sola el aviso
+# de mantenimiento y lo retira cuando vuelve. El fichero vive en una release de GitHub, no en Vercel, así que se puede
+# publicar aunque la web esté caída. La app y la web lo leen (js/notices-core.js).
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Qué hacer'
+        type: choice
+        options: [publish, clear]
+        default: publish
+      id:
+        description: 'Identificador (minúsculas, números y guiones; para retirar, o «todos»)'
+        required: true
+      level:
+        description: 'Nivel'
+        type: choice
+        options: [info, warning, maintenance]
+        default: info
+      es:
+        description: 'Texto en español (obligatorio al publicar)'
+        required: false
+      pt:
+        description: 'Texto en portugués'
+        required: false
+      fr:
+        description: 'Texto en francés'
+        required: false
+      it:
+        description: 'Texto en italiano'
+        required: false
+      countries:
+        description: 'Países (es,pt,fr,it); vacío = todos'
+        required: false
+      hours:
+        description: 'Horas que dura (vacío = hasta que se retire)'
+        required: false
+      notify:
+        description: 'Enviar también notificación a quien las tenga activadas'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '7,27,47 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Publicar o retirar el aviso
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTICE_ID: ${{ inputs.id }}
+          NOTICE_LEVEL: ${{ inputs.level }}
+          NOTICE_ES: ${{ inputs.es }}
+          NOTICE_PT: ${{ inputs.pt }}
+          NOTICE_FR: ${{ inputs.fr }}
+          NOTICE_IT: ${{ inputs.it }}
+          NOTICE_COUNTRIES: ${{ inputs.countries }}
+          NOTICE_HOURS: ${{ inputs.hours }}
+          NOTICE_NOTIFY: ${{ inputs.notify }}
+          ACTION: ${{ inputs.action }}
+        run: node scripts/avisos-feed.mjs "$ACTION"
+
+  vigilar:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Comprobar que la web responde
+        id: salud
+        run: |
+          check() {
+            for P in "/" "/api/stats/national" "/fr/"; do
+              CODE=$(curl -sL -o /dev/null -m 25 -w '%{http_code}' "https://gasolineraplus.app$P" || true)
+              if [ "$CODE" != "200" ]; then
+                echo "$P -> $CODE"
+                return 1
+              fi
+            done
+            return 0
+          }
+          if check; then
+            echo "estado=ok" >> "$GITHUB_OUTPUT"
+          else
+            sleep 60
+            if check; then
+              echo "estado=ok" >> "$GITHUB_OUTPUT"
+            else
+              echo "estado=caida" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - name: Activar o retirar el aviso de mantenimiento
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESTADO: ${{ steps.salud.outputs.estado }}
+        run: |
+          if [ "$ESTADO" = "caida" ]; then
+            node scripts/avisos-feed.mjs maintenance-on
+          else
+            node scripts/avisos-feed.mjs maintenance-off
+          fi
+      - name: Avisar a quien administra si la web está caída
+        if: steps.salud.outputs.estado == 'caida'
+        run: |
+          echo "::error::gasolineraplus.app no responde. Se ha activado el aviso de mantenimiento."
+          exit 1
