@@ -122,5 +122,6 @@
  "seo.reports.intro": "Cada mes, un informe con las provincias más baratas y más caras, la evolución del precio y las marcas más baratas. Los de meses pasados se quedan guardados.",
  "seo.reports.live": "Informe de este mes (se actualiza cada día)",
  "seo.home": "Volver al inicio",
- "seo.archive.change": "Cambio (cént.)"
+ "seo.archive.change": "Cambio (cént.)",
+ "seo.brand": "Gasolinera+ es un producto de {plusa}, creado por {autor}."
 }

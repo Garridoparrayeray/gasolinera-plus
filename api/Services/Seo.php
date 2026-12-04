@@ -214,6 +214,35 @@ class Seo
         return number_format($value, 3, ',', '.');
     }
 
+    /** Marca, empresa madre y autor: una sola fuente (config/brand.json) para los datos estructurados y los pies de página. */
+    public static function brand(): array
+    {
+        static $brand = null;
+        if ($brand === null) {
+            $brand = json_decode((string)file_get_contents(__DIR__ . '/../../config/brand.json'), true);
+        }
+        return $brand;
+    }
+
+    public static function author(): array
+    {
+        $author = self::brand()['author'];
+        return ['@type' => 'Person', 'name' => $author['name'], 'url' => $author['url']];
+    }
+
+    public static function organization(): array
+    {
+        $brand = self::brand();
+        return [
+            '@type' => 'Organization',
+            'name' => $brand['name'],
+            'url' => self::siteUrl() . '/',
+            'parentOrganization' => ['@type' => 'Organization', 'name' => $brand['parent']['name'], 'url' => $brand['parent']['url']],
+            'founder' => self::author(),
+            'sameAs' => $brand['sameAs'],
+        ];
+    }
+
     public static function jsonLd(array $data): string
     {
         $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);

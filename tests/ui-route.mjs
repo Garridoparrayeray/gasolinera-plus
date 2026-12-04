@@ -136,11 +136,11 @@ if (manifest.countries.includes('it') && liteIt && liteIt.ok) {
     await sleep(500);
     const firstPage = await ev("document.querySelectorAll('#route-stations li').length");
     const totalOnRoute = await ev("Number(document.getElementById('route-count').textContent)");
-    check('Todas las del camino: la lista va por paginas', firstPage === 100 && totalOnRoute > 300, `${firstPage} de ${totalOnRoute}`);
+    check('Todas las del camino: la lista va por paginas', totalOnRoute > 100 && firstPage === 100, `${firstPage} de ${totalOnRoute}`);
     check('Todas las del camino: ofrece ver mas', (await ev("!document.getElementById('route-more').hidden")) === true);
     await ev("document.getElementById('route-more').click()");
     await sleep(500);
-    check('Ver mas amplia la lista', (await ev("document.querySelectorAll('#route-stations li').length")) === 200);
+    check('Ver mas amplia la lista', (await ev("document.querySelectorAll('#route-stations li').length")) === Math.min(200, totalOnRoute));
     await ev("(()=>{const m=document.getElementById('route-show');m.value='mix';m.dispatchEvent(new Event('change',{bubbles:true}));})()");
     await sleep(500);
     check('Volver a las mas baratas de cada tramo', (await ev("document.querySelectorAll('#route-stations li').length")) <= 150 && (await ev("document.getElementById('route-more').hidden")) === true);

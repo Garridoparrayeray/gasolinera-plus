@@ -134,7 +134,11 @@ function seoHead(string $title, string $description, string $canonical, string $
 
 function seoFooter(string $updated): string
 {
-    return '<p class="note">' . Seo::escape(Seo::t('seo.footer', ['date' => Seo::date($updated)])) . '</p></div></body></html>';
+    $brand = Seo::brand();
+    $credit = Seo::escape(Seo::t('seo.brand', ['plusa' => '@@plusa@@', 'autor' => '@@autor@@']));
+    $credit = str_replace('@@plusa@@', '<a href="' . Seo::escape($brand['parent']['url']) . '">' . Seo::escape($brand['parent']['name']) . '</a>', $credit);
+    $credit = str_replace('@@autor@@', '<a href="' . Seo::escape($brand['author']['url']) . '">' . Seo::escape($brand['author']['name']) . '</a>', $credit);
+    return '<p class="note">' . Seo::escape(Seo::t('seo.footer', ['date' => Seo::date($updated)])) . '</p><p class="note">' . $credit . '</p></div></body></html>';
 }
 
 /** Botón para volver a la portada de la aplicación, arriba de los informes. */
@@ -505,8 +509,8 @@ function seoRenderReport(array $data, string $month, array $archive): void
         'inLanguage' => Seo::profile()['lang'],
         'dateModified' => $updated,
         'url' => $canonical,
-        'author' => ['@type' => 'Person', 'name' => 'Yeray Garrido', 'url' => 'https://yeraygarrido.dev/'],
-        'publisher' => ['@type' => 'Organization', 'name' => 'Gasolinera+', 'url' => $base . '/'],
+        'author' => Seo::author(),
+        'publisher' => Seo::organization(),
         'isBasedOn' => $country['source'],
         'spatialCoverage' => ['@type' => 'Country', 'name' => $countryName],
         'isAccessibleForFree' => true,
