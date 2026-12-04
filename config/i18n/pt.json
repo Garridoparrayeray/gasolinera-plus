@@ -630,7 +630,9 @@
   "Mostrar": "Mostrar",
   "Las más baratas de cada tramo": "Os mais baratos de cada troço",
   "Todas las del camino": "Todos os do caminho",
-  "Ver más": "Ver mais"
+  "Ver más": "Ver mais",
+  "Privacidad": "Privacidade",
+  "No se ha podido cargar la política de privacidad. Vuelve a intentarlo con conexión.": "Não foi possível carregar a política de privacidade. Tente novamente com ligação."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km pela paragem)",

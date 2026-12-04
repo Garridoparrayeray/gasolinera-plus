@@ -683,7 +683,9 @@
   "Mostrar": "Mostra",
   "Las más baratas de cada tramo": "I più economici di ogni tratto",
   "Todas las del camino": "Tutti quelli lungo la strada",
-  "Ver más": "Vedi altri"
+  "Ver más": "Vedi altri",
+  "Privacidad": "Privacy",
+  "No se ha podido cargar la política de privacidad. Vuelve a intentarlo con conexión.": "Impossibile caricare l'informativa sulla privacy. Riprova con una connessione."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km per la sosta)",
