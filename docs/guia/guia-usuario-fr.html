@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Gasolinera+ · Guide d'utilisation</title>
+<link rel="stylesheet" href="../../vendor/fonts/fonts.css">
+<style>
+    @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+    @page :first { margin: 0; }
+    :root { --orange: #FF7A1A; --orange-dark: #C2540A; --ink: #111111; --paper: #FFFFFF; --soft: #F6F5F3; --line: #CFCBC3; --muted: #45423D; }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 10.5pt; line-height: 1.5; color: var(--ink); background: var(--paper); }
+    h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; margin: 0; letter-spacing: -0.01em; }
+    .cover { height: 297mm; padding: 26mm 20mm; background: var(--ink); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; break-after: page; }
+    .cover .bar { height: 8mm; background: var(--orange); margin: -26mm -20mm 0; }
+    .cover h1 { font-size: 46pt; line-height: 1; font-weight: 800; }
+    .cover h1 .plus { color: var(--orange); }
+    .cover .subtitle { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22pt; font-weight: 500; margin-top: 8mm; }
+    .cover .lead { max-width: 120mm; color: #D0CCC4; font-size: 12pt; margin-top: 10mm; }
+    .cover .foot { color: #D0CCC4; font-size: 10pt; border-top: 1px solid #444444; padding-top: 6mm; }
+    .toc { page-break-after: always; break-after: page; }
+    .toc h2 { font-size: 24pt; margin-bottom: 8mm; border-bottom: 4px solid var(--orange); padding-bottom: 3mm; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: item; }
+    .toc li { counter-increment: item; display: flex; gap: 6mm; padding: 3mm 0; border-bottom: 1px solid var(--line); font-size: 12pt; }
+    .toc li::before { content: counter(item, decimal-leading-zero); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: var(--orange-dark); min-width: 10mm; }
+    section.chapter { page-break-before: always; break-before: page; }
+    section.chapter:first-of-type { page-break-before: auto; break-before: auto; }
+    .chapter h2 { font-size: 22pt; margin-bottom: 6mm; padding-bottom: 3mm; border-bottom: 4px solid var(--orange); display: flex; gap: 5mm; align-items: baseline; }
+    .chapter h2 .num { color: var(--orange-dark); }
+    h3 { font-size: 13pt; margin: 6mm 0 2mm; }
+    p { margin: 0 0 3mm; }
+    ul, ol.steps { margin: 0 0 4mm; padding-left: 6mm; }
+    li { margin-bottom: 1.5mm; }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; }
+    ol.steps li { counter-increment: step; position: relative; padding: 3mm 4mm 3mm 13mm; background: var(--soft); border-left: 4px solid var(--orange); margin-bottom: 2.5mm; break-inside: avoid; }
+    ol.steps li::before { content: counter(step); position: absolute; left: 4mm; top: 2.2mm; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14pt; color: var(--orange-dark); }
+    .tip { border: 2px solid var(--ink); background: var(--soft); padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
+    .tip strong.label { display: inline-block; background: var(--ink); color: #FFFFFF; padding: 0.5mm 2.5mm; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 2mm; }
+    .warn { border-left: 5px solid var(--orange); background: #FFF0E3; padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
+    table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 10pt; break-inside: avoid; }
+    th { background: var(--ink); color: #FFFFFF; text-align: left; padding: 2.5mm 3mm; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; }
+    td { padding: 2.5mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:first-child { font-weight: 700; white-space: nowrap; }
+    .pill { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 700; padding: 0.4mm 2.5mm; font-size: 9.5pt; }
+    .pill.dark { background: var(--ink); color: #FFFFFF; }
+    .qa dt { font-weight: 700; margin-top: 4mm; }
+    .qa dd { margin: 1mm 0 0; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+    <div class="bar"></div>
+    <div>
+        <h1>GASOLINERA<span class="plus">+</span></h1>
+        <div class="subtitle">Guide d'utilisation</div>
+        <p class="lead">Trouvez l'essence la moins chère près de chez vous ou sur votre route, en Espagne, au Portugal, en France et en Italie. Suivez les comptes de vos voitures et découvrez combien vous économisez. Tout ce qui est personnel reste sur votre téléphone.</p>
+    </div>
+    <div class="foot">Prix officiels d'Espagne, du Portugal, de France et d'Italie · Cartes OpenStreetMap · Projet indépendant</div>
+</div>
+
+<div class="toc">
+    <h2>Sommaire</h2>
+    <ol>
+        <li>Premiers pas</li>
+        <li>Pays et langues</li>
+        <li>Chercher des stations</li>
+        <li>La fiche d'une station</li>
+        <li>Favorites et comparateur</li>
+        <li>Planifier un itinéraire</li>
+        <li>Votre voiture et vos pleins</li>
+        <li>Comparer ce que vous payez à la moyenne</li>
+        <li>Trajets</li>
+        <li>Votre bilan, à enregistrer et partager</li>
+        <li>Statistiques des prix</li>
+        <li>Hors connexion, alertes et sauvegarde</li>
+        <li>Questions fréquentes</li>
+    </ol>
+</div>
+
+<section class="chapter">
+    <h2><span class="num">01</span> Premiers pas</h2>
+    <p>En bas, cinq grands boutons vous permettent de naviguer dans l'application :</p>
+    <table>
+        <tr><th>Bouton</th><th>À quoi il sert</th></tr>
+        <tr><td>Liste</td><td>Les stations près de vous, en liste et sur la carte à la fois.</td></tr>
+        <tr><td>Itinéraire</td><td>Calculer un trajet et voir où faire le plein en chemin.</td></tr>
+        <tr><td>Voiture</td><td>Votre voiture, vos pleins, vos trajets et vos comparaisons.</td></tr>
+        <tr><td>Stats</td><td>L'évolution des prix du pays que vous consultez.</td></tr>
+        <tr><td>Infos</td><td>Qui fait l'appli, mentions légales et ce guide.</td></tr>
+    </table>
+    <h3>À la première ouverture</h3>
+    <ol class="steps">
+        <li>L'appli vous demande l'autorisation d'utiliser votre position. Grâce à elle, vous voyez les stations proches. Si vous préférez ne pas la donner, vous pouvez chercher par commune, rue ou enseigne.</li>
+        <li>Choisissez votre carburant dans le premier sélecteur (Gazole, SP95-E10…). L'appli s'en souvient, ainsi que du rayon, du tri et de « ouvert maintenant » pour chaque pays.</li>
+        <li>Si vous avez une voiture, allez dans <span class="pill dark">Voiture</span> et ajoutez-la : l'appli adapte le carburant et fait tous les calculs pour vous. Si vous en avez plusieurs, vous choisissez avec laquelle vous partez à chaque ouverture.</li>
+    </ol>
+    <div class="tip"><strong class="label">Sans compte</strong> Pas d'inscription ni de mot de passe. Vos voitures, pleins et trajets sont enregistrés uniquement sur votre appareil.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">02</span> Pays et langues</h2>
+    <p>Gasolinera+ affiche les prix officiels de quatre pays. Touchez le logo en haut et choisissez :</p>
+    <table>
+        <tr><th>Pays</th><th>Source des prix</th></tr>
+        <tr><td>Espagne</td><td>Ministerio para la Transición Ecológica.</td></tr>
+        <tr><td>Portugal</td><td>DGEG (Direção-Geral de Energia e Geologia).</td></tr>
+        <tr><td>France</td><td>prix-carburants.gouv.fr.</td></tr>
+        <tr><td>Italie</td><td>Ministero delle Imprese e del Made in Italy (Osservatorio Prezzi Carburanti, mimit.gov.it).</td></tr>
+    </table>
+    <ul>
+        <li>L'appli existe en <strong>espagnol, portugais, français et italien</strong>. Le pays et la langue sont indépendants : vous pouvez par exemple voir l'Italie en français.</li>
+        <li>Chaque pays garde ses réglages : favorites, comparateur, carburant, rayon, tri et « ouvert maintenant ».</li>
+        <li>Si vous êtes hors du pays choisi, l'appli ne cherche pas « près de vous » : elle montre les stations les moins chères de ce pays et vous le signale.</li>
+        <li>Votre voiture peut utiliser n'importe quel carburant des pays, pour voyager sans changer sa configuration.</li>
+        <li>Les <strong>itinéraires entre pays</strong> (par exemple Bilbao–Lisbonne ou Madrid–Bordeaux) montrent les stations les moins chères des deux côtés de la frontière. La première fois, l'appli télécharge la carte routière du Portugal ou de la France.</li>
+    </ul>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">03</span> Chercher des stations</h2>
+    <p>Dans <span class="pill dark">Liste</span>, vous voyez les stations proches classées par prix et une carte qui les montre toutes.</p>
+    <h3>Les filtres</h3>
+    <table>
+        <tr><th>Filtre</th><th>Options</th></tr>
+        <tr><td>Carburant</td><td>Gazole, SP95 et SP98, GPL et bien d'autres.</td></tr>
+        <tr><td>Rayon</td><td>1, 3, 5, 10 ou 25 km autour de vous. Mémorisé.</td></tr>
+        <tr><td>Tri</td><td>Moins chère ou plus proche. Mémorisé.</td></tr>
+        <tr><td>Horaire</td><td>Tous, ouvertes 24 h/24 ou ouvertes maintenant. Mémorisé.</td></tr>
+    </table>
+    <p>Modifiez ce que vous voulez et touchez <span class="pill">Chercher des stations</span>. Pendant la recherche, « Recherche… » s'affiche. À la prochaine ouverture, les filtres seront comme vous les avez laissés, un jeu par pays.</p>
+    <p>Chaque station de la liste affiche <strong>uniquement le prix du carburant choisi</strong>, en grand et bien lisible. Les autres prix se trouvent dans la fiche.</p>
+    <h3>Chercher par nom</h3>
+    <p>Saisissez dans la barre de recherche une commune, une rue, un code postal ou une enseigne. Vous pouvez combiner plusieurs mots : <em>repsol amorebieta</em> trouve les REPSOL d'Amorebieta.</p>
+    <div class="warn">Si vous cherchez une enseigne ou une rue avec la localisation activée, seules les stations situées dans le rayon choisi apparaissent. Si aucune n'apparaît, augmentez le rayon ou saisissez un autre lieu.</div>
+    <h3>La carte</h3>
+    <ul>
+        <li><strong>Masquer la carte</strong> la cache pour faire défiler la liste sans gêne. Votre choix est mémorisé.</li>
+        <li>Les couleurs indiquent le prix : vert pas cher, rouge cher.</li>
+        <li><strong>Carte de chaleur des prix</strong> colore les zones les moins chères et les plus chères.</li>
+        <li><strong>Ma position</strong> centre la carte sur vous.</li>
+        <li>Sur mobile, touchez « Touchez pour déplacer la carte » pour la déplacer sans faire défiler la page.</li>
+        <li>Toucher une station dans la liste ou sur la carte la sélectionne aux deux endroits. <strong>Tout voir</strong> annule la sélection.</li>
+    </ul>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">04</span> La fiche d'une station</h2>
+    <p>Touchez <span class="pill dark">Voir la fiche</span> sur n'importe quelle station. Pendant la préparation, « Chargement… » s'affiche, puis la fiche s'ouvre complète, avec son graphique.</p>
+    <table>
+        <tr><th>Élément</th><th>Ce qu'il montre ou fait</th></tr>
+        <tr><td>Enseigne</td><td>Le nom de la station sur une étiquette noire.</td></tr>
+        <tr><td>Prix</td><td>Tous les carburants (la liste n'affiche que celui que vous avez choisi), avec une flèche : ▲ hausse, ▼ baisse, = identique à hier.</td></tr>
+        <tr><td>Horaire</td><td>Si elle est ouverte maintenant, ou quand elle ouvre.</td></tr>
+        <tr><td>Moyenne de la zone</td><td>Comment son prix se situe par rapport aux autres stations de la même commune.</td></tr>
+        <tr><td>Graphique</td><td>Les prix des 14 derniers jours.</td></tr>
+        <tr><td>Itinéraire</td><td>Ouvre Google Maps avec la destination déjà saisie.</td></tr>
+        <tr><td>Faire le plein ici</td><td>Ouvre l'assistant de plein avec cette station déjà choisie.</td></tr>
+    </table>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">05</span> Favorites et comparateur</h2>
+    <h3>Favorites ♥</h3>
+    <p>Touchez le cœur de la fiche pour enregistrer une station. Vous les retrouvez toutes avec le bouton en forme de cœur en haut. De là, vous pouvez activer les <strong>alertes de baisse de prix</strong> : nous vous prévenons quand une favorite baisse.</p>
+    <h3>Comparateur</h3>
+    <p>Ajoutez jusqu'à 5 stations à comparer depuis leur fiche. Avec le bouton des barres en haut, vous voyez un tableau avec une colonne par station et une ligne par carburant, pour comparer les prix côte à côte. Retirez-en une avec le bouton <strong>Retirer</strong>.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">06</span> Planifier un itinéraire</h2>
+    <p>Dans <span class="pill dark">Itinéraire</span>, indiquez le départ et l'arrivée. Vous pouvez utiliser <strong>Ma position</strong>, saisir une commune ou une adresse, ou toucher la carte pour choisir la destination.</p>
+    <ol class="steps">
+        <li>Cochez <strong>Éviter les péages</strong> si vous ne voulez pas payer : l'itinéraire est recalculé sans autoroutes à péage (cela peut prendre un peu plus de temps).</li>
+        <li>Choisissez de combien de kilomètres vous acceptez de vous écarter de la route pour faire le plein.</li>
+        <li>Touchez <span class="pill">Calculer l'itinéraire</span>. Le calcul se fait sur votre téléphone ; la première fois, l'appli télécharge la carte routière.</li>
+        <li>Vous voyez la distance, la durée, un avertissement s'il y a un péage et les stations sur le trajet, de la moins chère à la plus chère ou par kilomètre.</li>
+        <li>Touchez <strong>S'arrêter ici</strong> sur une station pour recalculer l'itinéraire en passant par elle et voir de combien il s'allonge.</li>
+        <li>Avec <strong>Démarrer dans Google Maps</strong>, vous partez naviguer avec votre arrêt inclus.</li>
+    </ol>
+    <div class="tip"><strong class="label">Avec votre voiture</strong> Si vous avez ajouté votre voiture, l'appli calcule le carburant consommé, le coût approximatif et vous indique où vous arrêter selon ce qu'il vous reste dans le réservoir. Vous pouvez déplacer le curseur du réservoir si vous savez combien il vous en reste.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">07</span> Votre voiture et vos pleins</h2>
+    <h3>Ajouter votre voiture</h3>
+    <p>Dans <span class="pill dark">Voiture</span>, touchez <strong>Ajouter ma voiture</strong> et renseignez le nom, le carburant, la capacité du réservoir, la consommation homologuée et le kilométrage actuel.</p>
+    <h3>Plusieurs voitures, chacune avec son icône et sa couleur</h3>
+    <p>Dans <strong>Icône et couleur</strong>, choisissez un dessin (voiture, moto, tracteur, fourgonnette, camion ou vélo) et une couleur pour chaque véhicule. Si vous en avez plusieurs, un sélecteur en haut permet de changer de voiture et, à l'ouverture de l'appli, vous choisissez avec laquelle vous partez. Le carburant de cette voiture devient celui de la recherche.</p>
+    <h3>Ce que vous voyez</h3>
+    <ul>
+        <li>Une barre avec ce qu'il vous reste dans le réservoir et votre autonomie estimée.</li>
+        <li><strong>Consommation moyenne</strong> : au début celle du constructeur ; ensuite la vôtre, réelle.</li>
+        <li><strong>Coût au km</strong>, <strong>dépense du mois</strong> et <strong>compteur kilométrique</strong>.</li>
+        <li>Graphiques de consommation et de dépense par mois.</li>
+    </ul>
+    <h3>Noter un plein, pas à pas</h3>
+    <p>Touchez <span class="pill">Noter un plein</span>. Un assistant vous guide en six étapes et vous pouvez <strong>annuler</strong> à tout moment.</p>
+    <ol class="steps">
+        <li><strong>Station.</strong> En touchant le champ, vous voyez vos favorites et les plus proches. Cherchez par nom ou continuez sans nom si vous ne vous en souvenez pas. Avec le nom, votre bilan indiquera où vous faites le plus souvent le plein.</li>
+        <li><strong>Date, heure et prix.</strong> Le prix se remplit tout seul avec celui du jour ; vous pouvez le modifier.</li>
+        <li><strong>Total payé.</strong> Ce qu'affichait la pompe.</li>
+        <li><strong>Litres.</strong> Ils sont calculés automatiquement. Nous vous demandons s'ils sont corrects : <em>Oui, c'est correct</em> ou <em>Non, modifier</em>.</li>
+        <li><strong>Kilomètres.</strong> Nous vous proposons un chiffre selon votre rythme ; corrigez-le avec celui du compteur. Si quelque chose ne colle pas, nous vous le signalons et vous décidez.</li>
+        <li><strong>Vérification.</strong> Vous relisez tout, indiquez si vous avez fait le plein et enregistrez.</li>
+    </ol>
+    <div class="warn">Si vous cochez « J'ai fait le plein » mais que les litres sont trop peu nombreux pour remplir le réservoir, l'appli décoche la case toute seule : ainsi votre consommation n'est pas mal calculée.</div>
+    <h3>Corriger ou supprimer</h3>
+    <p>Touchez n'importe quel plein de la liste pour le modifier entièrement ou le supprimer. <strong>Mettre à jour les km</strong> met le compteur à jour sans noter de plein.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">08</span> Comparer ce que vous payez à la moyenne</h2>
+    <p>L'appli enregistre sur votre téléphone la moyenne des prix de chaque jour. Elle sait ainsi si ce que vous avez payé était au-dessus ou en dessous.</p>
+    <table>
+        <tr><th>Bouton</th><th>Ce qui est comparé</th></tr>
+        <tr><td>Par plein</td><td>Chaque plein face à la moyenne de son pays et de votre zone ce jour-là.</td></tr>
+        <tr><td>Par semaine</td><td>Tout ce que vous avez mis chaque semaine face à la moyenne de cette semaine.</td></tr>
+        <tr><td>Par mois</td><td>La même chose par mois.</td></tr>
+    </table>
+    <p>Sous le graphique, un texte clair : « Grâce à Gasolinera+, vous avez économisé environ X € » ou « Vous êtes environ X € au-dessus de la moyenne », séparément face à votre pays et face à votre zone.</p>
+    <div class="tip"><strong class="label">Pour que ça marche bien</strong> Choisissez toujours la station en notant le plein : sans elle, impossible de comparer avec votre zone. La comparaison par semaine et par mois fonctionne dans l'appli installée.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">09</span> Trajets</h2>
+    <p>L'appli peut enregistrer vos trajets avec le GPS pour savoir combien de kilomètres vous faites, à quelle vitesse et combien de carburant vous consommez.</p>
+    <table>
+        <tr><th>Mode</th><th>Fonctionnement</th></tr>
+        <tr><td>Manuel</td><td>Touchez <em>Démarrer un trajet</em> et <em>Terminer le trajet</em>. Dans l'appli, vous pouvez verrouiller le téléphone ; dans le navigateur, laissez l'écran allumé.</td></tr>
+        <tr><td>Automatique</td><td>Activez <em>Détecter automatiquement mes trajets en voiture</em>. Il démarre et s'arrête tout seul. Nécessite la localisation « tout le temps » et l'activité physique.</td></tr>
+    </table>
+    <h3>À la fin</h3>
+    <p>Vous voyez un résumé : distance, durée, vitesse moyenne et maximale, un parcours sur la carte coloré selon la vitesse, ainsi que la consommation et le coût estimés. Les kilomètres s'ajoutent à votre compteur.</p>
+    <div class="warn">Pour que les trajets automatiques fonctionnent avec l'appli fermée, autorisez Gasolinera+ à ignorer l'économie de batterie. Un bouton vous mène aux réglages.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">10</span> Votre bilan, à enregistrer et partager</h2>
+    <p>Dans <span class="pill dark">Voiture</span>, la carte <strong>Votre bilan</strong> transforme vos dépenses en une image verticale avec les données clés.</p>
+    <ol class="steps">
+        <li>Choisissez la période : <em>Ce mois-ci</em>, <em>Cette année</em> ou <em>Tout</em>.</li>
+        <li><strong>Enregistrer l'image</strong> ou <strong>Enregistrer le PDF</strong> les place sur votre appareil.</li>
+        <li><strong>Partager l'image</strong> ouvre le menu de partage de votre téléphone.</li>
+    </ol>
+    <p>L'image comprend les dépenses, les litres, le prix moyen, les kilomètres, la consommation, le coût au km, votre plein le moins cher, où vous avez fait le plus de pleins et à quel prix, et ce que vous économisez ou payez en trop face à la moyenne de votre pays.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">11</span> Statistiques des prix</h2>
+    <p>Dans <span class="pill dark">Stats</span>, vous voyez comment évoluent les prix :</p>
+    <ul>
+        <li>Moyenne nationale (du pays que vous consultez) d'un carburant, par jour ou par mois, avec la variation sur la période.</li>
+        <li>Comparaison des principaux carburants.</li>
+        <li>Prix moyen par province, du moins cher au plus cher.</li>
+        <li>Combien de stations se trouvent dans chaque tranche de prix.</li>
+        <li>L'historique d'une station précise : cherchez-la par son nom.</li>
+    </ul>
+    <p>Les statistiques nécessitent une connexion internet.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">12</span> Hors connexion, alertes et sauvegarde</h2>
+    <h3>Hors connexion</h3>
+    <p>Quand vous perdez le réseau, un avertissement jaune s'affiche. Dans l'appli, les stations proches, la carte, votre garage et vos itinéraires continuent de fonctionner avec les données enregistrées. L'historique des prix et les statistiques nécessitent internet.</p>
+    <h3>Cartes hors connexion</h3>
+    <p>Dans <span class="pill dark">Voiture</span>, plus bas, vous pouvez télécharger la carte de votre région pour la consulter sans réseau. Elle est volumineuse : faites-le en Wi-Fi.</p>
+    <h3>Alertes de baisse de prix</h3>
+    <p>Dans le panneau des favorites, activez l'interrupteur. Nous vous prévenons au plus une fois par jour quand le prix d'une favorite baisse du montant choisi (1, 2, 3, 5 ou 10 centimes ; 3 par défaut). Si vous le souhaitez, cochez aussi « Me prévenir aussi quand ça monte ».</p>
+    <h3>Autorisations et confidentialité</h3>
+    <p>Dans <span class="pill dark">Infos</span>, la carte <strong>Autorisations et confidentialité</strong> affiche chaque autorisation (localisation, alertes de prix et, dans l'appli, trajets automatiques et batterie) avec son état. De là, vous pouvez activer ou désactiver la localisation et les alertes. Les autorisations accordées par le système ne se retirent que depuis les réglages du téléphone : le bouton <em>Ouvrir les réglages</em> vous y mène directement.</p>
+    <p>L'appli ne fait jamais rien de son propre chef sans votre autorisation : la localisation, les notifications et les trajets automatiques ne sont demandés que lorsque vous les activez.</p>
+    <h3>Sauvegarde</h3>
+    <p>Comme vos données sont uniquement sur votre appareil, faites une copie de temps en temps avec <strong>Exporter une sauvegarde</strong>. Si vous changez de téléphone, utilisez <strong>Importer une sauvegarde</strong>. Vous pouvez inclure ou non les parcours des trajets.</p>
+    <div class="tip"><strong class="label">Important</strong> Si vous effacez les données de l'application sans avoir exporté de sauvegarde, vos voitures, pleins et trajets sont perdus.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">13</span> Questions fréquentes</h2>
+    <dl class="qa">
+        <dt>Pourquoi la station que je cherche n'apparaît pas ?</dt>
+        <dd>Vérifiez le rayon et le carburant. Si vous cherchez par nom, essayez l'enseigne et la commune ensemble. Certaines stations ne vendent pas tous les carburants.</dd>
+        <dt>Les prix sont-ils ceux d'aujourd'hui ?</dt>
+        <dd>Ils sont mis à jour chaque jour avec les données officielles de chaque pays. Ils ont pu changer à la pompe dans la journée.</dd>
+        <dt>Pourquoi ma consommation est-elle indiquée « homologuée » ?</dt>
+        <dd>Pour mesurer votre consommation réelle, il faut au moins deux pleins avec réservoir plein. D'ici là, nous utilisons celle du constructeur.</dd>
+        <dt>J'ai oublié de noter un plein. Que faire ?</dt>
+        <dd>Notez le suivant quand même. Si les kilomètres indiquent qu'il en manque un, l'appli le détecte et ne compte pas ce tronçon dans votre consommation.</dd>
+        <dt>Ma position est-elle enregistrée ?</dt>
+        <dd>Non. Il n'y a ni compte ni serveur avec vos données. Vos trajets et votre garage restent sur votre téléphone.</dd>
+        <dt>Ça marche sur iPhone ?</dt>
+        <dd>Oui. Sur iPhone, la détection automatique utilise le mouvement du téléphone ; le démarrage automatique par le Bluetooth de la voiture n'est pas encore disponible.</dd>
+        <dt>Les cartes ou les graphiques ne se chargent pas.</dt>
+        <dd>Vérifiez la connexion. Si elle est très lente, « Chargement… » s'affiche jusqu'à la fin.</dd>
+    </dl>
+    <div class="tip"><strong class="label">Projet</strong> Gasolinera+ est un projet indépendant et à but non lucratif. Il n'est affilié à aucun organisme officiel ni à aucune enseigne de stations-service.</div>
+</section>
+
+</body>
+</html>
