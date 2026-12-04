@@ -3,7 +3,7 @@ import { launch, sleep } from './cdp.mjs';
 // Avisos del proyecto: banner dentro de la web (js/notices.js). El fichero de GitHub se bloquea y se usa la copia guardada.
 const s = await launch(Number(process.env.CDP_PORT || 9384));
 const { ev, go, check, waitFor } = s;
-s.ignoreHttp = /avisos/;
+s.ignoreHttp = /github\.com|avisos/;
 
 await s.send('Network.enable');
 await s.send('Network.setBlockedURLs', { urls: ['*releases/download/avisos*'] });

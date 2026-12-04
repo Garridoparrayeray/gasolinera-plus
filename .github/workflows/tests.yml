@@ -130,6 +130,11 @@ jobs:
           CHROME_PATH: google-chrome
         run: node tests/ui-route.mjs
 
+      - name: UI avisos del proyecto (banner)
+        env:
+          CHROME_PATH: google-chrome
+        run: node tests/ui-avisos.mjs
+
       - name: UI mapas sin conexion (como en la app)
         env:
           CHROME_PATH: google-chrome
