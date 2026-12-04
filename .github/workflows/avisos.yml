@@ -32,6 +32,9 @@ on:
       it:
         description: 'Texto en italiano'
         required: false
+      eu:
+        description: 'Texto en euskera'
+        required: false
       countries:
         description: 'Países (es,pt,fr,it); vacío = todos'
         required: false
@@ -70,6 +73,7 @@ jobs:
           NOTICE_PT: ${{ inputs.pt }}
           NOTICE_FR: ${{ inputs.fr }}
           NOTICE_IT: ${{ inputs.it }}
+          NOTICE_EU: ${{ inputs.eu }}
           NOTICE_COUNTRIES: ${{ inputs.countries }}
           NOTICE_HOURS: ${{ inputs.hours }}
           NOTICE_NOTIFY: ${{ inputs.notify }}

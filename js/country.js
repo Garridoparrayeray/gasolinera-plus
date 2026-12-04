@@ -94,7 +94,8 @@ const GPCountry = (() => {
     }
     const patterns = [];
     if (dictionaries[lang].patterns) {
-        Object.keys(dictionaries[lang].patterns).forEach((source) => {
+        // Los patrones más largos van primero: «Precios del {0}. Aún no hay…» debe ganar a «Precios del {0}»
+        Object.keys(dictionaries[lang].patterns).sort((a, b) => b.length - a.length).forEach((source) => {
             const names = [];
             const escaped = source.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\w+)\}/g, (all, name) => {
                 names.push(name);
@@ -221,7 +222,10 @@ const GPCountry = (() => {
             }
             const found = lookup(value.trim());
             if (found !== undefined) {
-                element.setAttribute(name, found);
+                // Si no cambia, no se toca: reescribir el mismo valor reactivaría el observador sin fin
+                if (found !== value) {
+                    element.setAttribute(name, found);
+                }
             } else if (/[a-záéíóúñ]/i.test(value)) {
                 missing.add(value.trim());
             }
