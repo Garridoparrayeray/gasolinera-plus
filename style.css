@@ -1913,3 +1913,12 @@ html:not(.desktop) plusa-footer[placement="web"] { flex: 0 0 100%; align-self: f
 #privacy-body { padding: 16px 20px 20px; font-size: 0.85rem; line-height: 1.5; }
 #privacy-body p { margin: 0 0 12px; }
 .back-to-app { flex-shrink: 0; padding: 10px 16px; font-size: 0.9rem; }
+
+/* Avisos del proyecto: incidencias, mantenimiento y novedades */
+.site-notices { display: flex; flex-direction: column; gap: 8px; padding: 8px var(--page-pad, 12px) 0; }
+.site-notices[hidden] { display: none; }
+.site-notice { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.92rem; line-height: 1.4; }
+.site-notice p { margin: 0; flex: 1; }
+.site-notice--warning { border-color: var(--highlight); background: var(--primary-tint); }
+.site-notice--maintenance { border-color: var(--status-up); background: var(--primary-tint); }
+.site-notice__close { flex-shrink: 0; min-width: 32px; min-height: 32px; border: 0; border-radius: 8px; background: none; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }

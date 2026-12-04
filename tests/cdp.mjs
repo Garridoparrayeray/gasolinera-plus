@@ -42,6 +42,7 @@ export async function attach(wsUrl, onFinish = () => {}, base = BASE) {
     let nextId = 0;
     const pending = new Map();
     const problems = [];
+    const requestUrls = new Map();
     const results = [];
     const session = { where: '', problems, results, base };
 
@@ -83,9 +84,14 @@ export async function attach(wsUrl, onFinish = () => {}, base = BASE) {
                 problems.push(`[${session.where}] HTTP ${status} ${url.replace(session.base, '')}`);
             }
         }
+        if (message.method === 'Network.requestWillBeSent') {
+            requestUrls.set(message.params.requestId, message.params.request.url);
+        }
         if (message.method === 'Network.loadingFailed') {
-            const { errorText } = message.params;
-            if (errorText !== 'net::ERR_ABORTED' && !IGNORED_FAILURES.test(errorText) && !session.offline) {
+            const { errorText, requestId } = message.params;
+            // El fichero de avisos vive en GitHub y puede no existir aún: no es un fallo de la web
+            const isNoticeFeed = /releases\/download\/avisos\//.test(requestUrls.get(requestId) || '');
+            if (errorText !== 'net::ERR_ABORTED' && !IGNORED_FAILURES.test(errorText) && !session.offline && !isNoticeFeed) {
                 problems.push(`[${session.where}] carga fallida ${errorText}`);
             }
         }

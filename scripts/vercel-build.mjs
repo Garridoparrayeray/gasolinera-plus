@@ -27,6 +27,7 @@ const copies = [
     'plusa-shortcuts.json',
     'favicon.ico',
     'privacidad.html',
+    'mantenimiento.html',
     '.well-known',
     ...Object.values(countries).map((country) => country.lite),
     'data/road-graph',

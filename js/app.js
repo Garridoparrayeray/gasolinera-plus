@@ -2528,6 +2528,7 @@
         } else {
             try {
                 await registration.periodicSync.register('price-drop-check', { minInterval: 12 * 60 * 60 * 1000 });
+                await registration.periodicSync.register('notices-check', { minInterval: 12 * 60 * 60 * 1000 });
             } catch (e) {
                 alertsWarning = BROWSER_ALERTS_WARNING;
             }
@@ -2564,7 +2565,10 @@
         }
         try {
             const registration = await navigator.serviceWorker.ready;
-            if ('periodicSync' in registration) await registration.periodicSync.unregister('price-drop-check');
+            if ('periodicSync' in registration) {
+                await registration.periodicSync.unregister('price-drop-check');
+                await registration.periodicSync.unregister('notices-check');
+            }
         } catch (e) {
             return;
         }
