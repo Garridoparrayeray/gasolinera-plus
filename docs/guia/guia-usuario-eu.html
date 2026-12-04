@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<title>Gasolinera+ · Erabilera gida</title>
+<link rel="stylesheet" href="../../vendor/fonts/fonts.css">
+<style>
+    @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+    @page :first { margin: 0; }
+    :root { --orange: #FF7A1A; --orange-dark: #C2540A; --ink: #111111; --paper: #FFFFFF; --soft: #F6F5F3; --line: #CFCBC3; --muted: #45423D; }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 10.5pt; line-height: 1.5; color: var(--ink); background: var(--paper); }
+    h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; margin: 0; letter-spacing: -0.01em; }
+    .cover { height: 297mm; padding: 26mm 20mm; background: var(--ink); color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; break-after: page; }
+    .cover .bar { height: 8mm; background: var(--orange); margin: -26mm -20mm 0; }
+    .cover h1 { font-size: 46pt; line-height: 1; font-weight: 800; }
+    .cover h1 .plus { color: var(--orange); }
+    .cover .subtitle { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22pt; font-weight: 500; margin-top: 8mm; }
+    .cover .lead { max-width: 120mm; color: #D0CCC4; font-size: 12pt; margin-top: 10mm; }
+    .cover .foot { color: #D0CCC4; font-size: 10pt; border-top: 1px solid #444444; padding-top: 6mm; }
+    .toc { page-break-after: always; break-after: page; }
+    .toc h2 { font-size: 24pt; margin-bottom: 8mm; border-bottom: 4px solid var(--orange); padding-bottom: 3mm; }
+    .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: item; }
+    .toc li { counter-increment: item; display: flex; gap: 6mm; padding: 3mm 0; border-bottom: 1px solid var(--line); font-size: 12pt; }
+    .toc li::before { content: counter(item, decimal-leading-zero); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: var(--orange-dark); min-width: 10mm; }
+    section.chapter { page-break-before: always; break-before: page; }
+    section.chapter:first-of-type { page-break-before: auto; break-before: auto; }
+    .chapter h2 { font-size: 22pt; margin-bottom: 6mm; padding-bottom: 3mm; border-bottom: 4px solid var(--orange); display: flex; gap: 5mm; align-items: baseline; }
+    .chapter h2 .num { color: var(--orange-dark); }
+    h3 { font-size: 13pt; margin: 6mm 0 2mm; }
+    p { margin: 0 0 3mm; }
+    ul, ol.steps { margin: 0 0 4mm; padding-left: 6mm; }
+    li { margin-bottom: 1.5mm; }
+    ol.steps { counter-reset: step; list-style: none; padding: 0; }
+    ol.steps li { counter-increment: step; position: relative; padding: 3mm 4mm 3mm 13mm; background: var(--soft); border-left: 4px solid var(--orange); margin-bottom: 2.5mm; break-inside: avoid; }
+    ol.steps li::before { content: counter(step); position: absolute; left: 4mm; top: 2.2mm; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14pt; color: var(--orange-dark); }
+    .tip { border: 2px solid var(--ink); background: var(--soft); padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
+    .tip strong.label { display: inline-block; background: var(--ink); color: #FFFFFF; padding: 0.5mm 2.5mm; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 2mm; }
+    .warn { border-left: 5px solid var(--orange); background: #FFF0E3; padding: 4mm 5mm; margin: 4mm 0; break-inside: avoid; }
+    table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 10pt; break-inside: avoid; }
+    th { background: var(--ink); color: #FFFFFF; text-align: left; padding: 2.5mm 3mm; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; }
+    td { padding: 2.5mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:first-child { font-weight: 700; white-space: nowrap; }
+    .pill { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 700; padding: 0.4mm 2.5mm; font-size: 9.5pt; }
+    .pill.dark { background: var(--ink); color: #FFFFFF; }
+    .qa dt { font-weight: 700; margin-top: 4mm; }
+    .qa dd { margin: 1mm 0 0; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+    <div class="bar"></div>
+    <div>
+        <h1>GASOLINERA<span class="plus">+</span></h1>
+        <div class="subtitle">Erabilera gida</div>
+        <p class="lead">Aurkitu erregai merkeena zure inguruan edo zure ibilbidean, Espainian, Portugalen, Frantzian eta Italian. Eraman zure autoen kontuak eta jakin zenbat aurrezten duzun. Pertsonala den guztia zure telefonoan geratzen da.</p>
+    </div>
+    <div class="foot">Espainiako, Portugalgo, Frantziako eta Italiako prezio ofizialak · OpenStreetMap-en mapak · Proiektu independentea</div>
+</div>
+
+<div class="toc">
+    <h2>Aurkibidea</h2>
+    <ol>
+        <li>Lehen urratsak</li>
+        <li>Herrialdeak eta hizkuntzak</li>
+        <li>Gasolindegiak bilatzen</li>
+        <li>Gasolindegi baten fitxa</li>
+        <li>Gogokoak eta alderatzailea</li>
+        <li>Ibilbide bat planifikatzen</li>
+        <li>Zure autoa eta erregaia betetzeak</li>
+        <li>Ordaintzen duzuna batez bestekoarekin alderatzen</li>
+        <li>Bidaiak</li>
+        <li>Zure laburpena, gordetzeko eta partekatzeko</li>
+        <li>Prezioen estatistikak</li>
+        <li>Konexiorik gabe, abisuak eta segurtasun-kopia</li>
+        <li>Ohiko galderak</li>
+    </ol>
+</div>
+
+<section class="chapter">
+    <h2><span class="num">01</span> Lehen urratsak</h2>
+    <p>Behean bost botoi handi dituzu aplikazioan mugitzeko:</p>
+    <table>
+        <tr><th>Botoia</th><th>Zertarako balio duen</th></tr>
+        <tr><td>Zerrenda</td><td>Zure inguruko gasolindegiak, zerrendan eta mapan aldi berean.</td></tr>
+        <tr><td>Ibilbidea</td><td>Bidaia bat kalkulatu eta bidean non erregaia betetzea komeni zaizun ikusi.</td></tr>
+        <tr><td>Autoa</td><td>Zure autoa, zure erregaia betetzeak, zure bidaiak eta zure alderaketak.</td></tr>
+        <tr><td>Estat.</td><td>Ikusten ari zaren herrialdeko prezioak nola eboluzionatzen duten.</td></tr>
+        <tr><td>Info</td><td>Nork egiten duen aplikazioa, lege-oharra eta gida hau.</td></tr>
+    </table>
+    <h3>Aplikazioa lehen aldiz irekitzean</h3>
+    <ol class="steps">
+        <li>Zure kokapena erabiltzeko baimena eskatuko dizu. Horrekin, zure inguruko gasolindegiak ikusiko dituzu. Nahiago baduzu ez ematea, herriz, kalez edo markaz bila dezakezu.</li>
+        <li>Aukeratu zure erregaia lehen hautatzailean (Gasolioa A, Gasolina 95 E5…). Aplikazioak gogoratuko du, baita herrialde bakoitzeko erradioa, ordena eta «orain irekita» ere.</li>
+        <li>Autoa baduzu, joan <span class="pill dark">Autoa</span> atalera eta gehitu: horrela aplikazioak erregaia egokitzen du eta kalkulu guztiak zuregatik egiten ditu. Bat baino gehiago badituzu, aplikazioa irekitzean zeinekin irten aukeratzen duzu.</li>
+    </ol>
+    <div class="tip"><strong class="label">Konturik gabe</strong> Ez dago izen-ematerik ez pasahitzik. Zure autoak, erregaia betetzeak eta bidaiak zure gailuan bakarrik gordetzen dira.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">02</span> Herrialdeak eta hizkuntzak</h2>
+    <p>Gasolinera+-ek lau herrialdetako prezio ofizialak erakusten ditu. Ukitu goiko logotipoa eta aukeratu:</p>
+    <table>
+        <tr><th>Herrialdea</th><th>Prezioen iturria</th></tr>
+        <tr><td>Espainia</td><td>Ministerio para la Transición Ecológica.</td></tr>
+        <tr><td>Portugal</td><td>DGEG (Direção-Geral de Energia e Geologia).</td></tr>
+        <tr><td>Frantzia</td><td>prix-carburants.gouv.fr.</td></tr>
+        <tr><td>Italia</td><td>Ministero delle Imprese e del Made in Italy (Osservatorio Prezzi Carburanti, mimit.gov.it).</td></tr>
+    </table>
+    <ul>
+        <li>Aplikazioa <strong>euskaraz, gaztelaniaz, portugesez, frantsesez eta italieraz</strong> dago. Herrialdea eta hizkuntza independenteak dira: Italia euskaraz ikus dezakezu, adibidez.</li>
+        <li>Herrialde bakoitzak berea gordetzen du: gogokoak, alderatzailea, erregaia, erradioa, ordena eta «orain irekita».</li>
+        <li>Aukeratutako herrialdetik kanpo bazaude, aplikazioak ez du «zure inguruan» bilatzen: herrialde horretako merkeenak erakusten dizkizu eta horren berri ematen dizu.</li>
+        <li>Zure autoak herrialde guztietako edozein erregai erabil dezake, bere konfigurazioa aldatu gabe bidaiatzeko.</li>
+        <li><strong>Herrialde arteko ibilbideek</strong> (adibidez Bilbo–Lisboa edo Madril–Bordele) mugaren bi aldeetako gasolindegirik merkeenak erakusten dituzte. Lehen aldian, aplikazioak Portugalgo edo Frantziako errepide-mapa deskargatzen du.</li>
+    </ul>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">03</span> Gasolindegiak bilatzen</h2>
+    <p><span class="pill dark">Zerrenda</span> atalean inguruko gasolindegiak ikusten dituzu prezioaren arabera ordenatuta, eta guztiak dituen mapa bat.</p>
+    <h3>Iragazkiak</h3>
+    <table>
+        <tr><th>Iragazkia</th><th>Aukerak</th></tr>
+        <tr><td>Erregaia</td><td>Gasolioa A, Gasolina 95 eta 98, GLP eta beste asko.</td></tr>
+        <tr><td>Erradioa</td><td>Zure inguruan 1, 3, 5, 10 edo 25 km. Gogoratu egiten da.</td></tr>
+        <tr><td>Ordena</td><td>Merkeena edo hurbilena. Gogoratu egiten da.</td></tr>
+        <tr><td>Ordutegia</td><td>Edozein, 24 orduz irekita edo orain irekita. Gogoratu egiten da.</td></tr>
+    </table>
+    <p>Aldatu nahi duzuna eta sakatu <span class="pill">Bilatu gasolindegiak</span>. Bilatzen ari den bitartean, «Bilatzen…» ikusiko duzu. Aplikazioa hurrengoan irekitzean, iragazkiak utzi bezala egongo dira, herrialde bakoitzeko multzo bat.</p>
+    <p>Zerrendako gasolindegi bakoitzak <strong>aukeratu duzun erregaiaren prezioa bakarrik</strong> erakusten du, handi eta argi. Gainerako prezioak fitxaren barruan daude.</p>
+    <h3>Izenez bilatzen</h3>
+    <p>Idatzi bilatzailean herri bat, kale bat, posta-kode bat edo marka bat. Hitz bat baino gehiago batu ditzakezu: <em>repsol amorebieta</em> idatziz gero, Amorebietako REPSOL gasolindegiak aurkituko dituzu.</p>
+    <div class="warn">Marka edo kale bat bilatzen baduzu kokapena aktibatuta duzula, aukeratutako erradioaren barruan daudenak bakarrik agertzen dira. Bat ere agertzen ez bada, handitu erradioa edo idatzi beste leku baten izena.</div>
+    <h3>Mapa</h3>
+    <ul>
+        <li><strong>Ezkutatu mapa</strong> botoiak ezkutatu egiten du, zerrendan oztoporik gabe mugitzeko. Zure aukera gogoratu egiten da.</li>
+        <li>Koloreek prezioa adierazten dute: berdea merkea, gorria garestia.</li>
+        <li><strong>Prezioen bero-mapa</strong> eremurik merkeenak eta garestienak margotzen ditu.</li>
+        <li><strong>Nire kokapena</strong> botoiak mapa zugan zentratzen du.</li>
+        <li>Telefonoan, ukitu «Ukitu mapa mugitzeko» orria mugitu gabe mapa mugitzeko.</li>
+        <li>Zerrendan edo mapan gasolindegi bat ukitzean, bi lekuetan markatzen da. <strong>Ikusi guztiak</strong> botoiak hautapena kentzen du.</li>
+    </ul>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">04</span> Gasolindegi baten fitxa</h2>
+    <p>Sakatu <span class="pill dark">Ikusi fitxa</span> edozein gasolindegitan. Prestatzen ari den bitartean, «Kargatzen…» ikusiko duzu, eta fitxa osatuta dagoenean irekiko da, bere grafikoarekin.</p>
+    <table>
+        <tr><th>Elementua</th><th>Zer erakusten edo egiten duen</th></tr>
+        <tr><td>Marka</td><td>Gasolindegiaren izena etiketa beltz batean.</td></tr>
+        <tr><td>Prezioak</td><td>Erregai guztiak (zerrendan aukeratu duzuna bakarrik agertzen da), gezi batekin: ▲ igo da, ▼ jaitsi da, = atzo bezala.</td></tr>
+        <tr><td>Ordutegia</td><td>Orain irekita dagoen ala noiz irekiko den.</td></tr>
+        <tr><td>Eremuko batezbestekoa</td><td>Bere prezioa udalerri bereko gainerakoekin alderatuta nola dagoen.</td></tr>
+        <tr><td>Grafikoa</td><td>Azken 14 egunetako prezioak.</td></tr>
+        <tr><td>Nola iritsi</td><td>Google Maps irekitzen du, helmuga jarrita.</td></tr>
+        <tr><td>Bete hemen</td><td>Erregaia betetzeko laguntzailea irekitzen du, gasolindegi hau jada aukeratuta.</td></tr>
+    </table>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">05</span> Gogokoak eta alderatzailea</h2>
+    <h3>Gogokoak ♥</h3>
+    <p>Sakatu fitxako bihotza gasolindegi bat gordetzeko. Guztiak goiko bihotz-botoian dituzu. Hortik <strong>prezio-jaitsieren abisuak</strong> aktibatu ditzakezu: gogoko bat jaisten denean abisatuko dizugu.</p>
+    <h3>Alderatzailea</h3>
+    <p>Gehitu gehienez 5 gasolindegi alderatzeko, beren fitxatik. Goiko barren botoian taula bat ikusiko duzu, gasolindegi bakoitzeko zutabe bat eta erregai bakoitzeko lerro bat dituena, prezioak elkarren ondoan ikusteko. Edozein kentzeko, erabili <strong>Kendu</strong> botoia.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">06</span> Ibilbide bat planifikatzen</h2>
+    <p><span class="pill dark">Ibilbidea</span> atalean, adierazi jatorria eta helmuga. <strong>Nire kokapena</strong> erabil dezakezu, herri bat edo helbide bat idatzi, edo mapa ukitu helmuga aukeratzeko.</p>
+    <ol class="steps">
+        <li>Markatu <strong>Saihestu bidesariak</strong> ordaindu nahi ez baduzu: ibilbidea ordainpeko autopistarik gabe birkalkulatzen da (apur bat gehiago luza daiteke).</li>
+        <li>Aukeratu ibilbidetik zenbat kilometrora desbideratzea onartzen duzun erregaia betetzeko.</li>
+        <li>Sakatu <span class="pill">Kalkulatu ibilbidea</span>. Ibilbidea zure telefonoan kalkulatzen da; lehen aldian errepide-mapa deskargatzen du.</li>
+        <li>Distantzia, denbora, bidesaria badu abisu bat eta bideko gasolindegiak ikusiko dituzu, merkeenetik garestienera edo kilometroka.</li>
+        <li>Sakatu <strong>Gelditu hemen</strong> gasolindegi batean, ibilbidea hortik pasatuz birkalkulatzeko eta zenbat luzatzen den ikusteko.</li>
+        <li><strong>Hasi Google Mapsen</strong> botoiarekin, zure geldialdia barne duela abiatzen zara nabigatzera.</li>
+    </ol>
+    <div class="tip"><strong class="label">Zure autoarekin</strong> Zure autoa gehitu baduzu, aplikazioak zenbat erregai gastatuko duzun, gutxi gorabeherako kostua kalkulatzen du eta depositoan geratzen zaizunaren arabera non gelditu esaten dizu. Depositoko graduatzailea mugi dezakezu zenbat daramazun badakizu.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">07</span> Zure autoa eta erregaia betetzeak</h2>
+    <h3>Zure autoa gehitzen</h3>
+    <p><span class="pill dark">Autoa</span> atalean sakatu <strong>Gehitu nire autoa</strong> eta bete izena, erregaia, depositoaren edukiera, kontsumo homologatua eta oraingo kilometroak.</p>
+    <h3>Hainbat auto, bakoitza bere ikonoarekin eta kolorearekin</h3>
+    <p><strong>Ikonoa eta kolorea</strong> atalean aukeratu marrazki bat (autoa, motorra, traktorea, furgoneta, kamioia edo bizikleta) eta kolore bat ibilgailu bakoitzarentzat. Bat baino gehiago badituzu, goian hautatzaile bat ikusiko duzu autoa aldatzeko, eta aplikazioa irekitzean zeinekin irten aukeratzen duzu. Auto horren erregaia bilaketako erregaia bihurtzen da.</p>
+    <h3>Zer ikusten duzun</h3>
+    <ul>
+        <li>Depositoan geratzen zaizunaren eta zure autonomia estimatuaren barra bat.</li>
+        <li><strong>Batez besteko kontsumoa</strong>: hasieran fabrikatzailearena; gero, zure benetakoa.</li>
+        <li><strong>Kostua km-ko</strong>, <strong>hilabete honetako gastua</strong> eta <strong>kilometro-kontagailua</strong>.</li>
+        <li>Kontsumoaren eta gastuaren grafikoak hilabeteka.</li>
+    </ul>
+    <h3>Erregaia betetzea erregistratzen, urratsez urrats</h3>
+    <p>Sakatu <span class="pill">Erregistratu tanka</span>. Laguntzaile batek sei urratsetan gidatzen zaitu eta edonoiz <strong>utzi</strong> dezakezu.</p>
+    <ol class="steps">
+        <li><strong>Gasolindegia.</strong> Eremua ukitzean, zure gogokoak eta hurbilenak ikusiko dituzu. Bilatu izenez edo jarraitu izenik gabe gogoratzen ez baduzu. Izenarekin, zure laburpenak non gehiagotan betetzen duzun esango dizu.</li>
+        <li><strong>Data, ordua eta prezioa.</strong> Prezioa bere kabuz betetzen da egun horretakoarekin; alda dezakezu.</li>
+        <li><strong>Ordaindutako guztira.</strong> Surtidoreak markatu zuena.</li>
+        <li><strong>Litroak.</strong> Bere kabuz kalkulatzen dira. Zuzenak diren galdetzen dizugu: <em>Bai, zuzena da</em> edo <em>Ez, editatu</em>.</li>
+        <li><strong>Kilometroak.</strong> Zure erritmoaren arabera zifra bat proposatzen dizugu; zuzendu ezazu kilometro-kontagailukoarekin. Zerbait ez badator bat, esango dizugu eta zuk erabakitzen duzu.</li>
+        <li><strong>Egiaztapena.</strong> Dena berrikusten duzu, depositua bete duzun markatzen duzu eta gorde egiten duzu.</li>
+    </ol>
+    <div class="warn">«Depositua bete dut» markatzen baduzu baina litroak gutxiegi badira depositua betetzeko, aplikazioak kontrol-laukia bere kabuz desmarkatzen du: horrela zure kontsumoa ez da gaizki kalkulatzen.</div>
+    <h3>Zuzendu edo ezabatu</h3>
+    <p>Ukitu zerrendako edozein erregaia betetze, osorik editatzeko edo ezabatzeko. <strong>Eguneratu km-ak</strong> botoiak kilometro-kontagailua eguneratzen du erregaia betetzerik erregistratu gabe.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">08</span> Ordaintzen duzuna batez bestekoarekin alderatzen</h2>
+    <p>Aplikazioak egun bakoitzeko prezioen batez bestekoa gordetzen du zure telefonoan. Horrela badaki ordaindu duzuna gainetik ala azpitik zegoen.</p>
+    <table>
+        <tr><th>Botoia</th><th>Zer alderatzen duen</th></tr>
+        <tr><td>Erregaia betetze bakoitzeko</td><td>Erregaia betetze bakoitza egun horretako zure herrialdeko eta zure eremuko batez bestekoarekin.</td></tr>
+        <tr><td>Asteko</td><td>Astean zehar bete duzun guztia aste horretako batez bestekoarekin.</td></tr>
+        <tr><td>Hilabeteko</td><td>Gauza bera hilabeteka.</td></tr>
+    </table>
+    <p>Grafikoaren azpian testu argi bat ikusiko duzu: «Gasolinera+-ri esker, aurreztu duzu gutxi gorabehera X €» edo «Batez bestekoaren gainetik zabiltza gutxi gorabehera X €», bereizita zure herrialdearekin eta zure eremuarekin alderatuta.</p>
+    <div class="tip"><strong class="label">Ondo irteteko</strong> Aukeratu beti gasolindegia erregaia betetzea erregistratzean: hura gabe ezin da zure eremuarekin alderatu. Asteka eta hilabeteka alderatzea instalatutako aplikazioan dabil.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">09</span> Bidaiak</h2>
+    <p>Aplikazioak zure bidaiak grabatu ditzake GPSarekin, zenbat kilometro egiten dituzun, zer abiaduratan eta zenbat erregai gastatzen duzun jakiteko.</p>
+    <table>
+        <tr><th>Modua</th><th>Nola dabilen</th></tr>
+        <tr><td>Eskuz</td><td>Sakatu <em>Hasi bidaia</em> eta <em>Amaitu bidaia</em>. Aplikazioan telefonoa blokea dezakezu; nabigatzailean pantaila piztuta utzi behar duzu.</td></tr>
+        <tr><td>Automatikoa</td><td>Aktibatu <em>Detektatu nire autoko bidaiak automatikoki</em>. Bere kabuz hasi eta amaitzen da. «Beti» kokapena eta jarduera fisikoa behar ditu.</td></tr>
+    </table>
+    <h3>Amaitzean</h3>
+    <p>Laburpen bat ikusiko duzu: distantzia, iraupena, batez besteko eta gehieneko abiadura, abiaduraren arabera koloreztatutako ibilbide bat mapan eta kontsumo eta kostu estimatuak. Kilometroak zure kilometro-kontagailuari gehitzen zaizkio.</p>
+    <div class="warn">Bidaia automatikoek aplikazioa itxita dagoela ere funtziona dezaten, utzi Gasolinera+-ek bateria-aurrezpena alde batera uztea. Botoi batek ezarpenetara eramaten zaitu.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">10</span> Zure laburpena, gordetzeko eta partekatzeko</h2>
+    <p><span class="pill dark">Autoa</span> atalean, <strong>Zure laburpena</strong> txartelak zure gastua irudi bertikal bihurtzen du, datu nagusiekin.</p>
+    <ol class="steps">
+        <li>Aukeratu aldia: <em>Hilabete honetan</em>, <em>Aurten</em> edo <em>Dena</em>.</li>
+        <li><strong>Gorde irudia</strong> edo <strong>Gorde PDFa</strong> botoiek zure gailuan uzten dituzte.</li>
+        <li><strong>Partekatu irudia</strong> botoiak zure telefonoko partekatze-menua irekitzen du.</li>
+    </ol>
+    <p>Irudiak hauek ditu: gastatutakoa, litroak, batez besteko prezioa, kilometroak, kontsumoa, kostua km-ko, zure erregaia betetze merkeena, non gehiagotan bete duzun eta zer prezioan, eta zure herrialdeko batez bestekoarekin alderatuta zenbat aurrezten duzun edo gehiago ordaintzen duzun.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">11</span> Prezioen estatistikak</h2>
+    <p><span class="pill dark">Estat.</span> atalean prezioak nola mugitzen diren ikusten duzu:</p>
+    <ul>
+        <li>Erregai baten batez besteko nazionala (ikusten ari zaren herrialdekoa), egunka edo hilabeteka, aldiaren aldakuntzarekin.</li>
+        <li>Erregai nagusien alderaketa.</li>
+        <li>Batez besteko prezioa probintziaka, merkeenetik garestienera.</li>
+        <li>Zenbat gasolindegi dauden prezio-tarte bakoitzean.</li>
+        <li>Gasolindegi zehatz baten historikoa: bilatu izenez.</li>
+    </ul>
+    <p>Estatistikek interneteko konexioa behar dute.</p>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">12</span> Konexiorik gabe, abisuak eta segurtasun-kopia</h2>
+    <h3>Konexiorik gabe</h3>
+    <p>Estaldura galtzen duzunean, abisu horia ikusiko duzu. Aplikazioan, inguruko gasolindegiek, mapak, zure garajeak eta zure ibilbideek gordetako datuekin funtzionatzen jarraitzen dute. Prezioen historikoak eta estatistikek internet behar dute.</p>
+    <h3>Konexiorik gabeko mapak</h3>
+    <p><span class="pill dark">Autoa</span> atalean, beherago, zure erkidegoko mapa deskargatu dezakezu estaldurarik gabe ikusteko. Leku dezente hartzen du: egin ezazu Wi-Fi-arekin.</p>
+    <h3>Prezio-jaitsieren abisuak</h3>
+    <p>Gogokoen panelean, aktibatu etengailua. Egunean behin gehienez abisatuko dizugu gogoko baten prezioak aukeratu duzun kopurua jaisten duenean (1, 2, 3, 5 edo 10 zentimo; berez 3). Nahi baduzu, markatu «Abisatu igotzen denean ere» ere.</p>
+    <h3>Baimenak eta pribatutasuna</h3>
+    <p><span class="pill dark">Info</span> atalean, <strong>Baimenak eta pribatutasuna</strong> txartelak baimen bakoitza (kokapena, prezio-abisuak eta, aplikazioan, bidaia automatikoak eta bateria) bere egoerarekin erakusten du. Hortik kokapena eta abisuak aktibatu edo desaktibatu ditzakezu. Sistemak emandako baimenak telefonoaren ezarpenetatik bakarrik kentzen dira: <em>Ireki ezarpenak</em> botoiak zuzenean eramaten zaitu.</p>
+    <p>Aplikazioak ez du inoiz ezer egiten bere kabuz zure baimenik gabe: kokapena, jakinarazpenak eta bidaia automatikoak aktibatzen dituzunean bakarrik eskatzen dira.</p>
+    <h3>Segurtasun-kopia</h3>
+    <p>Zure datuak zure gailuan bakarrik daudenez, gorde kopia bat noizean behin <strong>Esportatu kopia</strong> botoiarekin. Telefonoz aldatzen baduzu, erabili <strong>Inportatu kopia</strong>. Bidaien ibilbideak sar ditzakezu edo ez.</p>
+    <div class="tip"><strong class="label">Garrantzitsua</strong> Aplikazioaren datuak ezabatzen badituzu kopiarik esportatu gabe, zure autoak, erregaia betetzeak eta bidaiak galtzen dira.</div>
+</section>
+
+<section class="chapter">
+    <h2><span class="num">13</span> Ohiko galderak</h2>
+    <dl class="qa">
+        <dt>Zergatik ez da agertzen bilatzen ari naizen gasolindegia?</dt>
+        <dd>Egiaztatu erradioa eta erregaia. Izenez bilatzen baduzu, saiatu marka eta herria elkarrekin. Gasolindegi batzuek ez dituzte erregai guztiak saltzen.</dd>
+        <dt>Prezioak gaurkoak dira?</dt>
+        <dd>Egunero eguneratzen dira herrialde bakoitzeko datu ofizialekin. Baliteke egunean zehar surtidorrean aldatu izana.</dd>
+        <dt>Zergatik agertzen da nire kontsumoa «homologatua» gisa?</dt>
+        <dd>Zure benetako kontsumoa neurtzeko, depositua beteta egindako gutxienez bi erregaia betetze behar dira.Ordura arte, fabrikatzailearena erabiltzen dugu.</dd>
+        <dt>Erregaia betetze bat erregistratzea ahaztu zait. Zer egin dezaket?</dt>
+        <dd>Erregistratu hurrengoa, hala ere. Kilometroek bat falta dela adierazten badute, aplikazioak detektatu egiten du eta ez du tarte hori zure kontsumorako kontuan hartzen.</dd>
+        <dt>Zure kokapena gordetzen duzue?</dt>
+        <dd>Ez. Ez dago konturik ez zure datuak dituen zerbitzaririk. Zure bidaiak eta zure garajea zure telefonoan geratzen dira.</dd>
+        <dt>iPhonean funtzionatzen du?</dt>
+        <dd>Bai. iPhonean detekzio automatikoak telefonoaren mugimendua erabiltzen du; autoaren Bluetooth bidezko abiarazte automatikoa ez dago oraindik erabilgarri.</dd>
+        <dt>Mapak edo grafikoak ez dira kargatzen.</dt>
+        <dd>Egiaztatu konexioa. Oso motela bada, «Kargatzen…» ikusiko duzu amaitu arte.</dd>
+    </dl>
+    <div class="tip"><strong class="label">Proiektua</strong> Gasolinera+ irabazi-asmorik gabeko proiektu independentea da. Ez dago lotuta inongo erakunde ofizialekin ezta gasolindegi-markekin ere.</div>
+</section>
+
+</body>
+</html>

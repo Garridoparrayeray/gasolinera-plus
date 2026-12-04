@@ -35,6 +35,7 @@ const copies = [
     'docs/guia-usuario-fr.pdf',
     'docs/guia-usuario-it.pdf',
     'docs/guia-usuario-pt.pdf',
+    'docs/guia-usuario-eu.pdf',
 ];
 
 for (const entry of copies) {
