@@ -73,4 +73,20 @@ const hourMs = 60 * 60 * 1000;
     assert.equal(delUrl2, 'https://api.vercel.com/v13/deployments/dpl_abc123');
 }
 
+{
+    const deployments = [
+        { url: 'staged-new', target: 'production', state: 'READY', readySubstate: 'STAGED', createdAt: now - 1 * hourMs },
+        { url: 'staged-mid', target: 'production', state: 'READY', readySubstate: 'STAGED', createdAt: now - 2 * hourMs },
+        { url: 'live-after-rollback', target: 'production', state: 'READY', readySubstate: 'PROMOTED', createdAt: now - 20 * hourMs },
+        { url: 'old', target: 'production', state: 'READY', readySubstate: 'STAGED', createdAt: now - 30 * hourMs },
+    ];
+    const res = classifyDeployments(deployments, { keepProd: 2, now: now });
+    const kept = res.toKeep.map(function (d) { return d.url; });
+    const deleted = res.toDelete.map(function (d) { return d.url; });
+    assert.ok(kept.includes('live-after-rollback'), 'nunca borra el despliegue que sirve el dominio, aunque sea antiguo');
+    assert.ok(!deleted.includes('live-after-rollback'));
+    assert.ok(kept.includes('staged-new') && kept.includes('staged-mid'), 'sigue conservando las 2 producciones mas recientes');
+    assert.deepEqual(deleted, ['old']);
+}
+
 console.log('prune-deployments: OK');
