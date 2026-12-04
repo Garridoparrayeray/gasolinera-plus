@@ -105,6 +105,7 @@ if (!$isNative) {
                 'url' => $ogUrl,
                 'inLanguage' => $pageLang,
                 'description' => $ogDescription,
+                'publisher' => \Services\Seo::organization(),
             ));
             $structuredData .= \Services\Seo::jsonLd(array(
                 '@context' => 'https://schema.org',
@@ -116,6 +117,8 @@ if (!$isNative) {
                 'inLanguage' => $pageLang,
                 'description' => $ogDescription,
                 'offers' => array('@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'),
+                'author' => \Services\Seo::author(),
+                'publisher' => \Services\Seo::organization(),
             ));
         }
     } catch (\Throwable $t) {
@@ -913,6 +916,7 @@ foreach (array_keys($gpLanguages) as $gpLang) {
                 <p>Gasolinera+ es un proyecto independiente y sin ánimo de lucro. Los precios salen de los datos abiertos del Ministerio para la Transición Ecológica y los mapas son de OpenStreetMap.</p>
                 <p><strong>Hecho por Yeray Garrido</strong></p>
                 <div class="about-links">
+                    <a class="pill" href="https://plusa.es/" target="_blank" rel="noopener">Plusa</a>
                     <a class="pill" href="https://www.linkedin.com/in/yeray-garrido" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="pill" href="https://www.yeraygarrido.dev/" target="_blank" rel="noopener noreferrer">Portfolio</a>
                     <a class="pill" href="https://github.com/Garridoparrayeray" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -1025,6 +1029,7 @@ foreach (array_keys($gpLanguages) as $gpLang) {
             </nav>
             <nav aria-label="Proyecto">
                 <h2>Proyecto</h2>
+                <a href="https://plusa.es/" target="_blank" rel="noopener">Plusa</a>
                 <a href="https://www.linkedin.com/in/yeray-garrido" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href="https://www.yeraygarrido.dev/" target="_blank" rel="noopener noreferrer">Portfolio</a>
                 <a href="https://github.com/Garridoparrayeray" target="_blank" rel="noopener noreferrer">GitHub</a>

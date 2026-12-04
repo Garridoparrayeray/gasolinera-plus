@@ -854,5 +854,6 @@
  "seo.reports.intro": "Ogni mese, un rapporto con le province più economiche e più care, l'andamento del prezzo e i marchi più economici. Quelli dei mesi passati restano salvati.",
  "seo.reports.live": "Rapporto di questo mese (si aggiorna ogni giorno)",
  "seo.home": "Torna alla home",
- "seo.archive.change": "Variazione (cent.)"
+ "seo.archive.change": "Variazione (cent.)",
+ "seo.brand": "Gasolinera+ è un prodotto di {plusa}, creato da {autor}."
 }

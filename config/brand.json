@@ -1,0 +1,10 @@
+{
+  "name": "Gasolinera+",
+  "parent": { "name": "Plusa", "url": "https://plusa.es/" },
+  "author": { "name": "Yeray Garrido", "url": "https://yeraygarrido.dev/" },
+  "sameAs": [
+    "https://plusa.es/apps/gasolinera-plus",
+    "https://yeraygarrido.dev/gasolinera-plus/",
+    "https://github.com/Garridoparrayeray/gasolinera-plus"
+  ]
+}

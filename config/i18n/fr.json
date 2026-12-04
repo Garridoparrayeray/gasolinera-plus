@@ -854,5 +854,6 @@
  "seo.reports.intro": "Chaque mois, un bilan avec les départements les moins chers et les plus chers, l'évolution du prix et les enseignes les moins chères. Ceux des mois passés restent consultables.",
  "seo.reports.live": "Bilan de ce mois (mis à jour chaque jour)",
  "seo.home": "Retour à l'accueil",
- "seo.archive.change": "Écart (cts)"
+ "seo.archive.change": "Écart (cts)",
+ "seo.brand": "Gasolinera+ est un produit de {plusa}, créé par {autor}."
 }
