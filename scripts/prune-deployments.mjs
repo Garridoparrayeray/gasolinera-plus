@@ -44,7 +44,11 @@ export function classifyDeployments(deployments, options) {
     for (let i = 0; i < list.length; i = i + 1) {
         const dep = list[i];
         const isProd = dep.target === 'production';
-        if (isProd) {
+        // El despliegue que está sirviendo el dominio (tras un rollback puede ser uno antiguo) no se borra nunca:
+        // sin él la web se queda sin destino y da 404.
+        if (dep.readySubstate === 'PROMOTED') {
+            toKeep.push(dep);
+        } else if (isProd) {
             if (prodKept < keepProd) {
                 toKeep.push(dep);
                 prodKept = prodKept + 1;
