@@ -112,6 +112,9 @@ const GPNotices = (() => {
     }
 
     async function refresh() {
+        if (typeof AlertsStore !== 'undefined') {
+            await AlertsStore.set('noticeContext', { lang: GPCountry.lang, country: GPCountry.code });
+        }
         const feed = await loadFeed();
         const notices = GPNoticesCore.activeNotices(feed, {
             lang: GPCountry.lang,

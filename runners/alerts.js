@@ -135,6 +135,76 @@ async function checkPrices() {
     return notifications.length;
 }
 
+// Avisos del proyecto (incidencias, mantenimiento, novedades): se notifica una sola vez cada aviso que lo pide.
+const NOTICES_URL = 'https://github.com/Garridoparrayeray/gasolinera-plus/releases/download/avisos/avisos.json';
+
+function noticeText(texts, lang) {
+    if (!texts) {
+        return '';
+    }
+    if (typeof texts === 'string') {
+        return texts;
+    }
+    return texts[lang] || texts.es || '';
+}
+
+function noticeNumber(id) {
+    let hash = 0;
+    for (let i = 0; i < id.length; i++) {
+        hash = (hash * 31 + id.charCodeAt(i)) % 80000;
+    }
+    return 910000 + hash;
+}
+
+async function checkNotices() {
+    if (readJson('enabled', false) !== true) {
+        return 0;
+    }
+    let feed = null;
+    try {
+        const response = await fetch(NOTICES_URL + '?t=' + Math.floor(Date.now() / 60000));
+        if (response.ok) {
+            feed = await response.json();
+        }
+    } catch (e) {
+        return 0;
+    }
+    if (!feed || !Array.isArray(feed.notices)) {
+        return 0;
+    }
+    const context = readJson('noticeContext', { lang: 'es', country: 'es' });
+    const notified = readJson('noticesNotified', []);
+    const now = Date.now();
+    const notifications = [];
+    const live = [];
+    for (let i = 0; i < feed.notices.length; i++) {
+        const notice = feed.notices[i];
+        if (!notice.id) {
+            continue;
+        }
+        live.push(notice.id);
+        const text = noticeText(notice.text, context.lang);
+        const notStarted = notice.from && Date.parse(notice.from) > now;
+        const expired = notice.until && Date.parse(notice.until) <= now;
+        const otherCountry = Array.isArray(notice.countries) && notice.countries.length > 0 && notice.countries.indexOf(context.country) === -1;
+        if (notice.notify !== true || !text || notStarted || expired || otherCountry || notified.indexOf(notice.id) !== -1) {
+            continue;
+        }
+        notifications.push({
+            id: noticeNumber(notice.id),
+            title: noticeText(notice.title, context.lang) || 'Gasolinera+',
+            body: text,
+            scheduleAt: new Date(now + 1000),
+        });
+        notified.push(notice.id);
+    }
+    writeJson('noticesNotified', notified.filter((id) => live.indexOf(id) !== -1));
+    if (notifications.length > 0) {
+        CapacitorNotifications.schedule(notifications);
+    }
+    return notifications.length;
+}
+
 addEventListener('syncFavorites', (resolve, reject, args) => {
     try {
         if (args && args.favorites) {
@@ -155,6 +225,9 @@ addEventListener('syncFavorites', (resolve, reject, args) => {
         if (args && args.texts) {
             writeJson('texts', args.texts);
         }
+        if (args && args.noticeContext) {
+            writeJson('noticeContext', args.noticeContext);
+        }
         resolve();
     } catch (e) {
         reject(e);
@@ -164,7 +237,8 @@ addEventListener('syncFavorites', (resolve, reject, args) => {
 addEventListener('checkPrices', async (resolve, reject) => {
     try {
         const sent = await checkPrices();
-        resolve({ sent });
+        const notices = await checkNotices();
+        resolve({ sent, notices });
     } catch (e) {
         reject(e);
     }
