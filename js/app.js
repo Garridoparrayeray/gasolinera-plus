@@ -2432,8 +2432,12 @@
     [el.filterFuel, el.filterRadius, el.filterSort, el.filterOpen].forEach((input) => {
         input.addEventListener('change', () => {
             saveFilterPreferences();
-            if (el.searchInput.value.trim().length >= 2) {
-                performSearch(el.searchInput.value.trim());
+            const typed = el.searchInput.value.trim();
+            if (typed.length >= 2) {
+                // Un texto escrito o elegido que aún no se ha buscado no se busca solo: se busca al pulsar «Buscar»
+                if (state.stationsMode === 'search' && state.stationsQuery === typed) {
+                    performSearch(typed);
+                }
             } else {
                 loadNearby();
             }
