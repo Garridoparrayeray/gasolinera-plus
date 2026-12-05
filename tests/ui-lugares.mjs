@@ -61,6 +61,19 @@ check('se busca alrededor de sus coordenadas, a 20 km', requests.some((r) => r.s
 check('mezcla las dos orillas con el país debajo', (await ev("[...document.querySelectorAll('#stations-list .station-card__country')].map((n) => n.textContent).sort().join('|')")) === 'España|Francia');
 check('avisa de que no tiene gasolineras propias', (await ev("document.getElementById('stations-geocoded-note').hidden")) === false);
 
+s.where = 'toque largo';
+await ev("document.getElementById('search-input').value = ''; document.getElementById('search-input').dispatchEvent(new Event('input', { bubbles: true }))");
+await type('hendaye');
+await waitFor("[...document.querySelectorAll('#search-suggestions button')].some((b) => b.textContent.startsWith('Hendaye'))", 8000);
+const rect = await ev("(() => { const b = [...document.querySelectorAll('#search-suggestions button')].find((x) => x.textContent.startsWith('Hendaye')).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()");
+await s.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: rect.x, y: rect.y });
+await s.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: rect.x, y: rect.y, button: 'left', clickCount: 1 });
+await new Promise((resolve) => setTimeout(resolve, 300));
+await s.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: rect.x, y: rect.y, button: 'left', clickCount: 1 });
+await new Promise((resolve) => setTimeout(resolve, 600));
+check('un toque que dura más de 150 ms también rellena el buscador', (await ev("document.getElementById('search-input').value")) === 'Hendaye');
+check('y busca las gasolineras de alrededor', (await ev("document.querySelectorAll('#stations-list .station-card').length")) >= 2);
+
 s.where = 'alias y Enter';
 await type('Hendaya');
 await ev("document.getElementById('search-form').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }))");

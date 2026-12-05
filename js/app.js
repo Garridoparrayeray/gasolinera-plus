@@ -2417,6 +2417,11 @@
     el.searchInput.addEventListener('blur', () => {
         setTimeout(hideSearchSuggestions, 150);
     });
+    // Pulsar una sugerencia no le quita el foco a la caja: si no, el desplegable desaparecía a los 150 ms y un toque
+    // algo largo se perdía sin rellenar el buscador
+    el.searchSuggestions.addEventListener('mousedown', (event) => {
+        event.preventDefault();
+    });
 
     el.backToNearby.addEventListener('click', backToNearby);
 
