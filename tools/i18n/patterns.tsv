@@ -81,7 +81,7 @@ real, medido en {0} km · margen ±{1}	real, medido em {0} km · margem ±{1}	r�
 {0} gasolineras con precio de {1} hoy.	{0} postos com preço de {1} hoje.	{0} stations avec un prix de {1} aujourd'hui.	{0} distributori con prezzo di {1} oggi.	{0} gasolindegik dute {1} erregaiaren prezioa gaur.
 {0} guardado	{0} guardado	{0} enregistré	{0} salvato	{0} gordeta
 {0} h {1} min	{0} h {1} min	{0} h {1} min	{0} h {1} min	{0} h {1} min
-{0} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta 20 km).	{0} não tem postos próprios registados: mostram-se os dos arredores (até 20 km).	{0} n'a pas de station enregistrée : celles des environs s'affichent (jusqu'à 20 km).	{0} non ha distributori propri registrati: vengono mostrati quelli nei dintorni (fino a 20 km).	{0}(e)k ez du berezko gasolindegirik erregistratuta: ingurukoak erakusten dira (20 km-ra arte).
+{0} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta {1} km).	{0} não tem postos próprios registados: mostram-se os dos arredores (até {1} km).	{0} n'a pas de station enregistrée : celles des environs s'affichent (jusqu'à {1} km).	{0} non ha distributori propri registrati: vengono mostrati quelli nei dintorni (fino a {1} km).	{0}(e)k ez du berezko gasolindegirik erregistratuta: ingurukoak erakusten dira ({1} km-ra arte).
 {0} veces	{0} vezes	{0} fois	{0} volte	{0} aldiz
 {0} viaje(s) guardado(s)	{0} viagem(ns) guardada(s)	{0} trajet(s) enregistré(s)	{0} viaggio/i salvato/i	{0} bidaia gordeta
 {0} {1} a precio medio del camino	{0} {1} ao preço médio do caminho	{0} {1} au prix moyen du trajet	{0} {1} a prezzo medio lungo la strada	{0} {1} bidearen batez besteko prezioan

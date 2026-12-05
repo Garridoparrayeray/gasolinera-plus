@@ -718,7 +718,7 @@
   "{0} gasolineras con precio de {1} hoy.": "{0} stations avec un prix de {1} aujourd'hui.",
   "{0} guardado": "{0} enregistré",
   "{0} h {1} min": "{0} h {1} min",
-  "{0} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta 20 km).": "{0} n'a pas de station enregistrée : celles des environs s'affichent (jusqu'à 20 km).",
+  "{0} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta {1} km).": "{0} n'a pas de station enregistrée : celles des environs s'affichent (jusqu'à {1} km).",
   "{0} veces": "{0} fois",
   "{0} viaje(s) guardado(s)": "{0} trajet(s) enregistré(s)",
   "{0} {1} a precio medio del camino": "{0} {1} au prix moyen du trajet",

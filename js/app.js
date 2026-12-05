@@ -1175,8 +1175,10 @@
             }
             state.placeCenter = { lat: hit.lat, lon: hit.lon, query: state.stationsQuery };
         }
-        const data = await nearbyWithNeighbors(filters, page, state.placeCenter, PLACE_RADIUS_KM);
-        return { ...data, geocodedFrom: state.stationsQuery };
+        // Como mínimo 20 km alrededor del lugar; si eliges un radio mayor, el que elijas
+        const radius = Math.max(PLACE_RADIUS_KM, Number(filters.radius));
+        const data = await nearbyWithNeighbors(filters, page, state.placeCenter, radius);
+        return { ...data, geocodedFrom: state.stationsQuery, geocodedKm: radius };
     }
 
     async function loadStationsPage(pageNumber) {
@@ -1218,7 +1220,7 @@
         state.stationsLoading = false;
 
         if (data.geocodedFrom) {
-            el.stationsGeocodedNote.textContent = `${data.geocodedFrom} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta 20 km).`;
+            el.stationsGeocodedNote.textContent = `${data.geocodedFrom} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta ${data.geocodedKm || PLACE_RADIUS_KM} km).`;
             el.stationsGeocodedNote.hidden = false;
         } else {
             el.stationsGeocodedNote.hidden = true;

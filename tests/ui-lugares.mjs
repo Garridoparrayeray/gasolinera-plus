@@ -89,6 +89,30 @@ check('escribir Hendaya y pulsar Enter también lo encuentra', await waitFor("do
 await waitFor("document.querySelectorAll('#stations-list .station-card').length >= 2", 8000);
 check('usa las coordenadas de la lista, no un geocodificador', requests.some((r) => r.startsWith('/api/stations/near') && r.includes('lat=43.358')), requests.join(' '));
 
+s.where = 'radio 25';
+await ev("const r = document.getElementById('filter-radius'); r.value = '25'; r.dispatchEvent(new Event('change', { bubbles: true }))");
+await type('hendaye');
+await waitFor("[...document.querySelectorAll('#search-suggestions button')].some((b) => b.textContent.startsWith('Hendaye'))", 8000);
+await ev("[...document.querySelectorAll('#search-suggestions button')].find((b) => b.textContent.startsWith('Hendaye')).click()");
+requests.length = 0;
+await ev("document.getElementById('stations-search-btn').click()");
+await waitFor("document.querySelectorAll('#stations-list .station-card').length >= 2", 8000);
+check('con 25 km elegidos se busca a 25 km', requests.some((r) => r.startsWith('/api/stations/near') && r.includes('radius=25')), requests.join(' '));
+check('y la nota dice 25 km, no 20', (await ev("document.getElementById('stations-geocoded-note').textContent")).includes('25 km'));
+
+s.where = 'francés';
+await ev("localStorage.setItem('gasolinera_location_pref','off'); localStorage.setItem('gasolinera_fuel','gasoleo_a')");
+await go('/?pais=fr&lang=fr', 2500);
+await ev("const r = document.getElementById('filter-radius'); r.value = '25'; r.dispatchEvent(new Event('change', { bubbles: true }))");
+await type('hendaye');
+await waitFor("[...document.querySelectorAll('#search-suggestions button')].some((b) => b.textContent.startsWith('Hendaye'))", 8000);
+await ev("[...document.querySelectorAll('#search-suggestions button')].find((b) => b.textContent.startsWith('Hendaye')).click()");
+await ev("document.getElementById('stations-search-btn').click()");
+await waitFor("document.querySelectorAll('#stations-list .station-card').length >= 2", 8000);
+const note = await ev("document.getElementById('stations-geocoded-note').textContent");
+check('en francés la nota también dice 25 km y está traducida', note.includes('25 km') && note.includes('environs'), note);
+check('en francés los países salen traducidos', (await ev("[...document.querySelectorAll('#stations-list .station-card__country')].map((n) => n.textContent).sort().join('|')")) === 'Espagne|France');
+
 s.where = 'sin lugar';
 await type('zzzzqq');
 await new Promise((resolve) => setTimeout(resolve, 1500));
