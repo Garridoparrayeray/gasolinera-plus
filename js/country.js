@@ -134,7 +134,24 @@ const GPCountry = (() => {
         return text.split('{pais}').join(countries[code].name[lang]).split('{fuente}').join(config.source);
     }
 
+    // Con la interfaz en español fuera de España, «España» y el ministerio pasan al país actual. Se aplica al final,
+    // también cuando otra parte de la frase ya estaba traducida («Las más baratas de España: … · Gasóleo A»)
     function lookup(source) {
+        const found = lookupParts(source);
+        if (code === 'es' || lang !== 'es') {
+            return found;
+        }
+        let text = source;
+        if (found !== undefined) {
+            text = found;
+        }
+        if (!/España|Ministerio para la Transición Ecológica/.test(text)) {
+            return found;
+        }
+        return text.split('España').join(config.name.es).split('Ministerio para la Transición Ecológica').join(config.source);
+    }
+
+    function lookupParts(source) {
         const direct = lookupExact(source);
         if (direct !== undefined) {
             return localize(direct);
@@ -159,9 +176,6 @@ const GPCountry = (() => {
             if (changed) {
                 return localize(parts.join(' · '));
             }
-        }
-        if (code !== 'es' && lang === 'es' && /España|Ministerio para la Transición Ecológica/.test(source)) {
-            return source.split('España').join(config.name.es).split('Ministerio para la Transición Ecológica').join(config.source);
         }
         return undefined;
     }
@@ -200,8 +214,8 @@ const GPCountry = (() => {
         if (!trimmed || !/[a-záéíóúñ]/i.test(trimmed)) {
             return;
         }
-        if (node.parentElement && node.parentElement.closest('#country-switcher .country-card, .station-card__country')) {
-            return; // las tarjetas del selector y el país de cada fila ya traen su texto: no se les cambia «España» por el país actual
+        if (node.parentElement && node.parentElement.closest('#country-switcher .country-card, .station-card__country, #search-suggestions')) {
+            return; // las tarjetas del selector, el país de cada fila y las sugerencias ya traen su texto: no se les cambia «España» por el país actual
         }
         const found = lookup(trimmed);
         if (found === undefined) {

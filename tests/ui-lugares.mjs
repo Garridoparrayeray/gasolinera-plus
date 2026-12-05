@@ -50,6 +50,12 @@ async function type(text) {
     await ev(`(() => { const i = document.getElementById('search-input'); i.focus(); i.value = ${JSON.stringify(text)}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
 }
 
+s.where = 'país en español';
+check('con Francia e interfaz en español, la lista no dice «España»', (await waitFor("document.getElementById('stations-status').textContent.includes('Francia')", 8000)) && !(await ev("document.getElementById('stations-status').textContent")).includes('España'), await ev("document.getElementById('stations-status').textContent"));
+await type('irun');
+check('escribir Irun en Francia lo sugiere con su país, España', await waitFor("[...document.querySelectorAll('#search-suggestions button')].some((b) => b.textContent.startsWith('Irun') && b.textContent.includes('España'))", 8000), await ev("[...document.querySelectorAll('#search-suggestions button')].map((b) => b.textContent).join(' | ')"));
+await ev("document.getElementById('search-input').value = ''; document.getElementById('search-input').dispatchEvent(new Event('input', { bubbles: true }))");
+
 s.where = 'sugerencia';
 await type('hendaye');
 check('el desplegable sugiere Hendaye aunque no tenga gasolineras', await waitFor("[...document.querySelectorAll('#search-suggestions button')].some((b) => b.textContent.startsWith('Hendaye'))", 8000));
@@ -65,6 +71,19 @@ check('al pulsar Buscar, enseña las gasolineras de alrededor de Hendaye', await
 check('se busca alrededor de sus coordenadas, a 20 km', requests.some((r) => r.startsWith('/api/stations/near') && r.includes('lat=43.358') && r.includes('lon=-1.774') && r.includes('radius=20')), requests.join(' '));
 check('mezcla las dos orillas con el país debajo', (await ev("[...document.querySelectorAll('#stations-list .station-card__country')].map((n) => n.textContent).sort().join('|')")) === 'España|Francia');
 check('avisa de que no tiene gasolineras propias', (await ev("document.getElementById('stations-geocoded-note').hidden")) === false);
+
+s.where = 'filtros sin buscar';
+await type('biarritz');
+await waitFor("[...document.querySelectorAll('#search-suggestions button')].some((b) => b.textContent.startsWith('Biarritz'))", 8000);
+await ev("[...document.querySelectorAll('#search-suggestions button')].find((b) => b.textContent.startsWith('Biarritz')).click()");
+requests.length = 0;
+await ev("(() => { const r = document.getElementById('filter-radius'); r.value = '10'; r.dispatchEvent(new Event('change', { bubbles: true })); })()");
+await new Promise((resolve) => setTimeout(resolve, 1200));
+check('cambiar un filtro con un lugar elegido no lanza la búsqueda', !requests.some((r) => r.startsWith('/api/stations/near') || r.startsWith('/api/stations/search')), requests.join(' '));
+await ev("document.getElementById('stations-search-btn').click()");
+check('al pulsar Buscar se busca con ese filtro', await waitFor("document.getElementById('stations-geocoded-note').textContent.includes('20 km')", 8000));
+await ev("(() => { const r = document.getElementById('filter-radius'); r.value = '5'; r.dispatchEvent(new Event('change', { bubbles: true })); })()");
+await new Promise((resolve) => setTimeout(resolve, 1500));
 
 s.where = 'toque largo';
 await ev("document.getElementById('search-input').value = ''; document.getElementById('search-input').dispatchEvent(new Event('input', { bubbles: true }))");
@@ -90,7 +109,8 @@ await waitFor("document.querySelectorAll('#stations-list .station-card').length 
 check('usa las coordenadas de la lista, no un geocodificador', requests.some((r) => r.startsWith('/api/stations/near') && r.includes('lat=43.358')), requests.join(' '));
 
 s.where = 'radio 25';
-await ev("const r = document.getElementById('filter-radius'); r.value = '25'; r.dispatchEvent(new Event('change', { bubbles: true }))");
+await ev("(() => { const r = document.getElementById('filter-radius'); r.value = '25'; r.dispatchEvent(new Event('change', { bubbles: true })); })()");
+await new Promise((resolve) => setTimeout(resolve, 1500));
 await type('hendaye');
 await waitFor("[...document.querySelectorAll('#search-suggestions button')].some((b) => b.textContent.startsWith('Hendaye'))", 8000);
 await ev("[...document.querySelectorAll('#search-suggestions button')].find((b) => b.textContent.startsWith('Hendaye')).click()");
@@ -103,7 +123,7 @@ check('y la nota dice 25 km, no 20', (await ev("document.getElementById('station
 s.where = 'francés';
 await ev("localStorage.setItem('gasolinera_location_pref','off'); localStorage.setItem('gasolinera_fuel','gasoleo_a')");
 await go('/?pais=fr&lang=fr', 2500);
-await ev("const r = document.getElementById('filter-radius'); r.value = '25'; r.dispatchEvent(new Event('change', { bubbles: true }))");
+await ev("(() => { const r = document.getElementById('filter-radius'); r.value = '25'; r.dispatchEvent(new Event('change', { bubbles: true })); })()");
 await type('hendaye');
 await waitFor("[...document.querySelectorAll('#search-suggestions button')].some((b) => b.textContent.startsWith('Hendaye'))", 8000);
 await ev("[...document.querySelectorAll('#search-suggestions button')].find((b) => b.textContent.startsWith('Hendaye')).click()");
