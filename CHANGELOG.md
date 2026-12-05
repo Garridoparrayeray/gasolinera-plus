@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.10.0
+
+### Cambios
+- Cerca de la frontera, la lista «Cerca de ti» también enseña las gasolineras del país vecino que estén a menos de 25 km, con el país indicado debajo de cada una. El radio que elijas se respeta al cruzar la frontera.
+- El buscador encuentra cualquier ciudad o pueblo del país aunque no tenga gasolineras (por ejemplo Hendaya) y enseña las de alrededor. Elegir una sugerencia solo rellena el buscador; la búsqueda empieza al pulsar «Buscar», y cambiar los filtros no la lanza sola.
+- Euskera como nuevo idioma de la app.
+- Al cambiar de idioma se conservan el texto del buscador, el lugar elegido y la vista.
+- Con otro país y la interfaz en español, los textos ya no mencionan «España».
+- El mapa agrupa mejor sus consultas, así que carga más rápido.
+
 ## 1.9.6
 
 ### Cambios
