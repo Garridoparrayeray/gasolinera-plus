@@ -2,7 +2,7 @@
 // servidor de la web: si la web cae, el aviso se sigue pudiendo leer. Lo usan la página, el service worker y
 // los tests, por eso no toca el DOM ni nada propio del navegador.
 const GPNoticesCore = (() => {
-    const FEED_URL = 'https://github.com/Garridoparrayeray/gasolinera-plus/releases/download/avisos/avisos.json';
+    const FEED_URL = 'https://raw.githubusercontent.com/Garridoparrayeray/gasolinera-plus/avisos-feed/avisos.json';
     const LEVELS = ['info', 'warning', 'maintenance'];
 
     function pickText(texts, lang) {

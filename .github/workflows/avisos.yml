@@ -1,7 +1,7 @@
 name: Avisos
 
 # Publicar o retirar un aviso (formulario «Run workflow») y vigilar la web: si deja de responder, activa sola el aviso
-# de mantenimiento y lo retira cuando vuelve. El fichero vive en una release de GitHub, no en Vercel, así que se puede
+# de mantenimiento y lo retira cuando vuelve. El fichero vive en la rama «avisos-feed» de GitHub, no en Vercel, así que se puede
 # publicar aunque la web esté caída. La app y la web lo leen (js/notices-core.js).
 
 on:

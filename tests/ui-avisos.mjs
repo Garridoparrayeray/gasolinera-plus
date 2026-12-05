@@ -3,10 +3,10 @@ import { launch, sleep } from './cdp.mjs';
 // Avisos del proyecto: banner dentro de la web (js/notices.js). El fichero de GitHub se bloquea y se usa la copia guardada.
 const s = await launch(Number(process.env.CDP_PORT || 9384));
 const { ev, go, check, waitFor } = s;
-s.ignoreHttp = /github\.com|avisos/;
+s.ignoreHttp = /githubusercontent\.com|avisos/;
 
 await s.send('Network.enable');
-await s.send('Network.setBlockedURLs', { urls: ['*releases/download/avisos*'] });
+await s.send('Network.setBlockedURLs', { urls: ['*gasolinera-plus/avisos-feed/avisos.json*'] });
 await s.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await go('/', 1200);
 
