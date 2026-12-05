@@ -2527,6 +2527,12 @@
         }));
     });
     placeStationsStatus();
+    // Los estilos del mapa llegan sin bloquear la primera pantalla: cuando llegan, el mapa recalcula su tamaño
+    document.addEventListener('gp:map-css', () => {
+        if (state.map) {
+            state.map.invalidateSize();
+        }
+    });
     document.addEventListener('gp:layout', () => {
         placeStationsStatus();
         placeStationModal();

@@ -233,9 +233,15 @@ function headlineDelta(array $headline, string $fuel): string
     <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
     <link rel="stylesheet" href="/vendor/fonts/fonts.css">
-    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-    <link rel="stylesheet" href="/vendor/markercluster/MarkerCluster.css">
-    <link rel="stylesheet" href="/vendor/markercluster/MarkerCluster.Default.css">
+    <!-- Los estilos del mapa no hacen falta para pintar la primera pantalla: se cargan sin bloquear y el mapa se recoloca al llegar -->
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" media="print" onload="this.media='all';document.dispatchEvent(new Event('gp:map-css'))">
+    <link rel="stylesheet" href="/vendor/markercluster/MarkerCluster.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="/vendor/markercluster/MarkerCluster.Default.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+        <link rel="stylesheet" href="/vendor/markercluster/MarkerCluster.css">
+        <link rel="stylesheet" href="/vendor/markercluster/MarkerCluster.Default.css">
+    </noscript>
     <link rel="stylesheet" href="/style.css">
 <?php
 $gpJsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP;
