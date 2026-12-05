@@ -153,6 +153,7 @@
         userLon: null,
         currentStations: [],
         stationsMode: null,
+        placeCenter: null,
         stationsQuery: '',
         stationsPage: 1,
         stationsPendingPage: null,
@@ -991,6 +992,10 @@
     }
 
     async function performSearch(query) {
+        // El centro de un lugar elegido solo vale mientras el texto siga siendo ese lugar
+        if (state.placeCenter && state.placeCenter.query !== query) {
+            state.placeCenter = null;
+        }
         if (query.trim().length < 2) {
             showSearchPrompt();
             return;
@@ -1009,18 +1014,20 @@
     }
 
     async function fetchSearchSuggestions(query) {
-        let data;
+        let stationPlaces = [];
+        let knownPlaces = [];
         try {
-            data = await Api.suggestPlaces(query);
+            [stationPlaces, knownPlaces] = await Promise.all([
+                Api.suggestPlaces(query).then((data) => data.places, () => []),
+                findPlaces(query, 8, false).catch(() => []),
+            ]);
         } catch (e) {
             return;
         }
-        
-        
         if (el.searchInput.value.trim() !== query) {
             return;
         }
-        renderSearchSuggestions(data.places);
+        renderSearchSuggestions(GPPlacesCore.mergeSuggestions(stationPlaces, knownPlaces, 8));
     }
 
     function renderSearchSuggestions(places) {
@@ -1037,6 +1044,12 @@
             btn.addEventListener('click', () => {
                 el.searchInput.value = place.label;
                 hideSearchSuggestions();
+                // Un lugar de la lista de ciudades llega con sus coordenadas: se buscan las gasolineras de alrededor
+                if (place.lat !== undefined) {
+                    state.placeCenter = { lat: place.lat, lon: place.lon, query: place.label };
+                } else {
+                    state.placeCenter = null;
+                }
                 performSearch(place.label);
             });
             li.appendChild(btn);
@@ -1052,7 +1065,7 @@
     
     
     function stationsRequestKey(pageNumber) {
-        return JSON.stringify([state.stationsMode, state.stationsQuery, state.userLat, state.userLon, currentFilters(), pageNumber]);
+        return JSON.stringify([state.stationsMode, state.stationsQuery, state.userLat, state.userLon, state.placeCenter, currentFilters(), pageNumber]);
     }
 
     // Cerca de la frontera: si hay un país vecino a 25 km como máximo, sus gasolineras se mezclan con las tuyas.
@@ -1060,14 +1073,15 @@
     const noNeighbor = {};
     state.listMixed = false;
 
-    function neighborMissKey(neighbor, filters) {
-        return [neighbor, filters.fuel, Math.round(state.userLat * 10), Math.round(state.userLon * 10)].join('|');
+    function neighborMissKey(neighbor, filters, center) {
+        return [neighbor, filters.fuel, Math.round(center.lat * 10), Math.round(center.lon * 10)].join('|');
     }
 
-    async function nearbyWithNeighbors(filters, page) {
-        const ownParams = { lat: state.userLat, lon: state.userLon, ...filters };
-        const neighbors = GPBorderCore.neighborsNear(window.GP_COUNTRIES, GPCountry.config.neighbors || [], state.userLat, state.userLon)
-            .filter((neighbor) => !(noNeighbor[neighborMissKey(neighbor, filters)] >= Number(filters.radius)));
+    // El centro es tu posición o, al buscar un lugar sin gasolineras, el propio lugar
+    async function nearbyWithNeighbors(filters, page, center, radius) {
+        const ownParams = { lat: center.lat, lon: center.lon, ...filters, radius };
+        const neighbors = GPBorderCore.neighborsNear(window.GP_COUNTRIES, GPCountry.config.neighbors || [], center.lat, center.lon)
+            .filter((neighbor) => !(noNeighbor[neighborMissKey(neighbor, filters, center)] >= Number(radius)));
         if (neighbors.length === 0) {
             state.listMixed = false;
             return Api.near({ ...ownParams, ...page });
@@ -1078,7 +1092,7 @@
             try {
                 const data = await Api.nearCountry(neighbor, { ...ownParams, limit: want });
                 if (data.total === 0) {
-                    noNeighbor[neighborMissKey(neighbor, filters)] = Number(filters.radius);
+                    noNeighbor[neighborMissKey(neighbor, filters, center)] = Number(radius);
                 }
                 return data;
             } catch (e) {
@@ -1093,6 +1107,74 @@
         }
         const merged = GPBorderCore.mergeNearby({ own, others, fuel: filters.fuel, sort: filters.sort, offset: page.offset, limit: page.limit });
         return { ...own, stations: merged.stations, total: merged.total };
+    }
+
+    // Lugares (ciudades y pueblos de GeoNames, data/places-<país>.json): se encuentran aunque no tengan gasolineras
+    const PLACE_RADIUS_KM = 20;
+    const placeIndexes = {};
+
+    function loadPlaceIndex(code) {
+        if (!placeIndexes[code]) {
+            placeIndexes[code] = fetch(GPNative.apiBase() + '/data/places-' + code + '.json')
+                .then((response) => {
+                    if (!response.ok) {
+                        throw new Error('places');
+                    }
+                    return response.json();
+                })
+                .then((rows) => GPPlacesCore.buildIndex(rows))
+                .catch(() => {
+                    delete placeIndexes[code];
+                    return null;
+                });
+        }
+        return placeIndexes[code];
+    }
+
+    // Primero tu país; si casi no hay coincidencias, también los vecinos (escribir «Irun» en Francia)
+    async function findPlaces(query, limit, onlyExact) {
+        const codes = [GPCountry.code];
+        let found = [];
+        for (let i = 0; i < codes.length; i++) {
+            const code = codes[i];
+            const index = await loadPlaceIndex(code);
+            if (index !== null) {
+                let hits = [];
+                if (onlyExact) {
+                    const hit = GPPlacesCore.exact(index, query);
+                    if (hit !== null) {
+                        hits = [hit];
+                    }
+                } else {
+                    hits = GPPlacesCore.search(index, query, limit);
+                }
+                if (code !== GPCountry.code) {
+                    hits = hits.map((place) => ({ ...place, sublabel: `${place.sublabel}, ${GPCountry.countryName(code)}` }));
+                }
+                found = found.concat(hits);
+            }
+            if (i === 0 && found.length < 3) {
+                codes.push(...(GPCountry.config.neighbors || []));
+            }
+        }
+        return found.slice(0, limit);
+    }
+
+    // Búsqueda por nombre. Si no hay gasolineras con ese nombre y es un lugar conocido, se enseñan las de alrededor
+    async function searchOrPlace(filters, page) {
+        if (!state.placeCenter) {
+            const data = await Api.search({ q: state.stationsQuery, lat: state.userLat, lon: state.userLon, ...filters, ...page });
+            if (!data.geocodedFrom && data.total > 0) {
+                return data;
+            }
+            const [hit] = await findPlaces(state.stationsQuery, 1, true);
+            if (!hit) {
+                return data;
+            }
+            state.placeCenter = { lat: hit.lat, lon: hit.lon, query: state.stationsQuery };
+        }
+        const data = await nearbyWithNeighbors(filters, page, state.placeCenter, PLACE_RADIUS_KM);
+        return { ...data, geocodedFrom: state.stationsQuery };
     }
 
     async function loadStationsPage(pageNumber) {
@@ -1114,11 +1196,11 @@
         let data;
         try {
             if (state.stationsMode === 'search') {
-                data = await Api.search({ q: state.stationsQuery, lat: state.userLat, lon: state.userLon, ...filters, ...page });
+                data = await searchOrPlace(filters, page);
             } else if (state.stationsMode === 'cheapest') {
                 data = await OfflineEngine.cheapest({ ...filters, ...page });
             } else {
-                data = await nearbyWithNeighbors(filters, page);
+                data = await nearbyWithNeighbors(filters, page, { lat: state.userLat, lon: state.userLon }, filters.radius);
             }
         } catch (e) {
             state.stationsLoading = false;

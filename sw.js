@@ -1,7 +1,7 @@
 importScripts('/js/alerts-store.js');
 importScripts('/js/notices-core.js');
 
-const CACHE_VERSION = 'v34';
+const CACHE_VERSION = 'v35';
 const CACHE_NAME = 'gasolinera-shell-' + CACHE_VERSION;
 const API_CACHE_NAME = 'gasolinera-api-' + CACHE_VERSION;
 const SHELL_FILES = [
@@ -16,6 +16,7 @@ const SHELL_FILES = [
     '/js/background.js',
     '/js/bbox-grid.js',
     '/js/border-core.js',
+    '/js/places-core.js',
     '/js/api.js',
     '/js/alerts-store.js',
     '/js/notices-core.js',
