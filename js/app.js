@@ -1042,15 +1042,17 @@
             btn.type = 'button';
             btn.innerHTML = `${escapeHtml(place.label)}<small>${escapeHtml(place.sublabel)}</small>`;
             btn.addEventListener('click', () => {
+                // Elegir una sugerencia solo rellena el buscador: la búsqueda empieza al pulsar «Buscar»,
+                // para poder ajustar antes los filtros
                 el.searchInput.value = place.label;
                 hideSearchSuggestions();
-                // Un lugar de la lista de ciudades llega con sus coordenadas: se buscan las gasolineras de alrededor
+                // Un lugar de la lista de ciudades llega con sus coordenadas: la búsqueda usará esas coordenadas
                 if (place.lat !== undefined) {
                     state.placeCenter = { lat: place.lat, lon: place.lon, query: place.label };
                 } else {
                     state.placeCenter = null;
                 }
-                performSearch(place.label);
+                el.searchInput.blur();
             });
             li.appendChild(btn);
             el.searchSuggestions.appendChild(li);
@@ -1173,8 +1175,10 @@
             }
             state.placeCenter = { lat: hit.lat, lon: hit.lon, query: state.stationsQuery };
         }
-        const data = await nearbyWithNeighbors(filters, page, state.placeCenter, PLACE_RADIUS_KM);
-        return { ...data, geocodedFrom: state.stationsQuery };
+        // Como mínimo 20 km alrededor del lugar; si eliges un radio mayor, el que elijas
+        const radius = Math.max(PLACE_RADIUS_KM, Number(filters.radius));
+        const data = await nearbyWithNeighbors(filters, page, state.placeCenter, radius);
+        return { ...data, geocodedFrom: state.stationsQuery, geocodedKm: radius };
     }
 
     async function loadStationsPage(pageNumber) {
@@ -1216,7 +1220,7 @@
         state.stationsLoading = false;
 
         if (data.geocodedFrom) {
-            el.stationsGeocodedNote.textContent = `${data.geocodedFrom} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta 20 km).`;
+            el.stationsGeocodedNote.textContent = `${data.geocodedFrom} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta ${data.geocodedKm || PLACE_RADIUS_KM} km).`;
             el.stationsGeocodedNote.hidden = false;
         } else {
             el.stationsGeocodedNote.hidden = true;

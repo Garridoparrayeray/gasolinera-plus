@@ -834,7 +834,7 @@
   "{0} gasolineras con precio de {1} hoy.": "{0} gasolindegik dute {1} erregaiaren prezioa gaur.",
   "{0} guardado": "{0} gordeta",
   "{0} h {1} min": "{0} h {1} min",
-  "{0} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta 20 km).": "{0}(e)k ez du berezko gasolindegirik erregistratuta: ingurukoak erakusten dira (20 km-ra arte).",
+  "{0} no tiene gasolineras propias registradas: se muestran las de alrededor (hasta {1} km).": "{0}(e)k ez du berezko gasolindegirik erregistratuta: ingurukoak erakusten dira ({1} km-ra arte).",
   "{0} veces": "{0} aldiz",
   "{0} viaje(s) guardado(s)": "{0} bidaia gordeta",
   "{0} {1} a precio medio del camino": "{0} {1} bidearen batez besteko prezioan",
