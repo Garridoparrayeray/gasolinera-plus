@@ -133,6 +133,16 @@ const note = await ev("document.getElementById('stations-geocoded-note').textCon
 check('en francés la nota también dice 25 km y está traducida', note.includes('25 km') && note.includes('environs'), note);
 check('en francés los países salen traducidos', (await ev("[...document.querySelectorAll('#stations-list .station-card__country')].map((n) => n.textContent).sort().join('|')")) === 'Espagne|France');
 
+s.where = 'cambio de idioma';
+await ev("document.querySelector('#stations-list').scrollIntoView()");
+await ev("GPCountry.setLang('es')");
+await new Promise((resolve) => setTimeout(resolve, 3500));
+check('al cambiar de idioma se conserva el texto del buscador', (await ev("document.getElementById('search-input').value")) === 'Hendaye');
+check('y vuelve a la misma búsqueda, ya en español', await waitFor("(document.getElementById('stations-geocoded-note').textContent || '').includes('alrededor') && document.querySelectorAll('#stations-list .station-card').length >= 2", 8000), await ev("document.getElementById('stations-geocoded-note').textContent"));
+check('el radio elegido sigue siendo 25 km', (await ev("document.getElementById('stations-geocoded-note').textContent")).includes('25 km'));
+await go('/?pais=fr&lang=fr', 2000);
+check('al recargar sin cambiar de idioma no se restaura nada', (await ev("document.getElementById('search-input').value")) === '');
+
 s.where = 'sin lugar';
 await type('zzzzqq');
 await new Promise((resolve) => setTimeout(resolve, 1500));
