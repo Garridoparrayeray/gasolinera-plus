@@ -1059,7 +1059,7 @@ foreach (array_keys($gpLanguages) as $gpLang) {
         <p><strong>Analíticas:</strong> solo en la web usamos Vercel Web Analytics, sin cookies y con estadísticas agregadas y anónimas (<a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">política de Vercel</a>). La app no lleva analíticas. El servicio se aloja en Vercel, que procesa direcciones IP temporalmente por motivos técnicos y de seguridad.</p>
         <p><strong>Cookies y almacenamiento local:</strong> no usamos cookies de terceros ni de rastreo. El almacenamiento local (<code>localStorage</code> e <code>IndexedDB</code>) solo guarda lo que tú creas: favoritas, comparador, carburante elegido, avisos, garaje y viajes. Es técnicamente necesario (Art. 22.2 LSSI). Si borras los datos sin haber exportado una copia, se pierden.</p>
         <p><strong>Modo sin conexión:</strong> sin internet siguen funcionando la búsqueda con la última copia de precios, el garaje, los viajes y las rutas; el histórico, las tendencias y la comparación con la zona necesitan conexión.</p>
-        <p><strong>Fuentes de datos y exención de responsabilidad:</strong> los precios se publican tal cual los facilita el Ministerio para la Transición Ecológica, con actualización diaria. Mapa, carreteras y pueblos: © OpenStreetMap contributors, licencia ODbL. Las rutas, tiempos, consumos y costes son estimaciones sin tráfico en tiempo real, y las métricas de los viajes salen del GPS del móvil, no del coche. No garantizamos la exactitud ni la disponibilidad continua de estos datos, que pueden no coincidir con el precio real al repostar: la app es informativa y su uso es responsabilidad de quien la utiliza. <a href="/privacidad.html" target="_blank" rel="noopener">Política de privacidad completa</a>.</p>
+        <p><strong>Fuentes de datos y exención de responsabilidad:</strong> los precios se publican tal cual los facilita el Ministerio para la Transición Ecológica, con actualización diaria. Mapa, carreteras y pueblos: © OpenStreetMap contributors, licencia ODbL. Nombres de ciudades y pueblos del buscador: GeoNames, licencia CC BY 4.0. Las rutas, tiempos, consumos y costes son estimaciones sin tráfico en tiempo real, y las métricas de los viajes salen del GPS del móvil, no del coche. No garantizamos la exactitud ni la disponibilidad continua de estos datos, que pueden no coincidir con el precio real al repostar: la app es informativa y su uso es responsabilidad de quien la utiliza. <a href="/privacidad.html" target="_blank" rel="noopener">Política de privacidad completa</a>.</p>
         <p><strong>Contacto.</strong> <a href="https://www.yeraygarrido.dev/" target="_blank" rel="noopener noreferrer">yeraygarrido.dev</a></p>
     </dialog>
 
@@ -1371,6 +1371,7 @@ foreach (array_keys($gpLanguages) as $gpLang) {
     <script defer src="/js/notices.js"></script>
     <script defer src="/js/bbox-grid.js"></script>
     <script defer src="/js/border-core.js"></script>
+    <script defer src="/js/places-core.js"></script>
     <script defer src="/js/api.js"></script>
     <script defer src="/js/privacy.js"></script>
     <script defer src="/js/app.js"></script>

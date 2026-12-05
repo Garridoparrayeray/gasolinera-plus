@@ -140,6 +140,11 @@ jobs:
           CHROME_PATH: google-chrome
         run: node tests/ui-frontera.mjs
 
+      - name: UI buscador de lugares (ciudades sin gasolineras)
+        env:
+          CHROME_PATH: google-chrome
+        run: node tests/ui-lugares.mjs
+
       - name: UI mapas sin conexion (como en la app)
         env:
           CHROME_PATH: google-chrome

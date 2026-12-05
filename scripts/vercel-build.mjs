@@ -30,6 +30,7 @@ const copies = [
     'mantenimiento.html',
     '.well-known',
     ...Object.values(countries).map((country) => country.lite),
+    ...Object.keys(countries).map((code) => `data/places-${code}.json`),
     'data/road-graph',
     'docs/guia-usuario.pdf',
     'docs/guia-usuario-fr.pdf',
