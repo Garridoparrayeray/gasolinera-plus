@@ -135,6 +135,11 @@ jobs:
           CHROME_PATH: google-chrome
         run: node tests/ui-avisos.mjs
 
+      - name: UI frontera (lista mezclada con el país vecino)
+        env:
+          CHROME_PATH: google-chrome
+        run: node tests/ui-frontera.mjs
+
       - name: UI mapas sin conexion (como en la app)
         env:
           CHROME_PATH: google-chrome

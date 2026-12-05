@@ -1055,6 +1055,46 @@
         return JSON.stringify([state.stationsMode, state.stationsQuery, state.userLat, state.userLon, currentFilters(), pageNumber]);
     }
 
+    // Cerca de la frontera: si hay un país vecino a 25 km como máximo, sus gasolineras se mezclan con las tuyas.
+    // Lejos de la frontera sale la lista de siempre. Si falla la consulta al vecino, se ignora.
+    const noNeighbor = {};
+    state.listMixed = false;
+
+    function neighborMissKey(neighbor, filters) {
+        return [neighbor, filters.fuel, Math.round(state.userLat * 10), Math.round(state.userLon * 10)].join('|');
+    }
+
+    async function nearbyWithNeighbors(filters, page) {
+        const ownParams = { lat: state.userLat, lon: state.userLon, ...filters };
+        const neighbors = GPBorderCore.neighborsNear(window.GP_COUNTRIES, GPCountry.config.neighbors || [], state.userLat, state.userLon)
+            .filter((neighbor) => !(noNeighbor[neighborMissKey(neighbor, filters)] >= Number(filters.radius)));
+        if (neighbors.length === 0) {
+            state.listMixed = false;
+            return Api.near({ ...ownParams, ...page });
+        }
+        const want = page.offset + page.limit;
+        const ownRequest = Api.near({ ...ownParams, offset: 0, limit: want });
+        const otherRequests = neighbors.map(async (neighbor) => {
+            try {
+                const data = await Api.nearCountry(neighbor, { ...ownParams, limit: want });
+                if (data.total === 0) {
+                    noNeighbor[neighborMissKey(neighbor, filters)] = Number(filters.radius);
+                }
+                return data;
+            } catch (e) {
+                return null;
+            }
+        });
+        const own = await ownRequest;
+        const others = (await Promise.all(otherRequests)).filter((data) => data !== null && data.total > 0);
+        state.listMixed = others.length > 0;
+        if (others.length === 0) {
+            return { ...own, stations: own.stations.slice(page.offset, want) };
+        }
+        const merged = GPBorderCore.mergeNearby({ own, others, fuel: filters.fuel, sort: filters.sort, offset: page.offset, limit: page.limit });
+        return { ...own, stations: merged.stations, total: merged.total };
+    }
+
     async function loadStationsPage(pageNumber) {
         const requestKey = stationsRequestKey(pageNumber);
         if (state.stationsLoading) {
@@ -1078,7 +1118,7 @@
             } else if (state.stationsMode === 'cheapest') {
                 data = await OfflineEngine.cheapest({ ...filters, ...page });
             } else {
-                data = await Api.near({ lat: state.userLat, lon: state.userLon, ...filters, ...page });
+                data = await nearbyWithNeighbors(filters, page);
             }
         } catch (e) {
             state.stationsLoading = false;
@@ -1215,12 +1255,13 @@
     }
 
     function selectStation(station) {
-        if (state.selectedId === station.ideess) {
+        const key = GPBorderCore.rowKey(station, GPCountry.code);
+        if (state.selectedId === key) {
             clearSelection();
             return;
         }
         ensureMap();
-        state.selectedId = station.ideess;
+        state.selectedId = key;
         markSelectedCard();
         if (!state.selectedLayer) {
             state.selectedLayer = L.layerGroup().addTo(state.map);
@@ -1238,7 +1279,7 @@
         marker.addTo(state.selectedLayer);
         state.map.flyTo([station.lat, station.lon], 16);
         if (isDesktop()) {
-            openStationModal(station.ideess);
+            openStationModal(station.ideess, station.pais);
         } else {
             marker.openPopup();
         }
@@ -1258,7 +1299,7 @@
         marker.on('popupopen', (e) => {
             const btn = e.popup.getElement().querySelector('.popup-view-btn');
             if (btn) {
-                btn.addEventListener('click', () => openStationModal(station.ideess));
+                btn.addEventListener('click', () => openStationModal(station.ideess, station.pais));
             }
         });
     }
@@ -1290,6 +1331,18 @@
             if (distance) {
                 distanceHtml = `<span class="station-card__distance">${distance}</span>`;
             }
+            // En la lista mezclada de la frontera, cada fila dice de qué país es
+            const foreign = Boolean(station.pais) && station.pais !== GPCountry.code;
+            let countryHtml = '';
+            if (state.listMixed) {
+                countryHtml = `<span class="station-card__country">${escapeHtml(GPCountry.countryName(station.pais || GPCountry.code))}</span>`;
+            }
+            let actionsHtml = `
+                    <button type="button" class="row-action" data-action="favorite" aria-pressed="false" aria-label="Añadir a favoritas">${HEART_ICON}</button>
+                    <button type="button" class="row-action" data-action="compare" aria-pressed="false" aria-label="Añadir a comparar">${COMPARE_ICON}</button>`;
+            if (foreign) {
+                actionsHtml = '';
+            }
             // La ficha enseña solo el carburante elegido; el resto de precios están en la ficha completa.
             let pricesHtml = '';
             const text = fuelPriceLabel(station, filterFuel);
@@ -1305,29 +1358,30 @@
                     ${badge24hHtml}
                     <span class="station-card__address">${escapeHtml(station.direccion)}, ${escapeHtml(station.municipio)}</span>
                     ${distanceHtml}
+                    ${countryHtml}
                 </div>
                 <div class="station-card__prices">
                     ${pricesHtml}
                 </div>
-                <div class="station-card__actions">
-                    <button type="button" class="row-action" data-action="favorite" aria-pressed="false" aria-label="Añadir a favoritas">${HEART_ICON}</button>
-                    <button type="button" class="row-action" data-action="compare" aria-pressed="false" aria-label="Añadir a comparar">${COMPARE_ICON}</button>
+                <div class="station-card__actions">${actionsHtml}
                 </div>
                 <button type="button" class="station-card__open pill">Ver ficha</button>
             `;
-            li.querySelector('[data-action="favorite"]').addEventListener('click', (event) => {
-                event.stopPropagation();
-                toggleRowFavorite(station);
-            });
-            li.querySelector('[data-action="compare"]').addEventListener('click', (event) => {
-                event.stopPropagation();
-                toggleRowCompare(station);
-            });
-            li.dataset.ideess = station.ideess;
+            if (!foreign) {
+                li.querySelector('[data-action="favorite"]').addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    toggleRowFavorite(station);
+                });
+                li.querySelector('[data-action="compare"]').addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    toggleRowCompare(station);
+                });
+            }
+            li.dataset.ideess = GPBorderCore.rowKey(station, GPCountry.code);
             li.addEventListener('click', () => selectStation(station));
             li.querySelector('.station-card__open').addEventListener('click', (event) => {
                 event.stopPropagation();
-                openStationModal(station.ideess);
+                openStationModal(station.ideess, station.pais);
             });
             el.stationsList.appendChild(li);
         }

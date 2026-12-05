@@ -48,6 +48,9 @@ export async function attach(wsUrl, onFinish = () => {}, base = BASE) {
 
     ws.onmessage = (event) => {
         const message = JSON.parse(event.data);
+        if (session.onEvent) {
+            session.onEvent(message);
+        }
         if (message.id && pending.has(message.id)) {
             pending.get(message.id)(message.result || { error: message.error });
             pending.delete(message.id);

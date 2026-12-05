@@ -200,8 +200,8 @@ const GPCountry = (() => {
         if (!trimmed || !/[a-záéíóúñ]/i.test(trimmed)) {
             return;
         }
-        if (node.parentElement && node.parentElement.closest('#country-switcher .country-card')) {
-            return; // las tarjetas del selector ya traen su texto: no se les cambia «España» por el país actual
+        if (node.parentElement && node.parentElement.closest('#country-switcher .country-card, .station-card__country')) {
+            return; // las tarjetas del selector y el país de cada fila ya traen su texto: no se les cambia «España» por el país actual
         }
         const found = lookup(trimmed);
         if (found === undefined) {

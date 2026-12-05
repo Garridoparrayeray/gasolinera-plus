@@ -66,6 +66,10 @@
         "lonMax": -13.0,
         "timezone": "Atlantic/Canary"
       }
+    ],
+    "neighbors": [
+      "fr",
+      "pt"
     ]
   },
   "pt": {
@@ -134,6 +138,9 @@
         "lonMax": -24.0,
         "timezone": "Atlantic/Azores"
       }
+    ],
+    "neighbors": [
+      "es"
     ]
   },
   "fr": {
@@ -198,7 +205,11 @@
       "glp"
     ],
     "timezone": "Europe/Paris",
-    "zones": []
+    "zones": [],
+    "neighbors": [
+      "es",
+      "it"
+    ]
   },
   "it": {
     "native": "Italia",
@@ -262,6 +273,9 @@
       "gnc"
     ],
     "timezone": "Europe/Rome",
-    "zones": []
+    "zones": [],
+    "neighbors": [
+      "fr"
+    ]
   }
 }
