@@ -1042,15 +1042,17 @@
             btn.type = 'button';
             btn.innerHTML = `${escapeHtml(place.label)}<small>${escapeHtml(place.sublabel)}</small>`;
             btn.addEventListener('click', () => {
+                // Elegir una sugerencia solo rellena el buscador: la búsqueda empieza al pulsar «Buscar»,
+                // para poder ajustar antes los filtros
                 el.searchInput.value = place.label;
                 hideSearchSuggestions();
-                // Un lugar de la lista de ciudades llega con sus coordenadas: se buscan las gasolineras de alrededor
+                // Un lugar de la lista de ciudades llega con sus coordenadas: la búsqueda usará esas coordenadas
                 if (place.lat !== undefined) {
                     state.placeCenter = { lat: place.lat, lon: place.lon, query: place.label };
                 } else {
                     state.placeCenter = null;
                 }
-                performSearch(place.label);
+                el.searchInput.blur();
             });
             li.appendChild(btn);
             el.searchSuggestions.appendChild(li);

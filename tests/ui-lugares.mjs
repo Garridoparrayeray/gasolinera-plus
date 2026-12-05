@@ -56,7 +56,12 @@ check('el desplegable sugiere Hendaye aunque no tenga gasolineras', await waitFo
 check('con su departamento', (await ev("[...document.querySelectorAll('#search-suggestions button')].find((b) => b.textContent.startsWith('Hendaye')).textContent")).includes('Pyrénées-Atlantiques'));
 requests.length = 0;
 await ev("[...document.querySelectorAll('#search-suggestions button')].find((b) => b.textContent.startsWith('Hendaye')).click()");
-check('al elegirlo, enseña las gasolineras de alrededor de Hendaye', await waitFor("document.querySelectorAll('#stations-list .station-card').length >= 2", 8000));
+await new Promise((resolve) => setTimeout(resolve, 1200));
+check('elegir una sugerencia solo rellena el buscador', (await ev("document.getElementById('search-input').value")) === 'Hendaye');
+check('y no lanza la búsqueda: no se ha pedido ninguna lista', !requests.some((r) => r.startsWith('/api/stations/near') || r.startsWith('/api/stations/search')), requests.join(' '));
+check('el desplegable se cierra', (await ev("document.getElementById('search-suggestions').hidden")) === true);
+await ev("document.getElementById('stations-search-btn').click()");
+check('al pulsar Buscar, enseña las gasolineras de alrededor de Hendaye', await waitFor("document.querySelectorAll('#stations-list .station-card').length >= 2", 8000));
 check('se busca alrededor de sus coordenadas, a 20 km', requests.some((r) => r.startsWith('/api/stations/near') && r.includes('lat=43.358') && r.includes('lon=-1.774') && r.includes('radius=20')), requests.join(' '));
 check('mezcla las dos orillas con el país debajo', (await ev("[...document.querySelectorAll('#stations-list .station-card__country')].map((n) => n.textContent).sort().join('|')")) === 'España|Francia');
 check('avisa de que no tiene gasolineras propias', (await ev("document.getElementById('stations-geocoded-note').hidden")) === false);
@@ -72,7 +77,9 @@ await new Promise((resolve) => setTimeout(resolve, 300));
 await s.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: rect.x, y: rect.y, button: 'left', clickCount: 1 });
 await new Promise((resolve) => setTimeout(resolve, 600));
 check('un toque que dura más de 150 ms también rellena el buscador', (await ev("document.getElementById('search-input').value")) === 'Hendaye');
-check('y busca las gasolineras de alrededor', (await ev("document.querySelectorAll('#stations-list .station-card').length")) >= 2);
+requests.length = 0;
+await ev("document.getElementById('stations-search-btn').click()");
+check('y al pulsar Buscar usa las coordenadas del lugar', await waitFor("document.querySelectorAll('#stations-list .station-card').length >= 2", 8000) && requests.some((r) => r.startsWith('/api/stations/near') && r.includes('lat=43.358')), requests.join(' '));
 
 s.where = 'alias y Enter';
 await type('Hendaya');
