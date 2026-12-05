@@ -2855,6 +2855,44 @@
         }
     }
 
+    // Al cambiar de idioma la página se recarga: se conserva lo que el usuario tenía a medias
+    window.GP_SNAPSHOT = () => ({
+        country: GPCountry.code,
+        at: Date.now(),
+        view: state.currentView,
+        text: el.searchInput.value,
+        searched: state.stationsMode === 'search' && state.stationsQuery === el.searchInput.value.trim(),
+        placeCenter: state.placeCenter,
+        scrollY: window.scrollY,
+    });
+
+    function restoreAfterLanguageChange() {
+        let saved = null;
+        try {
+            saved = JSON.parse(sessionStorage.getItem('gp_lang_state') || 'null');
+            sessionStorage.removeItem('gp_lang_state');
+        } catch (e) {
+            saved = null;
+        }
+        if (!saved || saved.country !== GPCountry.code || Date.now() - saved.at > 30000) {
+            return false;
+        }
+        if (VIEWS.includes(saved.view)) {
+            switchView(saved.view);
+        }
+        const text = String(saved.text || '');
+        if (text.trim().length >= 2) {
+            el.searchInput.value = text;
+            if (saved.placeCenter && saved.placeCenter.query === text.trim()) {
+                state.placeCenter = saved.placeCenter;
+            }
+            if (saved.searched) {
+                performSearch(text.trim()).then(() => window.scrollTo(0, Number(saved.scrollY) || 0));
+            }
+        }
+        return true;
+    }
+
     function handleDeepLink() {
         const params = new URLSearchParams(location.search);
         const stationId = params.get('station');
@@ -2978,6 +3016,7 @@
     initGeolocationFlow();
     handleDeepLink();
     switchView(state.currentView);
+    restoreAfterLanguageChange();
     updateCompareCount();
     updateFavoritesCount();
     loadNationalHeadline();

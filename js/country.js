@@ -379,6 +379,14 @@ const GPCountry = (() => {
     }
 
     function setLang(nextLang) {
+        // La página se recarga para aplicar el idioma: la app deja apuntado lo que estaba haciendo
+        try {
+            if (typeof window.GP_SNAPSHOT === 'function') {
+                sessionStorage.setItem('gp_lang_state', JSON.stringify(window.GP_SNAPSHOT()));
+            }
+        } catch (e) {
+            // sin almacenamiento de sesión: se recarga sin conservar nada
+        }
         go(code, nextLang);
     }
 
