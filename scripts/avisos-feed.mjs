@@ -1,9 +1,6 @@
-// Fichero de avisos (avisos.json de la release «avisos»): publicar, retirar y activar el mantenimiento automático.
+// Fichero de avisos (avisos.json de la rama «avisos-feed»): publicar, retirar y activar el mantenimiento automático.
 // La lógica es pura y se prueba en tests/avisos-feed.test.mjs; la acción de GitHub «Avisos» solo la llama.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LANGS = ['es', 'pt', 'fr', 'it', 'eu'];
@@ -83,32 +80,48 @@ function gh(args) {
     return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
 }
 
-function readRemoteFeed(dir, repo) {
+// El fichero vive en la rama «avisos-feed» del repositorio, no en una release: raw.githubusercontent.com envía la cabecera
+// CORS que el navegador exige y github.com/releases/download no (por eso la web nunca llegaba a leer los avisos).
+const BRANCH = 'avisos-feed';
+const FILE = 'avisos.json';
+
+function readRemoteFeed(repo) {
     try {
-        gh(['release', 'download', 'avisos', '-p', 'avisos.json', '-D', dir, '--clobber', '-R', repo]);
-        return JSON.parse(readFileSync(join(dir, 'avisos.json'), 'utf8'));
+        const response = JSON.parse(gh(['api', `repos/${repo}/contents/${FILE}?ref=${BRANCH}`]));
+        return JSON.parse(Buffer.from(response.content, 'base64').toString('utf8'));
     } catch (error) {
         return emptyFeed();
     }
 }
 
-function writeRemoteFeed(dir, repo, feed) {
-    const file = join(dir, 'avisos.json');
-    writeFileSync(file, JSON.stringify(feed, null, 1) + '\n');
+function branchExists(repo) {
     try {
-        gh(['release', 'view', 'avisos', '-R', repo]);
+        gh(['api', `repos/${repo}/git/ref/heads/${BRANCH}`]);
+        return true;
     } catch (error) {
-        gh(['release', 'create', 'avisos', '-R', repo, '--title', 'Avisos de Gasolinera+', '--notes', 'Avisos que la app y la web leen: incidencias, mantenimiento y novedades. Los publica la acción «Avisos».', '--latest=false']);
+        return false;
     }
-    gh(['release', 'upload', 'avisos', file, '--clobber', '-R', repo]);
+}
+
+export function writeRemoteFeed(repo, feed) {
+    const content = Buffer.from(JSON.stringify(feed, null, 1) + '\n').toString('base64');
+    if (!branchExists(repo)) {
+        // Rama huérfana: solo contiene el fichero de avisos
+        const blob = JSON.parse(gh(['api', '-X', 'POST', `repos/${repo}/git/blobs`, '-f', `content=${content}`, '-f', 'encoding=base64']));
+        const tree = JSON.parse(gh(['api', '-X', 'POST', `repos/${repo}/git/trees`, '-f', `tree[][path]=${FILE}`, '-f', 'tree[][mode]=100644', '-f', 'tree[][type]=blob', '-f', `tree[][sha]=${blob.sha}`]));
+        const commit = JSON.parse(gh(['api', '-X', 'POST', `repos/${repo}/git/commits`, '-f', 'message=Avisos de Gasolinera+', '-f', `tree=${tree.sha}`]));
+        gh(['api', '-X', 'POST', `repos/${repo}/git/refs`, '-f', `ref=refs/heads/${BRANCH}`, '-f', `sha=${commit.sha}`]);
+        return;
+    }
+    const current = JSON.parse(gh(['api', `repos/${repo}/contents/${FILE}?ref=${BRANCH}`]));
+    gh(['api', '-X', 'PUT', `repos/${repo}/contents/${FILE}`, '-f', 'message=Avisos de Gasolinera+', '-f', `content=${content}`, '-f', `sha=${current.sha}`, '-f', `branch=${BRANCH}`]);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const repo = process.env.GITHUB_REPOSITORY;
-    const dir = mkdtempSync(join(tmpdir(), 'avisos-'));
-    const now = Date.now();
+        const now = Date.now();
     const action = process.argv[2];
-    const feed = readRemoteFeed(dir, repo);
+    const feed = readRemoteFeed(repo);
     let next = feed;
     if (action === 'publish') {
         next = publish(feed, {
@@ -129,7 +142,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         throw new Error('Acción desconocida: ' + action);
     }
     if (next !== feed) {
-        writeRemoteFeed(dir, repo, next);
+        writeRemoteFeed(repo, next);
     }
     let note = '';
     if (next === feed) {

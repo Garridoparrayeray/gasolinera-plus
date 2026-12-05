@@ -93,7 +93,7 @@ export async function attach(wsUrl, onFinish = () => {}, base = BASE) {
         if (message.method === 'Network.loadingFailed') {
             const { errorText, requestId } = message.params;
             // El fichero de avisos vive en GitHub y puede no existir aún: no es un fallo de la web
-            const isNoticeFeed = /releases\/download\/avisos\//.test(requestUrls.get(requestId) || '');
+            const isNoticeFeed = /gasolinera-plus\/avisos-feed\/avisos\.json/.test(requestUrls.get(requestId) || '');
             if (errorText !== 'net::ERR_ABORTED' && !IGNORED_FAILURES.test(errorText) && !session.offline && !isNoticeFeed) {
                 problems.push(`[${session.where}] carga fallida ${errorText}`);
             }
