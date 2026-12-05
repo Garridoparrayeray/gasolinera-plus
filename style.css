@@ -455,6 +455,7 @@ header {
     color: #FFFFFF;
 }
 .badge--24h { background: var(--accent-bg); color: var(--accent-ink); }
+.station-card__country { display: block; font-size: 0.78rem; color: var(--text-secondary); }
 
 #stations-empty { color: var(--text-secondary); text-align: center; padding: 24px; font-size: 0.9rem; }
 #stations-geocoded-note {

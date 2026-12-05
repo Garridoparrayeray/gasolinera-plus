@@ -378,6 +378,15 @@ const Api = (() => {
                 throw e;
             }
         },
+        // Gasolineras cercanas de un país vecino, para mezclarlas en la lista cuando estás cerca de la frontera
+        nearCountry: async (country, { lat, lon, radius, sort, fuel, open, limit }) => {
+            const p = new URLSearchParams({ lat: roundCoord(lat), lon: roundCoord(lon), radius, sort, limit });
+            if (fuel) p.set('fuel', fuel);
+            if (open) p.set('open', open);
+            const data = await request('/stations/near?' + p, undefined, country);
+            exactDistances(data.stations, lat, lon, sort);
+            return { ...data, stations: data.stations.map((station) => ({ ...station, pais: country })) };
+        },
         search: async (params) => {
             const { q, lat, lon, radius, sort, fuel, open, offset, limit } = params;
             const hasLocation = lat !== undefined && lat !== null && lon !== undefined && lon !== null;

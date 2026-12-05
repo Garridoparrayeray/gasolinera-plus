@@ -1370,6 +1370,7 @@ foreach (array_keys($gpLanguages) as $gpLang) {
     <script defer src="/js/notices-core.js"></script>
     <script defer src="/js/notices.js"></script>
     <script defer src="/js/bbox-grid.js"></script>
+    <script defer src="/js/border-core.js"></script>
     <script defer src="/js/api.js"></script>
     <script defer src="/js/privacy.js"></script>
     <script defer src="/js/app.js"></script>
