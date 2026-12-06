@@ -9,6 +9,7 @@
 - Al cambiar de idioma se conservan el texto del buscador, el lugar elegido y la vista.
 - Con otro país y la interfaz en español, los textos ya no mencionan «España».
 - El mapa agrupa mejor sus consultas, así que carga más rápido.
+- El mapa base es ahora propio, con el mismo estilo que los mapas sin conexión. Si no está disponible, se usa el de OpenStreetMap como antes.
 
 ## 1.9.6
 

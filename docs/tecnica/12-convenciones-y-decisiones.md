@@ -52,6 +52,7 @@ Patrón de «Cargando…»: `GPSectionLoading.track(vista, promesa)`. Cualquier 
 | Grafo en formato binario propio con teselas | Carga rápida y poca memoria en el móvil | GeoJSON o servicio remoto |
 | «Desvío» como distancia perpendicular a la ruta | Cálculo instantáneo para miles de gasolineras | Calcular un desvío en tiempo para cada gasolinera |
 | Mapas vectoriales sin conexión (PMTiles) por comunidad, descarga opcional | Pesan cientos de MB; Google Play limita el tamaño de instalación | Meterlos en el APK |
+| Mapa base con conexión desde un PMTiles propio en R2 (`mapas.gasolineraplus.app`), con OpenStreetMap de respaldo | Las teselas públicas de OpenStreetMap no son para el uso intensivo de una app; R2 no cobra la salida de datos. El respaldo cubre los bloqueos de IPs de Cloudflare que aplican los operadores españoles durante el fútbol | Solo teselas de OpenStreetMap; un servidor de teselas propio |
 | Consumo «lleno a lleno» | Es el único método fiable sin lector del coche | Estimar por velocidad |
 | Los avisos de km y de depósito no bloquean: piden confirmar | El usuario manda; pero los datos dudosos se señalan | Rechazar entradas |
 | Consumo de un viaje relativo al estilo del conductor | Con pocos datos, una cifra absoluta por velocidad es poco fiable | Constantes universales |

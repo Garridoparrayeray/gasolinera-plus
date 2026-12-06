@@ -7,6 +7,8 @@ export const BASE = (process.env.BASE_URL || 'http://localhost:8021').replace(/\
 export const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const IGNORED_FAILURES = /_vercel|googleapis|gstatic|tile\.openstreetmap|unpkg|jsdelivr/;
+// El mapa base propio vive en R2 y puede no responder (o no existir aún): la app cae a OpenStreetMap, no es un fallo.
+const WEB_MAP = /^https:\/\/mapas\.gasolineraplus\.app\//;
 
 export async function launch(port) {
     const chrome = process.env.CHROME_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
@@ -82,7 +84,7 @@ export async function attach(wsUrl, onFinish = () => {}, base = BASE) {
         }
         if (message.method === 'Network.responseReceived') {
             const { status, url } = message.params.response;
-            const ignored = session.ignoreHttp && session.ignoreHttp.test(url);
+            const ignored = (session.ignoreHttp && session.ignoreHttp.test(url)) || WEB_MAP.test(url);
             if (status >= 400 && !/favicon|_vercel/.test(url) && !session.allowHttpErrors && !ignored) {
                 problems.push(`[${session.where}] HTTP ${status} ${url.replace(session.base, '')}`);
             }
@@ -94,7 +96,8 @@ export async function attach(wsUrl, onFinish = () => {}, base = BASE) {
             const { errorText, requestId } = message.params;
             // El fichero de avisos vive en GitHub y puede no existir aún: no es un fallo de la web
             const isNoticeFeed = /gasolinera-plus\/avisos-feed\/avisos\.json/.test(requestUrls.get(requestId) || '');
-            if (errorText !== 'net::ERR_ABORTED' && !IGNORED_FAILURES.test(errorText) && !session.offline && !isNoticeFeed) {
+            const isWebMap = WEB_MAP.test(requestUrls.get(requestId) || '');
+            if (errorText !== 'net::ERR_ABORTED' && !IGNORED_FAILURES.test(errorText) && !session.offline && !isNoticeFeed && !isWebMap) {
                 problems.push(`[${session.where}] carga fallida ${errorText}`);
             }
         }

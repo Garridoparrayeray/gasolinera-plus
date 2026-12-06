@@ -288,7 +288,11 @@ Expone `code`, `lang`, `config`, `countries`, `fuels`, `locale`, `uiLocale`, `t`
 | `regionBounds` | `entry` | Límites de una región en formato Leaflet. |
 | `layerFor` | `entry` | Crea la capa de teselas vectoriales de una región. |
 | `addRegionLayers` | `map, layers` | Añade al mapa las regiones instaladas. |
-| `addBaseLayers` | `map` | Capa de OpenStreetMap, protección de scroll y regiones sin conexión. |
+| `loadProtomaps` | — | Carga `protomaps-leaflet.js` si aún no está (en la web no va en la primera carga). |
+| `readWebMapHeader` | — | Lee la cabecera del mapa base propio (zoom máximo y límites) con 3 s de margen; `null` si no responde. |
+| `webMap` | — | Comprobación única por página del mapa base propio, compartida por todos los mapas. |
+| `addOnlineLayer` | `map` | Pone el mapa base propio o, si no responde, las teselas de OpenStreetMap; marca `data-basemap`. |
+| `addBaseLayers` | `map` | Mapa base, protección de scroll y regiones sin conexión. |
 | `refreshMaps` | — | Añade o quita regiones en todos los mapas abiertos. |
 | `exists` | `file` | Comprueba si un fichero existe. |
 | `verifyInstalled` | — | Elimina del registro las regiones cuyo fichero desapareció. |
