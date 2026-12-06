@@ -4,12 +4,19 @@ const GPMaps = (() => {
     const STORAGE_KEY = 'gp_offline_maps';
     const MIN_ZOOM = 12;
     const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>';
+    // Mapa base con conexión: un PMTiles propio en R2 (Cloudflare), leído a trozos. Si no responde a tiempo
+    // (sin red, o una IP de Cloudflare bloqueada durante el fútbol), se usan las teselas de OpenStreetMap.
+    const WEB_MAP = 'https://mapas.gasolineraplus.app/mapa-2026-12.pmtiles';
+    const WEB_MAP_TIMEOUT_MS = 3000;
+    const MAX_ZOOM = 19;
+    const PROTOMAPS_SRC = '/vendor/protomaps-leaflet/protomaps-leaflet.js';
 
     const state = {
         installed: readRegistry(),
         maps: new Map(),
         index: null,
         busy: {},
+        webMap: null,
     };
 
     function readRegistry() {
@@ -98,12 +105,92 @@ const GPMaps = (() => {
         }
     }
 
+    // En la web protomaps-leaflet no va en la primera carga: se pide al crear el primer mapa.
+    function loadProtomaps() {
+        if (window.protomapsL) {
+            return Promise.resolve(true);
+        }
+        return new Promise((resolve) => {
+            const script = document.createElement('script');
+            script.src = PROTOMAPS_SRC;
+            script.onload = () => resolve(Boolean(window.protomapsL));
+            script.onerror = () => resolve(false);
+            document.head.appendChild(script);
+        });
+    }
+
+    // Cabecera del PMTiles (127 bytes, versión 3): zoom máximo y límites del mapa, o null si no se puede leer.
+    async function readWebMapHeader() {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), WEB_MAP_TIMEOUT_MS);
+        try {
+            const response = await fetch(WEB_MAP, { headers: { Range: 'bytes=0-126' }, signal: controller.signal });
+            if (response.status !== 206) {
+                return null;
+            }
+            const bytes = new Uint8Array(await response.arrayBuffer());
+            if (bytes.length < 127 || new TextDecoder().decode(bytes.subarray(0, 7)) !== 'PMTiles' || bytes[7] !== 3) {
+                return null;
+            }
+            const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+            return {
+                maxzoom: bytes[101],
+                bounds: L.latLngBounds(
+                    [view.getInt32(106, true) / 1e7, view.getInt32(102, true) / 1e7],
+                    [view.getInt32(114, true) / 1e7, view.getInt32(110, true) / 1e7]
+                ),
+            };
+        } catch (e) {
+            return null;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    // Una sola comprobación por carga de página, compartida por todos los mapas.
+    function webMap() {
+        if (!state.webMap) {
+            state.webMap = Promise.all([readWebMapHeader(), loadProtomaps()]).then(([header, loaded]) => {
+                if (!loaded) {
+                    return null;
+                }
+                return header;
+            });
+        }
+        return state.webMap;
+    }
+
+    async function addOnlineLayer(map) {
+        const header = await webMap();
+        let layer = null;
+        if (header) {
+            layer = window.protomapsL.leafletLayer({
+                url: WEB_MAP,
+                flavor: 'light',
+                lang: 'es',
+                maxDataZoom: header.maxzoom,
+                bounds: header.bounds,
+                maxZoom: MAX_ZOOM,
+                attribution: ATTRIBUTION + ' · Protomaps',
+            });
+            map.getContainer().dataset.basemap = 'propio';
+        } else {
+            layer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: ATTRIBUTION,
+                maxZoom: MAX_ZOOM,
+            });
+            map.getContainer().dataset.basemap = 'osm';
+        }
+        layer.addTo(map);
+        // Debajo de los mapas sin conexión, que pueden haberse puesto mientras se comprobaba.
+        layer.bringToBack();
+    }
+
     function addBaseLayers(map) {
         GPMapGuard.install(map);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: ATTRIBUTION,
-            maxZoom: 19,
-        }).addTo(map);
+        // La capa base llega cuando acaba la comprobación; el zoom máximo hace falta ya (los grupos de marcadores lo piden).
+        map.setMaxZoom(MAX_ZOOM);
+        addOnlineLayer(map).catch(() => {});
         if (!available()) {
             return;
         }
