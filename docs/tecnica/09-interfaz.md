@@ -79,7 +79,10 @@ En cada tarjeta de gasolinera (`renderList`) hay un botón «Ver ficha» que abr
 
 | id | Control | Qué hace |
 |---|---|---|
-| `modal-rotulo` | Etiqueta | Marca, en negro con letras blancas |
+| `modal-rotulo` | Etiqueta | Marca, en negro con letras blancas. Va dentro de `.modal-title`, que es el `h1` de la página en `/stations/<id>` (en el resto, un `div`) |
+| `modal-title-town` | Texto | « · municipio» junto a la marca: solo en la ficha de la dirección, que pinta el servidor |
+| `modal-updated` | Texto | Fecha de los precios bajo la lista de carburantes: solo en la ficha de la dirección |
+| `modal-nearby` | Enlaces | Las cinco gasolineras más cercanas del municipio, de la más barata a la más cara, con distancia y precio, y enlaces al municipio y a la zona. Solo en la ficha de la dirección; tocar una abre su ficha sin recargar |
 | `modal-close` | Botón Cerrar | Retrocede en el historial (si se abrió con `pushState`) o cierra |
 | `modal-share` | Botón Compartir | Comparte el enlace de la ficha (solo si el dispositivo lo permite) |
 | `modal-favorite-toggle` | Botón corazón | Añade o quita de favoritas. Se oculta si la ficha es de una gasolinera de otro país (por ejemplo, abierta desde una ruta entre países) |
@@ -89,7 +92,7 @@ En cada tarjeta de gasolinera (`renderList`) hay un botón «Ver ficha» que abr
 | `modal-horario`, `modal-horario-week` | Texto y lista | Resumen del horario («24 horas», «abierta ahora»…) y, debajo, el horario escrito día por día en el idioma del país (`renderWeekHours`, `GPCountry.weeklyHours`): los días con el mismo horario se agrupan («Lunes a viernes», «Todos los días») y «cerrado» o «24 horas» según el caso. La lista se oculta si no hay horario o si es 24 h todos los días |
 | `modal-refuel` | Botón «Repostar aquí» | Cierra la ficha, cambia a la pestaña Coche y abre el asistente con esa gasolinera (evento `gp:refuel-here`) |
 
-Además muestra los precios de todos los carburantes con su tendencia (▲ ▼ =), horario, comparación con la zona (`loadZoneComparison`) y gráfico de 14 días (`loadHistoryChart`). La ficha se abre con `openStationModal(ideess, país)`; sin país usa el actual, y las peticiones de la ficha (`Api.station`, zona, histórico) llevan el país de la gasolinera.
+Además muestra los precios de todos los carburantes con su tendencia (▲ ▼ =), horario, comparación con la zona (`loadZoneComparison`) y gráfico de 14 días (`loadHistoryChart`). La ficha se abre con `openStationModal(ideess, país)`; sin país usa el actual, y las peticiones de la ficha (`Api.station`, zona, histórico) llevan el país de la gasolinera. En `/stations/<id>` (web, no en la app nativa) el servidor la manda ya rellena y abierta, para quien no ejecuta JavaScript; al arrancar, `adoptPrerenderedModal` reutiliza ese mismo diálogo y `openStationModal` lo rellena encima.
 
 ### Panel de favoritas (`favorites-panel`)
 

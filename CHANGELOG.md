@@ -10,6 +10,8 @@
 - Con otro país y la interfaz en español, los textos ya no mencionan «España».
 - El mapa agrupa mejor sus consultas, así que carga más rápido.
 - El mapa base es ahora propio, con el mismo estilo que los mapas sin conexión. Si no está disponible, se usa el de OpenStreetMap como antes.
+- En la web, la ficha de cada gasolinera llega ya escrita en la página (precios, horario, dirección y las gasolineras más cercanas del mismo municipio), para que los buscadores distingan unas fichas de otras. Se ve como antes, con el municipio junto a la marca, la fecha de los precios y, al final, esas gasolineras cercanas.
+- Los enlaces a fichas de Portugal y Francia (`/pt/stations/…`, `/fr/stations/…`) abren la ficha al entrar.
 
 ## 1.9.6
 

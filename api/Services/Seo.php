@@ -38,12 +38,10 @@ class Seo
         if ($lang === null) {
             $lang = self::lang();
         }
-        if (!isset(self::$dictionaries[$lang])) {
-            self::$dictionaries[$lang] = json_decode((string)file_get_contents(__DIR__ . '/../../config/i18n/' . $lang . '.json'), true);
-        }
+        $dictionary = self::dictionary($lang);
         $text = $key;
-        if (isset(self::$dictionaries[$lang][$key])) {
-            $text = self::$dictionaries[$lang][$key];
+        if (isset($dictionary[$key])) {
+            $text = $dictionary[$key];
         }
         $vars['fuente'] = \Core\Country::current()['source'];
         if (!isset($vars['pais'])) {
@@ -53,6 +51,27 @@ class Seo
             $text = str_replace('{' . $name . '}', (string)$value, $text);
         }
         return $text;
+    }
+
+    /**
+     * Un texto fijo de la app (escrito en español en el código) en el idioma de la página, con la misma tabla
+     * («texts») con la que lo traduce el navegador: lo que pinta el servidor coincide con lo que pinta la app.
+     */
+    public static function ui(string $source): string
+    {
+        $dictionary = self::dictionary(self::lang());
+        if (isset($dictionary['texts'][$source])) {
+            return $dictionary['texts'][$source];
+        }
+        return $source;
+    }
+
+    private static function dictionary(string $lang): array
+    {
+        if (!isset(self::$dictionaries[$lang])) {
+            self::$dictionaries[$lang] = json_decode((string)file_get_contents(__DIR__ . '/../../config/i18n/' . $lang . '.json'), true);
+        }
+        return self::$dictionaries[$lang];
     }
 
     public static function fuels(): array
@@ -212,6 +231,31 @@ class Seo
     public static function price(float $value): string
     {
         return number_format($value, 3, ',', '.');
+    }
+
+    /** El precio como lo escribe la app en la ficha (priceText en js/alerts-store.js): «1.459 €», «0.999 €/kg». */
+    public static function appPrice(float $value, string $slug): string
+    {
+        self::fuels();
+        $text = number_format($value, 3, '.', '') . ' €';
+        $unit = 'L';
+        if (isset(self::$fuelCatalog[$slug]['unit'])) {
+            $unit = self::$fuelCatalog[$slug]['unit'];
+        }
+        if ($unit === 'kg') {
+            $text .= '/kg';
+        }
+        if ($unit === 'm3') {
+            $text .= '/m³';
+        }
+        return $text;
+    }
+
+    /** Si el carburante está en config/fuels.json: la ficha solo pinta los que la app sabe nombrar. */
+    public static function knownFuel(string $slug): bool
+    {
+        self::fuels();
+        return isset(self::$fuelCatalog[$slug]);
     }
 
     /**
@@ -579,13 +623,7 @@ class Seo
      */
     public static function stationInsight(\PDO $pdo, array $station, array $prices): string
     {
-        $fuel = null;
-        foreach (self::profile()['headline'] as $key) {
-            if (isset($prices[$key])) {
-                $fuel = $key;
-                break;
-            }
-        }
+        $fuel = self::mainFuel($prices);
         if ($fuel === null) {
             return '';
         }
@@ -622,6 +660,132 @@ class Seo
             $sentences[] = self::t('seo.station.insight.' . $kind, $vars + array('n' => $count, 'k' => $cheaper));
         }
         return implode(' ', $sentences);
+    }
+
+    /**
+     * La ficha ya pintada en el HTML de /stations/<id>: los mismos textos que pone la app al abrirla (openStationModal en
+     * js/app.js, con $detail = Models\Station::find, lo mismo que devuelve la API) y lo propio de cada ficha: el municipio
+     * en el título, la fecha de los precios y otras gasolineras del municipio. Solo datos reales: lo que falta no sale.
+     * El estado de ahora («Abierto, cierra a las 22:00») tampoco, porque la página se guarda en la CDN.
+     */
+    public static function stationCard(\PDO $pdo, array $station, array $detail, array $prices, string $pricesDate): array
+    {
+        $symbols = ['up' => '▲', 'down' => '▼', 'same' => '='];
+        $fuels = [];
+        foreach ($detail['combustibles'] as $slug => $info) {
+            $label = (string)$slug;
+            if (self::knownFuel((string)$slug)) {
+                $label = self::fuelLabel((string)$slug);
+            }
+            $symbol = '';
+            if ($info['tendencia'] !== null && isset($symbols[$info['tendencia']])) {
+                $symbol = $symbols[$info['tendencia']];
+            }
+            $fuels[] = ['label' => $label, 'price' => self::appPrice((float)$info['precio'], (string)$slug) . ' ' . $symbol];
+        }
+
+        $place = $detail['municipio'] . ' (' . $detail['provincia'] . ')';
+        if ((string)$detail['localidad'] !== '') {
+            $place = $detail['localidad'] . ', ' . $place;
+        }
+
+        $raw = (string)$station['horario_raw'];
+        $hours = '';
+        if (OpeningHours::isAlwaysOpen($raw)) {
+            $hours = self::ui('Abierto 24 horas');
+        } elseif (trim($raw) !== '' && OpeningHours::describe($raw, new \DateTime())['estado'] === 'desconocido') {
+            $hours = $raw;
+        }
+
+        $town = self::display((string)$station['municipio']);
+        $province = self::display((string)$station['provincia']);
+        $fuel = self::mainFuel($prices);
+        if ($fuel === null) {
+            $fuel = self::profile()['headline'][0];
+        }
+        $others = [];
+        foreach (self::townmates($pdo, $station, $fuel) as $row) {
+            $others[] = [
+                'id' => (string)$row['ideess'],
+                'href' => self::stationPath((string)$row['ideess']),
+                'name' => (string)$row['rotulo'],
+                'address' => rtrim((string)$row['direccion'], ' ,') . ' · ' . number_format($row['km'], 1, '.', '') . ' km',
+                'price' => self::appPrice($row['precio'], $fuel),
+            ];
+        }
+        $links = [];
+        $provinceSlug = self::slug($province);
+        $townSlug = self::slug($town);
+        if ($others !== [] && $provinceSlug !== '' && $townSlug !== '') {
+            $links[] = ['href' => self::sectionUrl() . '/' . $provinceSlug . '/' . $townSlug, 'text' => self::t('seo.h2.all', ['m' => $town])];
+        }
+        if ($provinceSlug !== '') {
+            $links[] = ['href' => self::sectionUrl() . '/' . $provinceSlug, 'text' => self::t('seo.more', ['p' => $province])];
+        }
+        $updated = '';
+        if ($pricesDate !== '' && $fuels !== []) {
+            $updated = self::t('seo.headline.old', ['d' => self::date($pricesDate)]);
+        }
+
+        return [
+            'id' => (string)$station['ideess'],
+            'rotulo' => (string)$detail['rotulo'],
+            'town' => ' · ' . $town,
+            'address' => (string)$detail['direccion'],
+            'place' => $place,
+            'hours' => $hours,
+            'week' => OpeningHours::weekly($raw, self::lang()),
+            'fuels' => $fuels,
+            'updated' => $updated,
+            'directions' => 'https://www.google.com/maps/dir/?api=1&destination=' . $detail['lat'] . ',' . $detail['lon'],
+            'othersTitle' => self::t('seo.station.others', ['fuel' => self::fuelLabel($fuel), 'town' => $town]),
+            'others' => $others,
+            'links' => $links,
+        ];
+    }
+
+    /** El primer carburante de portada que vende la gasolinera: el de su frase y el de su lista de vecinas. */
+    public static function mainFuel(array $prices): ?string
+    {
+        foreach (self::profile()['headline'] as $key) {
+            if (isset($prices[$key])) {
+                return $key;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Las $limit gasolineras más cercanas del mismo municipio con precio de $fuel, de la más barata a la más cara, con su
+     * distancia en km. Son las vecinas de cada ficha: cada una enlaza con otras distintas, no todas con las mismas.
+     */
+    public static function townmates(\PDO $pdo, array $station, string $fuel, int $limit = 5): array
+    {
+        $lat = (float)$station['lat'];
+        $lon = (float)$station['lon'];
+        $squeeze = cos(deg2rad($lat)) ** 2;
+        $sql = 'SELECT s.ideess, s.rotulo, s.direccion, s.lat, s.lon, p.precio
+            FROM stations s JOIN current_prices p ON p.ideess = s.ideess
+            WHERE s.provincia = ? AND s.municipio = ? AND s.ideess != ? AND ' . self::freshClause() . ' AND p.carburante = ?
+            ORDER BY (s.lat - ?) * (s.lat - ?) + (s.lon - ?) * (s.lon - ?) * ?, s.ideess LIMIT ' . (int)$limit;
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$station['provincia'], $station['municipio'], $station['ideess'], $fuel, $lat, $lat, $lon, $lon, $squeeze]);
+        $rows = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $dLat = deg2rad((float)$row['lat'] - $lat);
+            $dLon = deg2rad((float)$row['lon'] - $lon);
+            $a = sin($dLat / 2) ** 2 + cos(deg2rad($lat)) * cos(deg2rad((float)$row['lat'])) * sin($dLon / 2) ** 2;
+            $row['km'] = 6371.0 * 2 * atan2(sqrt($a), sqrt(1 - $a));
+            $row['precio'] = (float)$row['precio'];
+            $rows[] = $row;
+        }
+        usort($rows, static function (array $x, array $y): int {
+            if ($x['precio'] === $y['precio']) {
+                return $x['km'] <=> $y['km'];
+            }
+            return $x['precio'] <=> $y['precio'];
+        });
+        return $rows;
     }
 
     public static function stationJsonLd(array $station, array $prices, string $updated, string $provinceName): array

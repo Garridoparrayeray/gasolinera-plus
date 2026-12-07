@@ -113,8 +113,10 @@ check('sin ubicacion: se puede buscar', await search('valladolid'));
 
 s.where = 'enlace-directo';
 const firstId = await ev("fetch('/api/stations/search?q=bilbao&limit=1').then(r=>r.json()).then(d=>d.stations[0].ideess)");
+check('enlace directo: la ficha llega pintada en el HTML', await ev(`fetch('/stations/${firstId}').then(r=>r.text()).then(t=>t.includes('data-prerender') && (t.match(/<h1[\\s>]/g) || []).length === 1)`));
 await go(`/stations/${firstId}`, 1500);
-check('enlace directo abre la ficha', await waitFor("document.getElementById('station-modal').open && document.querySelectorAll('#modal-fuels li').length > 0", 8000));
+check('enlace directo abre la ficha', await waitFor("document.getElementById('station-modal').matches(':modal') && !document.getElementById('station-modal').hasAttribute('data-prerender') && document.querySelectorAll('#modal-fuels li').length > 0", 8000));
+check('enlace directo: un solo h1, el de la ficha', (await ev("[...document.querySelectorAll('h1')].map((h) => h.closest('#station-modal') !== null).join()")) === 'true');
 
 s.where = 'offline';
 await ev('navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister())))');

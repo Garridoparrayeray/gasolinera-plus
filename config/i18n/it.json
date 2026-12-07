@@ -857,5 +857,6 @@
  "seo.reports.live": "Rapporto di questo mese (si aggiorna ogni giorno)",
  "seo.home": "Torna alla home",
  "seo.archive.change": "Variazione (cent.)",
- "seo.brand": "Gasolinera+ è un prodotto di {plusa}, creato da {autor}."
+ "seo.brand": "Gasolinera+ è un prodotto di {plusa}, creato da {autor}.",
+ "seo.station.others": "{fuel} in altri distributori vicini a {town}"
 }
