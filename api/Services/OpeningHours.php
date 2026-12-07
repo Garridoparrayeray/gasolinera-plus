@@ -6,6 +6,14 @@ class OpeningHours
 {
     private const DAY_CODES = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
     private const DAY_NAMES = [1 => 'el lunes', 2 => 'el martes', 3 => 'el miércoles', 4 => 'el jueves', 5 => 'el viernes', 6 => 'el sábado', 7 => 'el domingo'];
+    // Las mismas palabras que HOURS_TEXT en js/country.js: la ficha que pinta el servidor y la que pinta la app dicen lo mismo.
+    private const WEEK_WORDS = [
+        'es' => ['to' => ' a ', 'and' => ' y ', 'h24' => '24 horas', 'closed' => 'cerrado', 'every' => 'Todos los días', 'days' => ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']],
+        'pt' => ['to' => ' a ', 'and' => ' e ', 'h24' => '24 horas', 'closed' => 'fechado', 'every' => 'Todos os dias', 'days' => ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo']],
+        'fr' => ['to' => ' au ', 'and' => ' et ', 'h24' => '24 h/24', 'closed' => 'fermé', 'every' => 'Tous les jours', 'days' => ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']],
+        'it' => ['to' => ' alle ', 'and' => ' e ', 'h24' => 'h24', 'closed' => 'chiuso', 'every' => 'Tutti i giorni', 'days' => ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica']],
+        'eu' => ['to' => '–', 'and' => ' eta ', 'h24' => '24 orduz', 'closed' => 'itxita', 'every' => 'Egunero', 'days' => ['astelehena', 'asteartea', 'asteazkena', 'osteguna', 'ostirala', 'larunbata', 'igandea']],
+    ];
 
     public static function isAlwaysOpen(string $horarioRaw): bool
     {
@@ -104,6 +112,98 @@ class OpeningHours
             ];
         }
         return $specification;
+    }
+
+    /**
+     * El horario de la semana por líneas, agrupando los días seguidos con el mismo horario: lo mismo que
+     * GPCountry.weeklyHours en el navegador. Vacío si no se entiende o si abre las 24 horas todos los días.
+     */
+    public static function weekly(string $horarioRaw, string $lang): array
+    {
+        $perDay = self::spansPerDay($horarioRaw);
+        if ($perDay === null || $perDay === array_fill(0, 7, null) || $perDay === array_fill(0, 7, ['24H'])) {
+            return [];
+        }
+        $words = self::WEEK_WORDS['es'];
+        if (isset(self::WEEK_WORDS[$lang])) {
+            $words = self::WEEK_WORDS[$lang];
+        }
+        $lines = [];
+        $day = 0;
+        while ($day < 7) {
+            $last = $day;
+            while ($last + 1 < 7 && $perDay[$last + 1] === $perDay[$day]) {
+                $last++;
+            }
+            $first = mb_strtoupper(mb_substr($words['days'][$day], 0, 1)) . mb_substr($words['days'][$day], 1);
+            $label = $first;
+            if ($day === 0 && $last === 6) {
+                $label = $words['every'];
+            } elseif ($last === $day + 1) {
+                $label = $first . $words['and'] . $words['days'][$last];
+            } elseif ($last > $day + 1) {
+                $label = $first . $words['to'] . $words['days'][$last];
+            }
+            $value = $words['closed'];
+            if ($perDay[$day] !== null) {
+                $spans = [];
+                foreach ($perDay[$day] as $span) {
+                    if ($span === '24H') {
+                        $span = $words['h24'];
+                    }
+                    $spans[] = $span;
+                }
+                $value = implode($words['and'], $spans);
+            }
+            $lines[] = ['label' => $label, 'value' => $value];
+            $day = $last + 1;
+        }
+        return $lines;
+    }
+
+    /** Las franjas de cada día de lunes a domingo («07:00–21:00» o «24H»; null si cierra), o null si no se entiende. */
+    private static function spansPerDay(string $horarioRaw): ?array
+    {
+        $normalized = self::normalize($horarioRaw);
+        if ($normalized === '') {
+            return null;
+        }
+        $perDay = array_fill(0, 7, null);
+        foreach (explode(';', $normalized) as $block) {
+            $block = trim($block);
+            if ($block === '') {
+                continue;
+            }
+            if (!preg_match('/^([LMXJVSD])(?:-([LMXJVSD]))?\s*:\s*(.+)$/u', $block, $blockMatch)) {
+                return null;
+            }
+            $spans = [];
+            foreach (preg_split('/\s+Y\s+/u', $blockMatch[3]) as $span) {
+                $span = trim($span);
+                if ($span === '24H' || $span === '24 H') {
+                    $spans[] = '24H';
+                    continue;
+                }
+                if (!preg_match('/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/', $span, $timeMatch)) {
+                    return null;
+                }
+                $spans[] = sprintf('%02d:%s–%02d:%s', (int)$timeMatch[1], $timeMatch[2], (int)$timeMatch[3], $timeMatch[4]);
+            }
+            $from = array_search($blockMatch[1], self::DAY_CODES, true);
+            $to = $from;
+            if ($blockMatch[2] !== '') {
+                $to = array_search($blockMatch[2], self::DAY_CODES, true);
+            }
+            $day = $from;
+            for ($step = 0; $step < 7; $step++) {
+                $perDay[$day] = $spans;
+                if ($day === $to) {
+                    break;
+                }
+                $day = ($day + 1) % 7;
+            }
+        }
+        return $perDay;
     }
 
     private static function normalize(string $raw): string

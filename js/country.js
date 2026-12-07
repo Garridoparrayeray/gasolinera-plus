@@ -31,7 +31,10 @@ const GPCountry = (() => {
 
     let code = 'es';
     let requestedCountry = params.get('pais');
-    const pathMatch = new RegExp('^/(' + Object.keys(countries).filter((key) => key !== 'es').join('|') + ')(/|$)').exec(window.location.pathname);
+    // Los países con prefijo en la dirección (/fr, /pt, /it): todos menos España, como Core\Country::prefix.
+    const PREFIXED = Object.keys(countries).filter((key) => key !== 'es');
+    const pathMatch = new RegExp('^/(' + PREFIXED.join('|') + ')(/|$)').exec(window.location.pathname);
+    const stationPathPattern = new RegExp('^(/(' + PREFIXED.join('|') + '))?/stations/');
     if (!requestedCountry && pathMatch) {
         requestedCountry = pathMatch[1];
     }
@@ -317,6 +320,31 @@ const GPCountry = (() => {
         return 'L';
     }
 
+    function pathPrefix(other) {
+        let target = code;
+        if (other) {
+            target = other;
+        }
+        if (target === 'es') {
+            return '';
+        }
+        return '/' + target;
+    }
+
+    // La portada de un país y la dirección de una ficha con el prefijo de su país, como Seo::stationPath: sin él, un
+    // enlace a /stations/<id> de Francia abriría la gasolinera española con ese número.
+    function homePath(other) {
+        return pathPrefix(other) + '/';
+    }
+
+    function stationPath(ideess, other) {
+        return pathPrefix(other) + '/stations/' + encodeURIComponent(ideess);
+    }
+
+    function isStationPath(pathname) {
+        return stationPathPattern.test(pathname);
+    }
+
     function countryName(other) {
         return countries[other].name[lang];
     }
@@ -460,6 +488,7 @@ const GPCountry = (() => {
         pt: { to: ' a ', and: ' e ', h24: '24 horas', closed: 'fechado', every: 'Todos os dias', days: ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo'] },
         fr: { to: ' au ', and: ' et ', h24: '24 h/24', closed: 'fermé', every: 'Tous les jours', days: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'] },
         it: { to: ' alle ', and: ' e ', h24: 'h24', closed: 'chiuso', every: 'Tutti i giorni', days: ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'] },
+        eu: { to: '–', and: ' eta ', h24: '24 orduz', closed: 'itxita', every: 'Egunero', days: ['astelehena', 'asteartea', 'asteazkena', 'osteguna', 'ostirala', 'larunbata', 'igandea'] },
     };
 
     function pad(value) {
@@ -674,6 +703,9 @@ const GPCountry = (() => {
         countryName,
         label,
         apiQuery,
+        homePath,
+        stationPath,
+        isStationPath,
         liteUrl,
         liteUrlFor,
         storageKey,

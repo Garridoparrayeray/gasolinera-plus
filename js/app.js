@@ -96,12 +96,15 @@
         stationModal: document.getElementById('station-modal'),
         modalClose: document.getElementById('modal-close'),
         modalRotulo: document.getElementById('modal-rotulo'),
+        modalTitleTown: document.getElementById('modal-title-town'),
         modalDireccion: document.getElementById('modal-direccion'),
         modalMunicipio: document.getElementById('modal-municipio'),
         modalInsight: document.getElementById('modal-insight'),
         modalHorario: document.getElementById('modal-horario'),
         modalHorarioWeek: document.getElementById('modal-horario-week'),
         modalFuels: document.getElementById('modal-fuels'),
+        modalUpdated: document.getElementById('modal-updated'),
+        modalNearby: document.getElementById('modal-nearby'),
         modalZoneComparison: document.getElementById('modal-zone-comparison'),
         modalChart: document.getElementById('modal-chart'),
         modalDirections: document.getElementById('modal-directions'),
@@ -2141,6 +2144,7 @@
         if (country) {
             state.modalCountry = country;
         }
+        const wasOpen = el.stationModal.open;
         let station;
         try {
             station = await GPSectionLoading.track('modal', Api.station(ideess, state.modalCountry));
@@ -2157,8 +2161,11 @@
             localidadPrefix = station.localidad + ', ';
         }
         el.modalMunicipio.textContent = `${localidadPrefix}${station.municipio} (${station.provincia})`;
-        // La frase de la ficha la pinta el servidor solo para la gasolinera de la dirección; con otra del listado, fuera.
-        el.modalInsight.hidden = el.modalInsight.textContent === '' || el.modalInsight.dataset.ideess !== String(ideess);
+        // Lo que pinta el servidor solo para la gasolinera de la dirección (el municipio del título, la frase, la fecha de
+        // los precios y los enlaces a otras del municipio); con otra del listado, o de otro país con el mismo id, fuera.
+        for (const own of [el.modalTitleTown, el.modalInsight, el.modalUpdated, el.modalNearby]) {
+            own.hidden = own.textContent.trim() === '' || own.dataset.ideess !== String(ideess) || state.modalCountry !== el.stationModal.dataset.country;
+        }
         el.modalHorario.textContent = station.horario.texto;
         renderWeekHours(station.horario.raw);
 
@@ -2225,6 +2232,10 @@
             Promise.resolve(loadHistoryChart(ideess, defaultFuel)).catch(() => {}),
         ]));
         state.modalLoadingId = '';
+        // Ya estaba abierta (la que llega pintada del servidor, o otra) y se ha cerrado mientras cargaba: no se reabre.
+        if (wasOpen && !el.stationModal.open) {
+            return;
+        }
 
         if (isDesktop()) {
             if (state.currentView !== 'list') {
@@ -2239,10 +2250,11 @@
         }
         state.modalStation = station;
 
+        const stationUrl = GPCountry.stationPath(ideess, state.modalCountry);
         if (isDesktop() && history.state && history.state.modal) {
-            history.replaceState({ modal: ideess }, '', '/stations/' + ideess);
-        } else if (!window.location.pathname.startsWith('/stations/' + ideess)) {
-            history.pushState({ modal: ideess }, '', '/stations/' + ideess);
+            history.replaceState({ modal: ideess }, '', stationUrl);
+        } else if (window.location.pathname.replace(/\/$/, '') !== stationUrl) {
+            history.pushState({ modal: ideess }, '', stationUrl);
         } else if (!history.state || !history.state.modal) {
             history.replaceState({ modal: ideess }, '', window.location.href);
         }
@@ -2924,8 +2936,12 @@
     });
 
     el.stationModal.addEventListener('close', () => {
-        if (window.location.pathname.startsWith('/stations/')) {
-            history.replaceState(null, '', '/');
+        // Un cierre seguido de reapertura en el mismo instante (al moverla de sitio) no cuenta: sigue abierta.
+        if (el.stationModal.open) {
+            return;
+        }
+        if (GPCountry.isStationPath(window.location.pathname)) {
+            history.replaceState(null, '', GPCountry.homePath());
         }
     });
 
@@ -3028,8 +3044,43 @@
     loadNationalHeadline();
     applyOpenRequest(window.GP_PENDING_OPEN);
 
-    const pathMatch = window.location.pathname.match(new RegExp('^/(' + Object.keys(window.GP_COUNTRIES).join('|') + '/)*stations/([^/]+)'));
+    // En /stations/<id> la ficha llega ya pintada y abierta en el HTML (para quien no ejecuta JS). Se reutiliza el mismo
+    // diálogo: se abre como la abre la app (modal en el móvil, en el panel del mapa en escritorio) y openStationModal
+    // la rellena encima con la API. Si la app va con otro país guardado, se cierra y queda como siempre.
+    function adoptPrerenderedModal() {
+        if (!el.stationModal.hasAttribute('data-prerender')) {
+            return;
+        }
+        el.stationModal.removeAttribute('data-prerender');
+        el.stationModal.removeAttribute('open');
+        if (el.stationModal.dataset.country !== GPCountry.code) {
+            return;
+        }
+        if (isDesktop()) {
+            if (state.currentView !== 'list') {
+                switchView('list');
+            }
+            placeStationModal();
+            el.stationModal.show();
+        } else {
+            el.stationModal.showModal();
+        }
+    }
+
+    // Los enlaces a otras gasolineras del municipio abren su ficha en la app, sin recargar la página.
+    el.modalNearby.addEventListener('click', (event) => {
+        const link = event.target.closest('a[data-station]');
+        if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+            return;
+        }
+        event.preventDefault();
+        openStationModal(link.dataset.station);
+    });
+
+    // El prefijo de país va entero en el grupo: /fr/stations/<id> y /pt/stations/<id> también abren su ficha.
+    const pathMatch = window.location.pathname.match(new RegExp('^/(?:(?:' + Object.keys(window.GP_COUNTRIES).join('|') + ')/)*stations/([^/]+)'));
+    adoptPrerenderedModal();
     if (pathMatch) {
-        openStationModal(decodeURIComponent(pathMatch[2]));
+        openStationModal(decodeURIComponent(pathMatch[1]));
     }
 })();

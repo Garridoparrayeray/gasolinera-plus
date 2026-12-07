@@ -54,6 +54,26 @@ expectSame('especificacion 24h cierra', '23:59', OpeningHours::specification('L-
 expectSame('especificacion ilegible', [], OpeningHours::specification('SEGÚN TEMPORADA'));
 expectSame('especificacion vacio', [], OpeningHours::specification(''));
 
+// La semana por líneas que pinta el servidor en la ficha: lo mismo que GPCountry.weeklyHours en el navegador.
+expectSame('semana por bloques', [
+    ['label' => 'Lunes a viernes', 'value' => '07:00–21:00'],
+    ['label' => 'Sábado', 'value' => '08:00–14:00 y 16:00–20:00'],
+    ['label' => 'Domingo', 'value' => 'cerrado'],
+], OpeningHours::weekly('L-V: 07:00-21:00; S: 08:00-14:00 Y 16:00-20:00', 'es'));
+expectSame('semana todos los dias', [['label' => 'Todos los días', 'value' => '06:00–22:00']], OpeningHours::weekly('L-D: 06:00-22:00', 'es'));
+expectSame('semana 24h todos los dias sin lineas', [], OpeningHours::weekly('L-D: 24H', 'es'));
+expectSame('semana 24h un dia y hora sin cero', [
+    ['label' => 'Lundi au samedi', 'value' => '07:00–22:00'],
+    ['label' => 'Dimanche', 'value' => '24 h/24'],
+], OpeningHours::weekly('L-S: 7:00-22:00; D: 24 H', 'fr'));
+expectSame('semana fin de semana', [
+    ['label' => 'Lunedì alle venerdì', 'value' => 'chiuso'],
+    ['label' => 'Sabato e domenica', 'value' => '09:00–14:00'],
+], OpeningHours::weekly('S-D: 09:00-14:00', 'it'));
+expectSame('semana en euskera', [['label' => 'Astelehena–ostirala', 'value' => '07:00–21:00'], ['label' => 'Larunbata eta igandea', 'value' => 'itxita']], OpeningHours::weekly('L-V: 07:00-21:00', 'eu'));
+expectSame('semana ilegible', [], OpeningHours::weekly('SEGÚN TEMPORADA', 'es'));
+expectSame('semana vacia', [], OpeningHours::weekly('', 'pt'));
+
 if ($failures > 0) {
     echo "horarios: $failures fallos\n";
     exit(1);

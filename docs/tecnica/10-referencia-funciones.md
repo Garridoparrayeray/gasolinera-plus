@@ -121,7 +121,8 @@ Los módulos JavaScript son funciones autoejecutadas: las funciones que se lista
 | `placeStationsStatus` | — | Coloca la línea de estado de la lista: en escritorio al principio de la vista de lista y en móvil en su sitio original. |
 | `placeStationModal` | — | Coloca el diálogo de la ficha: en escritorio dentro de la vista de mapa (junto al mapa) y en móvil en el `body`; si estaba abierto lo cierra al moverlo. |
 | `renderWeekHours` | `raw` | Escribe en `modal-horario-week` el horario día por día (`GPCountry.weeklyHours`); lo oculta si no hay horario o es 24 h todos los días. |
-| `openStationModal` | `ideess, country` | Abre la ficha (de la gasolinera de `country`, o del país abierto si no se indica): pide la gasolinera, rellena datos, precios, horario por días y botones (sin el botón de favorita si es de otro país), espera al gráfico y a la comparación con la zona (con «Cargando…») y entonces muestra el diálogo. Ignora pulsaciones repetidas. |
+| `openStationModal` | `ideess, country` | Abre la ficha (de la gasolinera de `country`, o del país abierto si no se indica): pide la gasolinera, rellena datos, precios, horario por días y botones (sin el botón de favorita si es de otro país), espera al gráfico y a la comparación con la zona (con «Cargando…») y entonces muestra el diálogo. Ignora pulsaciones repetidas. Oculta lo que el servidor pinta solo para la ficha de la dirección (municipio del título, frase, fecha de los precios y vecinas) si es otra gasolinera u otro país. Si la ficha ya estaba abierta y se cierra mientras carga, no la reabre. |
+| `adoptPrerenderedModal` | — | Al arrancar en `/stations/<id>`: la ficha llega pintada y abierta en el HTML (`data-prerender`); le quita el `open` del servidor y la abre como la app (modal en móvil, en el panel del mapa en escritorio) para que `openStationModal` la rellene encima. Si la app va con otro país guardado, la deja cerrada. |
 | `loadZoneComparison` | `ideess, fuel` | Escribe la comparación con la media de la zona (municipio) en la ficha, pidiéndola al país de la gasolinera abierta. |
 | `loadHistoryChart` | `ideess, fuel` | Dibuja el gráfico de precios de los últimos 14 días en la ficha, pidiéndolo al país de la gasolinera abierta. |
 | `openComparePanel` | — | Pinta y abre el comparador. |
@@ -167,6 +168,9 @@ Módulo `GPCountry`: decide el país y el idioma de la sesión al cargarse, trad
 | `countryName` | `other` | Nombre de un país en el idioma de la app. |
 | `label` | `name` | Etiqueta propia del país (`labels` de `countries.json`) en el idioma de la app. |
 | `apiQuery` | `path, other` | Añade `pais=` a una ruta de la API para el país abierto (o `other`); para España no añade nada. |
+| `homePath` | `other` | La portada del país abierto (o `other`): `/` para España y `/fr/`, `/pt/` o `/it/` para los demás, como `Core\Country::prefix`. |
+| `stationPath` | `ideess, other` | La dirección de una ficha con el prefijo de su país (`/fr/stations/<id>`), como `Seo::stationPath`. La usan `openStationModal` al escribir la dirección y, con ella, el botón de compartir. |
+| `isStationPath` | `pathname` | Si una ruta es una ficha de cualquier país (`/stations/…` o `/fr/stations/…`); la usan el cierre de la ficha y los enlaces que abre la app nativa. |
 | `liteUrl` | — | Ruta del fichero ligero de gasolineras del país abierto. |
 | `liteUrlFor` | `other` | Ruta del fichero ligero de otro país. |
 | `storageKey` | `base` | Clave de `localStorage` del país abierto: igual en España y con sufijo `_pt` o `_fr` en los demás. |
@@ -978,6 +982,8 @@ Al recibir un mensaje `route`, el trabajador calcula la ruta y responde con el r
 | `isOpenAt` | `string $horarioRaw, \DateTime $when` | Indica si está abierta en un instante (`null` si el horario no se entiende). |
 | `specification` | `string $horarioRaw` | Horario como lista `OpeningHoursSpecification` de schema.org (una entrada por franja y días; 24 h todos los días si abre siempre; vacío si no se entiende), para los datos estructurados de la ficha. |
 | `describe` | `string $horarioRaw, \DateTime $when` | Estado (`abierto`, `cerrado`, `desconocido`) y texto legible. |
+| `weekly` | `string $horarioRaw, string $lang` | Horario día por día en líneas `label`/`value`, igual que `GPCountry.weeklyHours` (mismas palabras que `HOURS_TEXT`); lo usa la ficha que pinta el servidor. Vacío si no se entiende o si es 24 h todos los días. |
+| `spansPerDay` | `string $horarioRaw` | Franjas de cada día de lunes a domingo (`07:00–21:00`, `24H` o `null` si cierra), o `null` si no se entiende. |
 | `normalize` | `string $raw` | Normaliza el texto del horario. |
 | `parseRanges` | `string $normalized` | Interpreta días y franjas horarias. |
 | `dayRange` | `string $fromCode, string $toCode` | Expande un rango de días. |
@@ -1000,6 +1006,7 @@ Textos, URLs y datos estructurados de las páginas que ve un buscador. Ver [13](
 | `profile` | `?string $code = null` | Perfil SEO de un país (sección de la URL, idioma, `locale`, `iso`, carburantes de las tablas y `headline` de `countries.json`); el del país de la petición si no se indica. |
 | `lang` | — | Idioma del país de la petición. |
 | `t` | `string $key, array $vars = [], ?string $lang = null` | Texto de `config/i18n/<idioma>.json` por clave, con `{variables}` y `{fuente}`/`{pais}` ya sustituidos. |
+| `ui` | `string $source` | Un texto fijo de la app (en español en el código) en el idioma del país, con la tabla `texts` con la que lo traduce el navegador. |
 | `fuels` | — | Carburantes de las tablas del país (`slug` → nombre en su idioma). |
 | `fuelLabel` | `string $slug` | Nombre de un carburante en el idioma del país. |
 | `base` | — | `siteUrl()` más el prefijo del país. |
@@ -1014,6 +1021,8 @@ Textos, URLs y datos estructurados de las páginas que ve un buscador. Ver [13](
 | `display` | `string $name` | Nombre legible (`Coruña (A)` pasa a `A Coruña`; lo que viene en mayúsculas pasa a tipo título). |
 | `titleCase` | `string $text` | Pasa a tipo título. |
 | `price` | `float $value` | Precio con tres decimales y coma. |
+| `appPrice` | `float $value, string $slug` | Precio como lo escribe la ficha de la app (`priceText`): punto decimal y `€`, `€/kg` o `€/m³` según el carburante. |
+| `knownFuel` | `string $slug` | Si el carburante está en `config/fuels.json`. |
 | `jsonLd` | `array $data` | Bloque `<script type="application/ld+json">` con los datos. |
 | `provinces` | `\PDO $pdo` | Zonas (provincias, distritos o departamentos) con `slug`, nombre y número de gasolineras; descarta las que dan un `slug` vacío. |
 | `municipalities` | `\PDO $pdo, string $province` | Municipios de una zona; agrupa los que dan el mismo `slug`. |
@@ -1023,6 +1032,10 @@ Textos, URLs y datos estructurados de las páginas que ve un buscador. Ver [13](
 | `fuelPlaceholders` | — | Marcadores `?` para los carburantes del perfil. |
 | `averages` | `\PDO $pdo, string $whereSql, array $params` | Media, mínimo, máximo y número de gasolineras por carburante para un filtro. |
 | `cheapest` | `\PDO $pdo, string $whereSql, array $params, string $fuel, int $limit` | Las gasolineras más baratas de un filtro para un carburante. |
+| `stationInsight` | `\PDO $pdo, array $station, array $prices` | Frase propia de la ficha: precio de hoy frente a la media de la zona y puesto entre las gasolineras del municipio. |
+| `stationCard` | `\PDO $pdo, array $station, array $detail, array $prices, string $pricesDate` | Contenido de la ficha que `api/shell.php` pinta abierta en `/stations/<id>`: los textos que pone `openStationModal` (con `$detail` de `Station::find`), el municipio del título, la fecha de los precios, el horario por días (`OpeningHours::weekly`) y las vecinas con enlaces al municipio y a la zona. No incluye el estado de ahora (la página se guarda en la CDN) ni lo que falta. |
+| `mainFuel` | `array $prices` | Primer carburante de cabecera que vende la gasolinera (el de la frase y el de las vecinas). |
+| `townmates` | `\PDO $pdo, array $station, string $fuel, int $limit = 5` | Las gasolineras vigentes más cercanas del mismo municipio con precio de `$fuel`, de la más barata a la más cara, con la distancia en km. |
 | `stationJsonLd` | `array $station, array $prices, string $updated, string $provinceName` | Datos estructurados `GasStation` de una ficha: dirección, coordenadas, horario (`openingHoursSpecification`) y ofertas por carburante. |
 | `breadcrumb` | `array $items` | Datos estructurados `BreadcrumbList`. |
 

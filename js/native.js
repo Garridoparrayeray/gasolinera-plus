@@ -299,7 +299,7 @@ const GPNative = (() => {
         } catch (error) {
             return;
         }
-        if (target.pathname.startsWith('/stations/')) {
+        if (GPCountry.isStationPath(target.pathname)) {
             window.location.href = target.pathname;
             return;
         }
