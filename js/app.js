@@ -2250,10 +2250,11 @@
         }
         state.modalStation = station;
 
+        const stationUrl = GPCountry.stationPath(ideess, state.modalCountry);
         if (isDesktop() && history.state && history.state.modal) {
-            history.replaceState({ modal: ideess }, '', '/stations/' + ideess);
-        } else if (!window.location.pathname.startsWith('/stations/' + ideess)) {
-            history.pushState({ modal: ideess }, '', '/stations/' + ideess);
+            history.replaceState({ modal: ideess }, '', stationUrl);
+        } else if (window.location.pathname.replace(/\/$/, '') !== stationUrl) {
+            history.pushState({ modal: ideess }, '', stationUrl);
         } else if (!history.state || !history.state.modal) {
             history.replaceState({ modal: ideess }, '', window.location.href);
         }
@@ -2939,8 +2940,8 @@
         if (el.stationModal.open) {
             return;
         }
-        if (window.location.pathname.startsWith('/stations/')) {
-            history.replaceState(null, '', '/');
+        if (GPCountry.isStationPath(window.location.pathname)) {
+            history.replaceState(null, '', GPCountry.homePath());
         }
     });
 

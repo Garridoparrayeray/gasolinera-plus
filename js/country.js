@@ -31,7 +31,10 @@ const GPCountry = (() => {
 
     let code = 'es';
     let requestedCountry = params.get('pais');
-    const pathMatch = new RegExp('^/(' + Object.keys(countries).filter((key) => key !== 'es').join('|') + ')(/|$)').exec(window.location.pathname);
+    // Los países con prefijo en la dirección (/fr, /pt, /it): todos menos España, como Core\Country::prefix.
+    const PREFIXED = Object.keys(countries).filter((key) => key !== 'es');
+    const pathMatch = new RegExp('^/(' + PREFIXED.join('|') + ')(/|$)').exec(window.location.pathname);
+    const stationPathPattern = new RegExp('^(/(' + PREFIXED.join('|') + '))?/stations/');
     if (!requestedCountry && pathMatch) {
         requestedCountry = pathMatch[1];
     }
@@ -315,6 +318,31 @@ const GPCountry = (() => {
             return fuel.unit;
         }
         return 'L';
+    }
+
+    function pathPrefix(other) {
+        let target = code;
+        if (other) {
+            target = other;
+        }
+        if (target === 'es') {
+            return '';
+        }
+        return '/' + target;
+    }
+
+    // La portada de un país y la dirección de una ficha con el prefijo de su país, como Seo::stationPath: sin él, un
+    // enlace a /stations/<id> de Francia abriría la gasolinera española con ese número.
+    function homePath(other) {
+        return pathPrefix(other) + '/';
+    }
+
+    function stationPath(ideess, other) {
+        return pathPrefix(other) + '/stations/' + encodeURIComponent(ideess);
+    }
+
+    function isStationPath(pathname) {
+        return stationPathPattern.test(pathname);
     }
 
     function countryName(other) {
@@ -675,6 +703,9 @@ const GPCountry = (() => {
         countryName,
         label,
         apiQuery,
+        homePath,
+        stationPath,
+        isStationPath,
         liteUrl,
         liteUrlFor,
         storageKey,
