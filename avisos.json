@@ -1,5 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-05T11:20:39.000Z",
- "notices": []
+ "updatedAt": "2026-12-07T21:18:49.092Z",
+ "notices": [
+  {
+   "id": "prueba-escritura",
+   "level": "info",
+   "text": {
+    "es": "Prueba interna"
+   },
+   "countries": [
+    "xx"
+   ],
+   "until": "2026-12-07T22:18:49.092Z"
+  }
+ ]
 }
