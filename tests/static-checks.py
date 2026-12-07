@@ -140,6 +140,13 @@ for unit in own_files('tests/*.test.mjs'):
     if result.returncode != 0:
         failures.append('test unitario ' + os.path.basename(unit))
 
+import json
+languages = json.loads(read('config/languages.json'))
+expected_i18n = 'window.GP_I18N=' + json.dumps({code: json.loads(read('config/i18n/' + code + '.json')) for code in languages}, ensure_ascii=False, separators=(',', ':')) + ';\n'
+if read('js/i18n-data.js') != expected_i18n:
+    failures.append('js/i18n-data.js no coincide con config/i18n/*.json: ejecuta python3 tools/i18n/build.py')
+print('diccionarios en js/i18n-data.js al día:', read('js/i18n-data.js') == expected_i18n)
+
 if failures:
     print('RESULTADO estatico: FALLA -> ' + '; '.join(sorted(set(failures))))
     sys.exit(1)

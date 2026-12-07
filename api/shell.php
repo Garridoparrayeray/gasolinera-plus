@@ -247,16 +247,11 @@ function headlineDelta(array $headline, string $fuel): string
 $gpJsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP;
 $gpConfigDir = __DIR__ . '/../config/';
 $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.json'), true);
-$gpI18n = array();
-foreach (array_keys($gpLanguages) as $gpLang) {
-    $gpI18n[$gpLang] = json_decode((string)file_get_contents($gpConfigDir . 'i18n/' . $gpLang . '.json'), true);
-}
 ?>
     <script>
         window.GP_COUNTRIES = <?= json_encode(json_decode((string)file_get_contents($gpConfigDir . 'countries.json'), true), $gpJsonFlags) ?>;
         window.GP_FUELS = <?= json_encode(json_decode((string)file_get_contents($gpConfigDir . 'fuels.json'), true), $gpJsonFlags) ?>;
         window.GP_LANGUAGES = <?= json_encode($gpLanguages, $gpJsonFlags) ?>;
-        window.GP_I18N = <?= json_encode($gpI18n, $gpJsonFlags) ?>;
     </script>
 <?php if (!$isNative): ?>
     <script>
@@ -1366,6 +1361,7 @@ foreach (array_keys($gpLanguages) as $gpLang) {
 <?php if ($isNative): ?>
     <script defer src="/vendor/protomaps-leaflet/protomaps-leaflet.js"></script>
 <?php endif; ?>
+    <script defer src="/js/i18n-data.js"></script>
     <script defer src="/js/country.js"></script>
     <script defer src="/js/native.js"></script>
     <script defer src="/js/splash.js"></script>
