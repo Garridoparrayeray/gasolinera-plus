@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.10.1
+
+### Cambios
+- Con otro país y la interfaz en otro idioma (por ejemplo Francia en español), la tarjeta de precios de la portada ya sale en el idioma elegido y no en el del país.
+- Las páginas cargan más rápido: los diccionarios de idioma ya no van dentro del HTML de cada página.
+- La política de privacidad dice ahora que los viajes en segundo plano son de la app de Android.
+- Incluye el mapa base propio y las direcciones de fichas por país de la versión anterior de la web.
+
 ## 1.10.0
 
 ### Cambios
