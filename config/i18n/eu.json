@@ -857,5 +857,6 @@
   "Cerrado, abre {0} a las {1}": "Itxita · irekitzeko ordua: {0}, {1}",
   "({0} €) entre {1} y {2} · {3} días con dato.": "({0} €) {1} eta {2} artean · {3} eguneko datuak.",
   "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) {1} eta {2} artean · {3} hilabeteko datuak."
- }
+ },
+ "seo.station.others": "{town}: {fuel} inguruko beste gasolindegietan"
 }

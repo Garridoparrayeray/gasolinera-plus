@@ -199,6 +199,7 @@ check(code == 200 and '"@type":"GasStation"' in body and 'rel="canonical" href="
 code, headers, body = fetch('/stations/155')
 insight = body.split('id="modal-insight"', 1)[-1].split('</p>', 1)[0]
 check('media de' in insight and ' hidden' not in insight.split('>', 1)[0], 'ficha de gasolinera: sin la frase propia con la media de la provincia')
+check(body.count('<h1') == 1 and '<h1 class="modal-title">' in body and 'data-prerender="155"' in body and '<li><span>' in body.split('id="modal-fuels"', 1)[-1][:80] and 'href="/gasolineras/bizkaia"' in body, 'ficha de gasolinera: sin la ficha pintada en el HTML (un solo h1, precios y enlace a la provincia)')
 code, headers, body = fetch('/stations/zzzz-no-existe-999')
 check(code == 404 and 'noindex' in body, 'ficha inexistente: deberia dar 404 con noindex, no 200')
 code, headers, body = fetch('/')

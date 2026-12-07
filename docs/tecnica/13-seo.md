@@ -9,7 +9,7 @@ Resumen: la aplicación es una página de una sola pantalla que se pinta con Jav
 | URL (España) | Equivalente en Portugal y Francia | Generador | Qué es |
 |---|---|---|---|
 | `/` | `/pt`, `/fr` | `api/shell.php` | Portada: la aplicación completa con cabecera SEO y JSON-LD de `WebSite` y `WebApplication` |
-| `/stations/{ideess}` | `/pt/stations/{id}`, `/fr/stations/{id}` | `api/shell.php` | Ficha de una gasolinera: la misma aplicación abierta en la ficha, con cabecera SEO propia |
+| `/stations/{ideess}` | `/pt/stations/{id}`, `/fr/stations/{id}` | `api/shell.php` | Ficha de una gasolinera: la misma aplicación con la ficha ya rellena y abierta en el HTML (ver «Contenido propio de cada ficha»), con cabecera SEO propia |
 | `/gasolineras` | `/pt/postos`, `/fr/stations-service` | `api/seo.php` (`seoIndexPage`) | Índice de zonas del país con medias nacionales |
 | `/gasolineras/informe` | `/pt/postos/relatorio`, `/fr/stations-service/rapport` | `api/seo.php` (`seoReportPage`) | Informe del mes en vivo: se calcula en cada visita con la base del día |
 | `/gasolineras/informe/historico` | `/pt/postos/relatorio/historico`, `/fr/stations-service/rapport/archives` | `api/seo.php` (`seoArchiveIndexPage`) | Índice de los informes mensuales guardados |
@@ -67,6 +67,7 @@ Al ser un `rewrite` y no una redirección, la URL del navegador no cambia. `favi
 | `Seo::averages`, `Seo::cheapest` | Medias/mínimo/máximo por carburante y gasolineras más baratas, siempre con `freshClause()` |
 | `Seo::nationalHeadline` | Precio medio nacional de los dos carburantes titulares con su variación; lo usa la portada |
 | `Seo::stationJsonLd` | JSON-LD `GasStation` con dirección, coordenadas, horario (`OpeningHours::specification`, o `Mo-Su 00:00-23:59` si es 24 h) y un `Offer` por carburante con precio |
+| `Seo::stationCard`, `Seo::townmates` | Contenido de la ficha que se manda abierta en `/stations/{id}` y sus vecinas del municipio (ver «Contenido propio de cada ficha») |
 | `Seo::breadcrumb` | JSON-LD `BreadcrumbList` |
 | `Seo::jsonLd` | Serializa a `<script type="application/ld+json">` escapando etiquetas y `&` |
 
@@ -80,6 +81,18 @@ Datos estructurados que emite el sitio:
 | Zona y municipio | `BreadcrumbList` e `ItemList` (`seoCheapestJsonLd`: las 10 más baratas del primer carburante titular, solo si hay datos) |
 
 Las fichas de `api/shell.php` solo se generan si no es una compilación nativa (`GP_NATIVE=1`, que usa `scripts/build-www.mjs`); en ese caso no hay consulta a la base ni SEO.
+
+### Contenido propio de cada ficha
+
+Hasta diciembre de 2026 la ficha solo tenía propios el título, la descripción, el `h1` (oculto) y el JSON-LD: los datos se pintaban con JavaScript al abrir la ficha y el texto visible era el de la aplicación, igual en todas. Search Console agrupaba miles de fichas como «Duplicada: Google ha elegido una versión canónica diferente». Ahora `api/shell.php` manda el diálogo de la ficha (`station-modal`) ya relleno y abierto, con el mismo marcado que rellena `openStationModal`, y `Seo::stationCard` le da el contenido:
+
+- `h1` visible: la marca y « · municipio» (`.modal-title`). Es el único `h1` de la página; el `h1` oculto de la portada no sale en las fichas.
+- Dirección, localidad, municipio y zona como los escribe la app, la frase propia (`Seo::stationInsight`), el precio de cada carburante con su nombre, su unidad y su tendencia, y la fecha de esos precios.
+- Horario: «Abierto 24 horas» (o el texto tal cual si no se entiende) y el horario por días (`OpeningHours::weekly`, las mismas palabras que `GPCountry.weeklyHours`). No sale el estado de ahora («Abierto, cierra a las 22:00»): la página se guarda en la CDN.
+- Las cinco gasolineras vigentes más cercanas del mismo municipio con precio del primer carburante de cabecera, de la más barata a la más cara, con distancia y precio (`Seo::townmates`); cada ficha enlaza así con sus vecinas y no todas con las mismas. Debajo, enlaces al municipio (si tiene vecinas) y a la zona.
+- Solo datos de la base: lo que falta (horario, precios, vecinas) no sale.
+
+Al arrancar, `adoptPrerenderedModal` (`js/app.js`) reutiliza ese diálogo: le quita el `open` del servidor, lo abre como la app (modal en móvil, en el panel del mapa en escritorio) y `openStationModal` lo rellena con la API. Lo propio de la ficha de la dirección (municipio del título, frase, fecha y vecinas) se oculta si se abre otra gasolinera. Los textos salen en el idioma del país (`Seo::t`, `Seo::ui`); con la interfaz en otro idioma, lo que pinta la app se traduce y lo propio de la ficha se queda en el del país, como la frase.
 
 ## Mapas de sitio
 
@@ -264,7 +277,7 @@ Entre el 21 y el 26 de octubre de 2026 la función de Vercel respondía 500 por 
 |---|---|
 | Dominio propio | El sitio vive en `gasolineraplus.app` (con redirección 308 desde `gasolineraplus.vercel.app`). Las URLs absolutas salen de `Seo::siteUrl()`. `js/native.js`, los flujos de comprobación y la app apuntan ya a `gasolineraplus.app`. Se debe mantener la redirección en Vercel, añadir la propiedad en Search Console y ejecutar «Cambio de dirección» |
 | `lastmod` | Todas las URLs de un mapa llevan la misma fecha (la última actualización de precios del país), no la fecha real de cambio de cada página. Google tiende a ignorar un `lastmod` que no distingue; sería mejor emitir una fecha por zona o por ficha cuando cambie el precio. `changefreq` y `priority` los ignora Google |
-| Fichas casi idénticas | Las decenas de miles de fichas comparten plantilla y solo cambian nombre, dirección, precios y coordenadas. Google puede clasificar muchas como «Rastreada, actualmente sin indexar». Ayudaría un texto propio (zona, marca, comparativa con la media del municipio) o limitar el mapa a fichas con más señales |
+| Fichas casi idénticas | Desde diciembre de 2026 cada ficha lleva en el HTML su contenido visible (ver «Contenido propio de cada ficha»), pero sigue compartiendo con las demás todo el texto de la aplicación. Si Search Console sigue agrupándolas, quedaría limitar el mapa a fichas con más señales o recortar el texto de la aplicación que se manda en las fichas |
 | Zona y municipio sin hreflang | Solo la portada y el índice enlazan sus versiones por país |
 | Ficha inexistente | `api/shell.php` responde 200 con `noindex`; un 404 real limpiaría antes el índice |
 | Enlaces externos | El sitio apenas tiene enlaces entrantes de otras webs. Sin ellos Google rastrea poco. Conviene registrarse en directorios, publicar el proyecto y enlazar desde páginas con autoridad |

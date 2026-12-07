@@ -460,6 +460,7 @@ const GPCountry = (() => {
         pt: { to: ' a ', and: ' e ', h24: '24 horas', closed: 'fechado', every: 'Todos os dias', days: ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo'] },
         fr: { to: ' au ', and: ' et ', h24: '24 h/24', closed: 'fermé', every: 'Tous les jours', days: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'] },
         it: { to: ' alle ', and: ' e ', h24: 'h24', closed: 'chiuso', every: 'Tutti i giorni', days: ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'] },
+        eu: { to: '–', and: ' eta ', h24: '24 orduz', closed: 'itxita', every: 'Egunero', days: ['astelehena', 'asteartea', 'asteazkena', 'osteguna', 'ostirala', 'larunbata', 'igandea'] },
     };
 
     function pad(value) {

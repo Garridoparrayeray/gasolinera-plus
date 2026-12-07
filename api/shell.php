@@ -18,6 +18,7 @@ $reportMonths = array();
 $headline = array();
 $stationInsight = '';
 $stationInsightId = '';
+$stationCard = null;
 
 $requestUri = $_SERVER['REQUEST_URI'] ?? '/';
 $path = parse_url($requestUri, PHP_URL_PATH);
@@ -46,11 +47,15 @@ if (!$isNative) {
                 $ogTitle = \Services\Seo::t('seo.station.title', array('name' => $stationName, 'town' => $townName));
                 $pageHeading = $stationName . ' · ' . $townName;
 
-                $priceStmt = $pdo->prepare('SELECT carburante, precio FROM current_prices WHERE ideess = ?');
+                $priceStmt = $pdo->prepare('SELECT carburante, precio, fecha FROM current_prices WHERE ideess = ?');
                 $priceStmt->execute([$ideess]);
                 $prices = array();
+                $pricesDate = '';
                 foreach ($priceStmt->fetchAll() as $p) {
                     $prices[$p['carburante']] = (float)$p['precio'];
+                    if ((string)$p['fecha'] > $pricesDate) {
+                        $pricesDate = (string)$p['fecha'];
+                    }
                 }
 
                 $priceText = array();
@@ -84,6 +89,14 @@ if (!$isNative) {
                     array($provinceName, $provinceUrl),
                     array($stationName, $ogUrl),
                 )));
+
+                // La ficha va ya pintada y abierta en el HTML (el mismo diálogo que rellena la app): así cada ficha tiene
+                // contenido propio a la vista de los buscadores. Al arrancar, js/app.js la reutiliza y la rellena con la API.
+                require_once __DIR__ . '/Models/Station.php';
+                $stationDetail = (new \Models\Station($pdo))->find((string)$ideess);
+                if ($stationDetail !== null) {
+                    $stationCard = \Services\Seo::stationCard($pdo, $station, $stationDetail, $prices, $pricesDate);
+                }
             } else {
                 // Una ficha que no existe da 404 (como las provincias y los municipios), no 200 con noindex: en Search Console es un soft 404.
                 http_response_code(404);
@@ -273,7 +286,9 @@ foreach (array_keys($gpLanguages) as $gpLang) {
 
         <div id="site-notice" class="site-notices" role="region" aria-label="Avisos" hidden></div>
 
+<?php if ($stationCard === null): ?>
         <h1 class="sr-only"><?= htmlspecialchars($pageHeading) ?></h1>
+<?php endif; ?>
         <h2 class="sr-only"><?= htmlspecialchars(\Services\Seo::t('seo.home.h2')) ?></h2>
 
         <header>
@@ -1069,7 +1084,16 @@ foreach (array_keys($gpLanguages) as $gpLang) {
         <p><strong>Contacto.</strong> <a href="https://www.yeraygarrido.dev/" target="_blank" rel="noopener noreferrer">yeraygarrido.dev</a></p>
     </dialog>
 
-    <dialog id="station-modal">
+<?php
+// En /stations/<id> la ficha sale rellena y abierta (el único h1 de la página es su título); en el resto, vacía y cerrada.
+$card = array('id' => '', 'rotulo' => '', 'town' => '', 'address' => '', 'place' => '', 'hours' => '', 'week' => array(), 'fuels' => array(), 'updated' => '', 'directions' => '', 'othersTitle' => '', 'others' => array(), 'links' => array());
+$cardTitleTag = 'div';
+if ($stationCard !== null) {
+    $card = $stationCard;
+    $cardTitleTag = 'h1';
+}
+?>
+    <dialog id="station-modal" data-country="<?= \Core\Country::code() ?>"<?php if ($stationCard !== null): ?> open data-prerender="<?= htmlspecialchars($card['id']) ?>"<?php endif; ?>>
         <div id="modal-top-actions">
             <button id="modal-close" class="btn-icon" type="button" aria-label="Cerrar">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -1081,22 +1105,36 @@ foreach (array_keys($gpLanguages) as $gpLang) {
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5C12 20.5 3.5 15.4 3.5 9.5C3.5 6.5 5.8 4.5 8.5 4.5C10.1 4.5 11.3 5.3 12 6.5C12.7 5.3 13.9 4.5 15.5 4.5C18.2 4.5 20.5 6.5 20.5 9.5C20.5 15.4 12 20.5 12 20.5Z"/></svg>
             </button>
         </div>
-        <span id="modal-rotulo" class="badge"></span>
-        <p id="modal-direccion" class="modal-address"></p>
-        <p id="modal-municipio"></p>
+        <<?= $cardTitleTag ?> class="modal-title"><span id="modal-rotulo" class="badge"><?= htmlspecialchars($card['rotulo']) ?></span><span id="modal-title-town" data-ideess="<?= htmlspecialchars($card['id']) ?>"<?php if ($card['town'] === ''): ?> hidden<?php endif; ?>><?= htmlspecialchars($card['town']) ?></span></<?= $cardTitleTag ?>>
+        <p id="modal-direccion" class="modal-address"><?= htmlspecialchars($card['address']) ?></p>
+        <p id="modal-municipio"><?= htmlspecialchars($card['place']) ?></p>
         <p id="modal-insight" class="modal-insight" data-ideess="<?= htmlspecialchars($stationInsightId) ?>"<?php if ($stationInsight === ''): ?> hidden<?php endif; ?>><?= htmlspecialchars($stationInsight) ?></p>
-        <p id="modal-horario"></p>
-        <ul id="modal-horario-week" class="hours-week" hidden></ul>
-        <ul id="modal-fuels"></ul>
+        <p id="modal-horario"><?= htmlspecialchars($card['hours']) ?></p>
+        <ul id="modal-horario-week" class="hours-week"<?php if ($card['week'] === array()): ?> hidden<?php endif; ?>><?php foreach ($card['week'] as $cardLine): ?><li><span><?= htmlspecialchars($cardLine['label']) ?></span><strong><?= htmlspecialchars($cardLine['value']) ?></strong></li><?php endforeach; ?></ul>
+        <ul id="modal-fuels"><?php foreach ($card['fuels'] as $cardFuel): ?><li><span><?= htmlspecialchars($cardFuel['label']) ?></span><span><?= htmlspecialchars($cardFuel['price']) ?></span></li><?php endforeach; ?></ul>
+        <p id="modal-updated" data-ideess="<?= htmlspecialchars($card['id']) ?>"<?php if ($card['updated'] === ''): ?> hidden<?php endif; ?>><?= htmlspecialchars($card['updated']) ?></p>
         <p class="offline-only garage-note" role="status">Sin conexión: el histórico de precios y la comparación con la zona no están disponibles.</p>
         <div id="modal-zone-comparison"></div>
         <canvas id="modal-chart" height="140"></canvas>
         <div id="modal-actions">
             <button id="modal-route" type="button" class="pill pill--primary desktop-only">Ruta hasta aquí</button>
-            <a id="modal-directions" class="pill" target="_blank" rel="noopener"><span class="tab-mobile">Cómo llegar</span><span class="tab-desktop">Abrir en Google Maps</span></a>
+            <a id="modal-directions" class="pill" target="_blank" rel="noopener"<?php if ($card['directions'] !== ''): ?> href="<?= htmlspecialchars($card['directions']) ?>"<?php endif; ?>><span class="tab-mobile">Cómo llegar</span><span class="tab-desktop">Abrir en Google Maps</span></a>
             <button id="modal-compare-toggle" type="button" class="pill">Añadir a comparar</button>
             <button id="modal-refuel" type="button" class="pill">Repostar aquí</button>
         </div>
+        <nav id="modal-nearby" data-ideess="<?= htmlspecialchars($card['id']) ?>"<?php if ($card['others'] !== array()): ?> aria-labelledby="modal-nearby-title"<?php endif; ?><?php if ($card['links'] === array()): ?> hidden<?php endif; ?>>
+<?php if ($card['others'] !== array()): ?>
+            <h2 id="modal-nearby-title"><?= htmlspecialchars($card['othersTitle']) ?></h2>
+            <ul>
+<?php foreach ($card['others'] as $cardOther): ?>
+                <li><a href="<?= htmlspecialchars($cardOther['href']) ?>" data-station="<?= htmlspecialchars($cardOther['id']) ?>"><strong><?= htmlspecialchars($cardOther['name']) ?></strong><small><?= htmlspecialchars($cardOther['address']) ?></small></a><span><?= htmlspecialchars($cardOther['price']) ?></span></li>
+<?php endforeach; ?>
+            </ul>
+<?php endif; ?>
+<?php if ($card['links'] !== array()): ?>
+            <p><?php foreach ($card['links'] as $cardIndex => $cardLink): ?><?php if ($cardIndex > 0): ?> · <?php endif; ?><a href="<?= htmlspecialchars($cardLink['href']) ?>"><?= htmlspecialchars($cardLink['text']) ?></a><?php endforeach; ?></p>
+<?php endif; ?>
+        </nav>
     </dialog>
 
     <dialog id="vehicle-dialog">
