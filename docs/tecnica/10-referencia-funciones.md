@@ -168,6 +168,9 @@ Módulo `GPCountry`: decide el país y el idioma de la sesión al cargarse, trad
 | `countryName` | `other` | Nombre de un país en el idioma de la app. |
 | `label` | `name` | Etiqueta propia del país (`labels` de `countries.json`) en el idioma de la app. |
 | `apiQuery` | `path, other` | Añade `pais=` a una ruta de la API para el país abierto (o `other`); para España no añade nada. |
+| `homePath` | `other` | La portada del país abierto (o `other`): `/` para España y `/fr/`, `/pt/` o `/it/` para los demás, como `Core\Country::prefix`. |
+| `stationPath` | `ideess, other` | La dirección de una ficha con el prefijo de su país (`/fr/stations/<id>`), como `Seo::stationPath`. La usan `openStationModal` al escribir la dirección y, con ella, el botón de compartir. |
+| `isStationPath` | `pathname` | Si una ruta es una ficha de cualquier país (`/stations/…` o `/fr/stations/…`); la usan el cierre de la ficha y los enlaces que abre la app nativa. |
 | `liteUrl` | — | Ruta del fichero ligero de gasolineras del país abierto. |
 | `liteUrlFor` | `other` | Ruta del fichero ligero de otro país. |
 | `storageKey` | `base` | Clave de `localStorage` del país abierto: igual en España y con sufijo `_pt` o `_fr` en los demás. |
