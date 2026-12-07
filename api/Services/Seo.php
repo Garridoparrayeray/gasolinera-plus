@@ -30,6 +30,14 @@ class Seo
 
     public static function lang(): string
     {
+        // Con «?lang=» la página sale ya en ese idioma (la app lo pone al cambiar de idioma) y no en el del país
+        $requested = $_GET['lang'] ?? null;
+        if (is_string($requested) && preg_match('/^[a-z]{2}$/', $requested) === 1 && is_file(__DIR__ . '/../../config/i18n/' . $requested . '.json')) {
+            $names = \Core\Country::current()['name'] ?? array();
+            if (isset($names[$requested])) {
+                return $requested;
+            }
+        }
         return self::profile()['lang'];
     }
 

@@ -1,6 +1,6 @@
 # Funcionalidades por versión
 
-Gasolinera+ muestra los precios oficiales de **España, Portugal, Francia e Italia** (versión 1.9.2) y existe en cuatro formas. Este documento dice qué hace cada una y qué necesita.
+Gasolinera+ muestra los precios oficiales de **España, Portugal, Francia e Italia** (versión 1.10) y existe en cuatro formas. Este documento dice qué hace cada una y qué necesita.
 
 | Versión | Cómo se usa | Datos de gasolineras |
 |---|---|---|
@@ -23,8 +23,11 @@ Gasolinera+ muestra los precios oficiales de **España, Portugal, Francia e Ital
 | Histórico oficial de precios | 400 días | 400 días | 400 días |
 
 - **Cambiar de país o de idioma.** Se toca el logo y aparece el selector. El país y el idioma son independientes: se puede ver Portugal en español. La app recuerda la última elección y cada país guarda sus propias favoritas, comparador, carburante elegido y copia de precios sin conexión.
-- **Idiomas.** Toda la app (menús, avisos, resumen, ficha, horarios) está en español, portugués, francés e italiano. Los avisos de bajada de precio llegan en el idioma de la app.
+- **Idiomas.** Toda la app (menús, avisos, resumen, ficha, horarios) está en español, portugués, francés, italiano y euskera. Los avisos de bajada de precio llegan en el idioma de la app.
 - **Coche.** El coche puede usar cualquier carburante de los países, para viajar con él sin cambiar su configuración.
+- **Cerca de la frontera.** Si estás a 25 km o menos de otro país de la lista, «Cerca de ti» mezcla también sus gasolineras y pone el país bajo cada una; el radio elegido se respeta al cruzar. Con el filtro de radio de 25 km se busca hasta 25 km a cada lado.
+- **Buscar cualquier lugar.** El buscador sugiere cualquier ciudad o pueblo del país (y de los vecinos) aunque no tenga gasolineras, con datos de GeoNames. Elegir una sugerencia solo rellena el buscador; la búsqueda empieza al pulsar «Buscar».
+- **Al cambiar de idioma** la página se recarga, pero se conservan el texto del buscador, el lugar elegido y la vista.
 - **Si estás fuera del país elegido.** La app no busca «cerca de ti»: enseña las gasolineras más baratas de ese país y lo avisa.
 - **Garaje.** Cada repostaje se compara con la media oficial de su país.
 
@@ -38,7 +41,7 @@ Italia funciona desde `/it` con los precios del Ministero delle Imprese e del Ma
 
 | Función | Web / PWA | Android | iPhone |
 |---|---|---|---|
-| Elegir país (España, Portugal, Francia, Italia) e idioma (es, pt, fr, it) | Sí | Sí | Sí |
+| Elegir país (España, Portugal, Francia, Italia) e idioma (es, pt, fr, it, eu) | Sí | Sí | Sí |
 | Buscar gasolineras cerca, por radio, combustible, horario y orden | Sí | Sí | Sí |
 | «Abierto ahora» con la hora local de la gasolinera y horario escrito día por día en la ficha | Sí | Sí (sin red, la ficha enseña el horario sin interpretar) | Sí (igual) |
 | Estadísticas y mapa de calor de cada país con sus propios carburantes principales | Sí | Sí | Sí |
@@ -119,7 +122,7 @@ Todo el recorrido se guarda en el móvil. Los viajes automáticos de menos de 50
 
 ## Cosas que aún no están
 
-- Compilación firmada de Android (Play Store) y distribución de iOS.
+- Publicación en Google Play (prueba cerrada en curso) y distribución de iOS.
 - Viajes por Bluetooth en iPhone (no es posible con las API públicas de iOS).
 - Lectura del cuentakilómetros con la cámara (foto).
 - Adaptador OBD-II.
