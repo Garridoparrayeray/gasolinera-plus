@@ -649,13 +649,18 @@ const GPCountry = (() => {
         });
     }
 
+    // El pie de Plusa en los idiomas de la página, con el enlace a la transparencia de Plusa (texto en esos idiomas,
+    // página en el de la app)
     function setPlusaFooterLangs() {
         let langs = lang;
         if (code === 'es' && lang === 'es') {
             langs = 'eu es';
         }
+        const transparency = langs.split(' ').map((footerLang) => dictionaries[footerLang]['plusa.transparency']).join(' / ');
         document.querySelectorAll('plusa-footer').forEach((footer) => {
             footer.setAttribute('langs', langs);
+            footer.setAttribute('extra-href', t('plusa.transparencyUrl'));
+            footer.setAttribute('extra-label', transparency);
         });
     }
 

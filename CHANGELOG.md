@@ -3,6 +3,7 @@
 ## 1.10.1
 
 ### Cambios
+- El pie de Plusa enlaza su página de transparencia, en el idioma de la app: qué cuesta mantener Gasolinera+ y quién lo paga.
 - Con otro país y la interfaz en otro idioma (por ejemplo Francia en español), la tarjeta de precios de la portada ya sale en el idioma elegido y no en el del país.
 - Las páginas cargan más rápido: los diccionarios de idioma ya no van dentro del HTML de cada página.
 - La política de privacidad dice ahora que los viajes en segundo plano son de la app de Android.

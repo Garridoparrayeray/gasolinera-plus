@@ -124,5 +124,7 @@
  "seo.home": "Volver al inicio",
  "seo.archive.change": "Cambio (cént.)",
  "seo.brand": "Gasolinera+ es un producto de {plusa}, creado por {autor}.",
- "seo.station.others": "{fuel} en otras gasolineras cercanas de {town}"
+ "seo.station.others": "{fuel} en otras gasolineras cercanas de {town}",
+ "plusa.transparency": "Transparencia",
+ "plusa.transparencyUrl": "https://plusa.es/es/transparencia"
 }

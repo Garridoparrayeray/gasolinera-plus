@@ -5,6 +5,7 @@
 //   sector     mobility (Bide+) · energy (Gasolinera+) · hospitality (Gastro+) · business (Gastro+ Business).
 //              Cualquier otro valor, o ninguno, enciende el logo completo (apps que no son una de las cuatro).
 //   langs      idiomas a la vez, en orden (por defecto «eu es»: bilingüe como en el diseño).
+//   extra-href y extra-label  un enlace más tras Privacidad y Ayuda, tal cual lo da la app (texto ya en su idioma).
 //   placement  web: solo en el navegador (al final de la página) · app: solo instalada (PWA o nativa, en «Info»).
 //              Sin placement se pinta siempre.
 
@@ -126,7 +127,7 @@ function markSvg(sector) {
 
 class PlusaFooterElement extends HTMLElement {
     static get observedAttributes() {
-        return ['app', 'sector', 'langs', 'privacy', 'help', 'href', 'placement'];
+        return ['app', 'sector', 'langs', 'privacy', 'help', 'href', 'placement', 'extra-href', 'extra-label'];
     }
 
     connectedCallback() {
@@ -180,6 +181,11 @@ class PlusaFooterElement extends HTMLElement {
             ' · ',
             link(this.getAttribute('help') || '#', bilingual(langs, 'help', ' / ')),
         );
+        const extraHref = this.getAttribute('extra-href') || '';
+        const extraLabel = this.getAttribute('extra-label') || '';
+        if (extraHref !== '' && extraLabel !== '') {
+            links.append(' · ', link(extraHref, extraLabel));
+        }
 
         const product = document.createElement('span');
         product.className = 'product';

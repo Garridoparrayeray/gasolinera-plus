@@ -1018,7 +1018,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
             <p id="get-app-ios-help" hidden>En Safari, pulsa <strong>Compartir</strong> y después <strong>Añadir a pantalla de inicio</strong>. Se abrirá como una app, a pantalla completa.</p>
         </section>
 <?php endif; ?>
-            <plusa-footer app="Gasolinera+" sector="energy" privacy="/privacidad.html" help="https://gasolineraplus.app/docs/guia-usuario.pdf" placement="app"></plusa-footer>
+            <plusa-footer app="Gasolinera+" sector="energy" privacy="/privacidad.html" help="https://gasolineraplus.app/docs/guia-usuario.pdf" placement="app" extra-href="https://plusa.es/es/transparencia" extra-label="Gardentasuna / Transparencia"></plusa-footer>
 
         </section>
 
@@ -1060,7 +1060,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
             <span>© 2026 Yeray Garrido</span>
         </div>
     </footer>
-    <plusa-footer app="Gasolinera+" sector="energy" privacy="/privacidad.html" help="/docs/guia-usuario.pdf" placement="web"></plusa-footer>
+    <plusa-footer app="Gasolinera+" sector="energy" privacy="/privacidad.html" help="/docs/guia-usuario.pdf" placement="web" extra-href="https://plusa.es/es/transparencia" extra-label="Gardentasuna / Transparencia"></plusa-footer>
 <?php endif; ?>
 
     <dialog id="legal-panel">
