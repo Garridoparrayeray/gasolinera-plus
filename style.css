@@ -1941,3 +1941,13 @@ html:not(.desktop) plusa-footer[placement="web"] { flex: 0 0 100%; align-self: f
 .site-notice--warning { border-color: var(--highlight); background: var(--primary-tint); }
 .site-notice--maintenance { border-color: var(--status-up); background: var(--primary-tint); }
 .site-notice__close { flex-shrink: 0; min-width: 32px; min-height: 32px; border: 0; border-radius: 8px; background: none; color: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+
+/* iPhone y iPad: Safari amplía la página al tocar un campo con letra menor de 16 px y no la devuelve a su tamaño.
+   Con 16 px no lo hace. (-webkit-touch-callout solo existe en el Safari de Apple, así que no cambia nada en Android ni en el ordenador.) */
+@supports (-webkit-touch-callout: none) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
