@@ -931,7 +931,7 @@ function seoAreaPage(\PDO $pdo, string $provinceSlug, string $municipalitySlug):
     $html .= seoFooter($updated);
 
     header('Content-Type: text/html; charset=utf-8');
-    seoCache(3600);
+    seoCache(21600);
     echo $html;
 }
 
@@ -971,7 +971,7 @@ function seoIndexPage(\PDO $pdo): void
     $html .= '<h2>' . Seo::escape(Seo::t('seo.index.choose')) . '</h2><ul class="cols">' . $links . '</ul>';
     $html .= seoFooter($updated);
     header('Content-Type: text/html; charset=utf-8');
-    seoCache(3600);
+    seoCache(21600);
     echo $html;
 }
 

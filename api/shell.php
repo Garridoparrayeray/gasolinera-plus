@@ -24,8 +24,9 @@ $requestUri = $_SERVER['REQUEST_URI'] ?? '/';
 $path = parse_url($requestUri, PHP_URL_PATH);
 
 if (!$isNative) {
-    // La portada y las fichas solo cambian cuando se despliegan precios nuevos: la CDN las guarda y la función no se ejecuta en cada visita.
-    header('Cache-Control: public, max-age=300, s-maxage=1800, stale-while-revalidate=86400');
+    // La portada y las fichas solo cambian cuando se despliegan precios nuevos (cada pocas horas, y cada despliegue empieza con la caché vacía):
+    // la CDN las guarda 6 horas y la función no se ejecuta cada vez que un buscador vuelve a pasar por la misma página.
+    header('Cache-Control: public, max-age=300, s-maxage=21600, stale-while-revalidate=86400');
     require_once __DIR__ . '/Core/Config.php';
     require_once __DIR__ . '/Core/Database.php';
     try {
