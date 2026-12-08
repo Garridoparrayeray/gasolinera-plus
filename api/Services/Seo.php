@@ -309,6 +309,7 @@ class Seo
         return [
             '@type' => 'Organization',
             'name' => $brand['name'],
+            'alternateName' => ['Gasolinera Plus', 'GasolineraPlus'],
             'url' => self::siteUrl() . '/',
             'parentOrganization' => ['@type' => 'Organization', 'name' => $brand['parent']['name'], 'url' => $brand['parent']['url']],
             'founder' => self::author(),

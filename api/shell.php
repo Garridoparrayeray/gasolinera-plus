@@ -116,6 +116,7 @@ if (!$isNative) {
                 '@context' => 'https://schema.org',
                 '@type' => 'WebSite',
                 'name' => 'Gasolinera+',
+                'alternateName' => array('Gasolinera Plus', 'GasolineraPlus'),
                 'url' => $ogUrl,
                 'inLanguage' => $pageLang,
                 'description' => $ogDescription,
@@ -125,6 +126,7 @@ if (!$isNative) {
                 '@context' => 'https://schema.org',
                 '@type' => 'WebApplication',
                 'name' => 'Gasolinera+',
+                'alternateName' => array('Gasolinera Plus', 'GasolineraPlus'),
                 'url' => $ogUrl,
                 'applicationCategory' => 'TravelApplication',
                 'operatingSystem' => 'Web, Android, iOS',
@@ -879,7 +881,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
 
         <section id="view-about" hidden>
 <?php if (!$isNative): ?>
-            <div class="garage-card mobile-features-card desktop-only" id="mobile-features">
+            <div class="garage-card mobile-features-card desktop-only" id="mobile-features" data-nosnippet>
                 <h3>Gasolinera+ en tu móvil</h3>
                 <p class="garage-note">Estas funciones necesitan llevar el móvil encima, por eso no están en la web del ordenador:</p>
                 <ul class="mobile-features">
@@ -1007,7 +1009,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
                 </div>
             </div>
 <?php if (!$isNative): ?>
-        <section id="get-app" aria-labelledby="get-app-title">
+        <section id="get-app" aria-labelledby="get-app-title" data-nosnippet>
             <h3 id="get-app-title">Gasolinera+ como app</h3>
             <p>Instálala para usarla sin navegador, con rutas, tu garaje y tus viajes.</p>
             <div id="get-app-actions">

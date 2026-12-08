@@ -1037,9 +1037,17 @@ function seoLlms(): void
     $base = Seo::siteUrl();
     header('Content-Type: text/plain; charset=utf-8');
     seoCache(86400);
-    echo "# Gasolinera+\n\n";
+    echo "# Gasolinera+ (Gasolinera Plus)\n\n";
     echo "> Precios de gasolina y diésel de las gasolineras de España, Portugal, Francia e Italia, actualizados cada día con los datos oficiales de cada país.\n\n";
-    echo "Gasolinera+ permite ver la gasolinera más barata cerca de ti, comparar precios por provincia y municipio, calcular rutas entre los países con paradas de repostaje y llevar el gasto y el consumo de tu coche. La web es gratuita y no requiere cuenta. Está en español, portugués, francés e italiano.\n\n";
+    echo "Gasolinera+ permite ver la gasolinera más barata cerca de ti, comparar precios por provincia y municipio, calcular rutas entre los países con paradas de repostaje y llevar el gasto y el consumo de tu coche. La web es gratuita y no requiere cuenta. Está en español, portugués, francés, italiano y euskera. También se conoce como Gasolinera Plus o GasolineraPlus.\n\n";
+    echo "## Preguntas frecuentes\n\n";
+    echo "- ¿Qué es Gasolinera+? Un comparador gratuito de precios de gasolina y diésel de España, Portugal, Francia e Italia, con mapa, rutas con paradas para repostar y control del consumo del coche.\n";
+    echo "- ¿De dónde salen los precios? De los organismos oficiales de cada país (listados abajo en cada sección), sin intermediarios.\n";
+    echo "- ¿Cada cuánto se actualizan? Varias veces al día; cada página indica la fecha de su última actualización.\n";
+    echo "- ¿Cuesta algo o hace falta cuenta? No: la web es gratuita y no pide registro. Los datos del garaje y los viajes se guardan solo en el dispositivo.\n";
+    echo "- ¿Hay app? La web se puede instalar como app desde el navegador y existe una app para Android (en preparación para Google Play).\n";
+    echo "- ¿Quién lo hace? Yeray Garrido (https://yeraygarrido.dev/), dentro de Plusa (https://plusa.es/).\n";
+    echo "- ¿Cómo citar un precio? Enlaza la página de la gasolinera, municipio o zona concreta e indica la fecha de actualización que muestra.\n\n";
     echo "Mapa de sitio general: " . $base . "/sitemap.xml\n\n";
     foreach (Country::withSeo() as $code) {
         $country = Country::all()[$code];
