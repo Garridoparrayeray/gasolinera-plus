@@ -858,5 +858,7 @@
   "({0} €) entre {1} y {2} · {3} días con dato.": "({0} €) {1} eta {2} artean · {3} eguneko datuak.",
   "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) {1} eta {2} artean · {3} hilabeteko datuak."
  },
- "seo.station.others": "{town}: {fuel} inguruko beste gasolindegietan"
+ "seo.station.others": "{town}: {fuel} inguruko beste gasolindegietan",
+ "plusa.transparency": "Gardentasuna",
+ "plusa.transparencyUrl": "https://plusa.es/gardentasuna"
 }
