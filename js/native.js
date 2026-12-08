@@ -264,6 +264,18 @@ const GPNative = (() => {
         });
     }
 
+    // En iPhone, Safari puede borrar los datos de una web que no está instalada tras una semana sin abrirla: el garaje avisa.
+    function setupGarageIosNote() {
+        const note = document.getElementById('garage-ios-note');
+        if (!note) {
+            return;
+        }
+        const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const ua = navigator.userAgent;
+        const isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        note.hidden = isNative() || standalone || !isIos;
+    }
+
     function setupGetApp() {
         const section = document.getElementById('get-app');
         if (!section) {
@@ -355,6 +367,7 @@ const GPNative = (() => {
 
     setupNativeShell();
     document.addEventListener('DOMContentLoaded', setupGetApp);
+    document.addEventListener('DOMContentLoaded', setupGarageIosNote);
 
     return {
         SITE_URL,
