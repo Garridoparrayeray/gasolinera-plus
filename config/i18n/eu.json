@@ -748,7 +748,9 @@
   "Todas las del camino": "Bidean daudenak guztiak",
   "Ver más": "Ikusi gehiago",
   "Privacidad": "Pribatutasuna",
-  "No se ha podido cargar la política de privacidad. Vuelve a intentarlo con conexión.": "Ezin izan da pribatutasun-politika kargatu. Saiatu berriro konexioarekin."
+  "No se ha podido cargar la política de privacidad. Vuelve a intentarlo con conexión.": "Ezin izan da pribatutasun-politika kargatu. Saiatu berriro konexioarekin.",
+  "En iPhone, instálala para no perder tus datos": "iPhonean, instalatu aplikazioa zure datuak ez galtzeko",
+  "Si abres la web en Safari y pasas una semana sin usarla, Safari puede borrar tus coches y repostajes. Para evitarlo, pulsa «Compartir» y «Añadir a pantalla de inicio», o guarda una copia con «Exportar copia».": "Webgunea Safarin irekitzen baduzu eta astebete erabili gabe pasatzen baduzu, Safarik zure autoak eta erregai-betetzeak ezabatu ditzake. Hori saihesteko, sakatu «Partekatu» eta «Gehitu hasierako pantailara», edo gorde kopia bat «Esportatu kopia» aukerarekin."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km geldialdiagatik)",

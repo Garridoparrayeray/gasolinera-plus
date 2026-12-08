@@ -111,6 +111,11 @@ jobs:
           CHROME_PATH: google-chrome
         run: node tests/ui-privacidad.mjs
 
+      - name: UI aviso del garaje en iPhone
+        env:
+          CHROME_PATH: google-chrome
+        run: node tests/ui-ios.mjs
+
       - name: UI paises, carburantes y horarios
         env:
           CHROME_PATH: google-chrome

@@ -632,7 +632,9 @@
   "Todas las del camino": "Todos os do caminho",
   "Ver más": "Ver mais",
   "Privacidad": "Privacidade",
-  "No se ha podido cargar la política de privacidad. Vuelve a intentarlo con conexión.": "Não foi possível carregar a política de privacidade. Tente novamente com ligação."
+  "No se ha podido cargar la política de privacidad. Vuelve a intentarlo con conexión.": "Não foi possível carregar a política de privacidade. Tente novamente com ligação.",
+  "En iPhone, instálala para no perder tus datos": "No iPhone, instale a app para não perder os seus dados",
+  "Si abres la web en Safari y pasas una semana sin usarla, Safari puede borrar tus coches y repostajes. Para evitarlo, pulsa «Compartir» y «Añadir a pantalla de inicio», o guarda una copia con «Exportar copia».": "Se abrir o site no Safari e passar uma semana sem o usar, o Safari pode apagar os seus carros e abastecimentos. Para evitar isso, toque em «Partilhar» e «Adicionar ao ecrã principal», ou guarde uma cópia com «Exportar cópia»."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km pela paragem)",

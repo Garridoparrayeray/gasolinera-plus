@@ -639,6 +639,10 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
         </section>
 
         <section id="view-garage" hidden>
+            <div id="garage-ios-note" class="garage-card" hidden>
+                <h3>En iPhone, instálala para no perder tus datos</h3>
+                <p>Si abres la web en Safari y pasas una semana sin usarla, Safari puede borrar tus coches y repostajes. Para evitarlo, pulsa «Compartir» y «Añadir a pantalla de inicio», o guarda una copia con «Exportar copia».</p>
+            </div>
             <div id="garage-empty" class="garage-card">
                 <h3>Tu garaje</h3>
                 <p>Empieza con un coche nuevo o recupera tus datos importando una copia de seguridad. Así conocerás tu consumo real, cuánto gastas al mes y hasta dónde llegas con lo que queda en el depósito. Todo se guarda solo en este dispositivo.</p>
