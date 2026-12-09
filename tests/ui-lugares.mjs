@@ -69,7 +69,9 @@ check('el desplegable se cierra', (await ev("document.getElementById('search-sug
 await ev("document.getElementById('stations-search-btn').click()");
 check('al pulsar Buscar, enseña las gasolineras de alrededor de Hendaye', await waitFor("document.querySelectorAll('#stations-list .station-card').length >= 2", 8000));
 check('se busca alrededor de sus coordenadas, a 20 km', requests.some((r) => r.startsWith('/api/stations/near') && r.includes('lat=43.358') && r.includes('lon=-1.774') && r.includes('radius=20')), requests.join(' '));
-check('mezcla las dos orillas con el país debajo', (await ev("[...document.querySelectorAll('#stations-list .station-card__country')].map((n) => n.textContent).sort().join('|')")) === 'España|Francia');
+const countriesOfList = "[...document.querySelectorAll('#stations-list .station-card__country')].map((n) => n.textContent).sort().join('|')";
+await waitFor(countriesOfList + " === 'España|Francia'", 8000);
+check('mezcla las dos orillas con el país debajo', (await ev(countriesOfList)) === 'España|Francia', await ev(countriesOfList));
 check('avisa de que no tiene gasolineras propias', (await ev("document.getElementById('stations-geocoded-note').hidden")) === false);
 
 s.where = 'filtros sin buscar';
