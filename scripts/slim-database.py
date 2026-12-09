@@ -2,7 +2,10 @@
 """Reduce el tamaño de una base de datos para desplegarla dentro de la función de Vercel.
 
 El histórico de precios se guarda como tabla sin rowid con la clave (estación, carburante, fecha), que ya hace de
-índice de las consultas por estación, y se descartan el índice duplicado y la tabla original. El contenido no cambia.
+índice de las consultas por estación, y se descartan el índice duplicado y la tabla original. Tampoco se lleva el índice
+por (fecha, carburante): ocupa un tercio de la base, y como el histórico por estación solo guarda unos días, sin él las
+consultas por día tardan decenas de milisegundos y las demás (por estación, por zona, informes) no cambian. El contenido
+no cambia.
 """
 import os
 import sqlite3
@@ -30,8 +33,9 @@ def slim(path):
                 raise SystemExit(f'{path}: se copiaron {copied} de {rows} filas; no se modifica la base')
             db.execute('DROP TABLE price_history')
             db.execute('ALTER TABLE price_history_slim RENAME TO price_history')
-            db.execute('CREATE INDEX idx_history_zone_lookup ON price_history (fecha, carburante)')
             db.commit()
+    db.execute('DROP INDEX IF EXISTS idx_history_zone_lookup')
+    db.commit()
     db.execute('VACUUM')
     db.close()
     after = os.path.getsize(path)
