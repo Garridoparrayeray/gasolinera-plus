@@ -1011,10 +1011,7 @@ function seoSitemap(\PDO $pdo): void
             }
         }
     }
-    $stmt = $pdo->query('SELECT s.ideess FROM stations s WHERE ' . Seo::freshClause() . ' AND EXISTS (SELECT 1 FROM current_prices p WHERE p.ideess = s.ideess) ORDER BY s.ideess');
-    foreach ($stmt->fetchAll(\PDO::FETCH_COLUMN) as $ideess) {
-        $urls[] = [$base . Seo::stationPath((string)$ideess), 'daily', '0.5'];
-    }
+    // Las fichas (/stations/{id}) no entran en el mapa de sitio: llevan noindex (ver api/shell.php) y meterlas gastaba el rastreo.
     header('Content-Type: application/xml; charset=utf-8');
     seoCache(21600);
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
