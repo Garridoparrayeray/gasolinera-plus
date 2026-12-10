@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Plan C de España: convierte el XLS del Geoportal en el mismo JSON que sirve el REST del Ministerio.
 
-El XLS no trae los identificadores (IDEESS, municipio, provincia, CCAA), que son la clave de todo el histórico.
-Se recuperan emparejando cada fila con la base de datos anterior por coordenadas y dirección; las gasolineras que
-no se pueden emparejar (altas nuevas de las últimas horas) se dejan fuera hasta que vuelva el REST.
+El XLS no trae los identificadores (IDEESS, municipio, provincia, CCAA), que son la clave de todo el histórico. Se recuperan emparejando cada fila con la base de datos anterior por coordenadas y dirección.
+
+Las gasolineras que no se pueden emparejar (altas nuevas de las últimas horas) entran con un identificador provisional,
+«x» + 10 caracteres de un hash de coordenadas y dirección (estable de un día a otro, para que acumulen histórico), siempre que
+su municipio ya exista en la base (de ahí salen los códigos de municipio, provincia y comunidad). Cuando vuelve el REST,
+scripts/sources.php (reconcileProvisionalStations) las sustituye por la gasolinera real. Si el municipio no está en la base, se dejan fuera.
 
 uso: xls-to-snapshot.py <preciosEESS_es.xls> <base-anterior.sqlite> <salida.json>
 """
+import hashlib
 import json
 import os
 import re
@@ -49,11 +53,18 @@ def main(xls_path, db_path, out_path):
     column = {name: i for i, name in enumerate(headers)}
 
     known = {}
+    places = {}
+    provinces = {}
     db = sqlite3.connect(db_path)
     db.row_factory = sqlite3.Row
     for row in db.execute('SELECT * FROM stations'):
         key = (round(row['lat'], 4), round(row['lon'], 4))
         known.setdefault(key, []).append(row)
+        places.setdefault((norm(row['provincia']), norm(row['municipio'])), (row['municipio_id'], row['provincia_id'], row['ccaa_id']))
+        provinces.setdefault(norm(row['provincia']), (row['provincia_id'], row['ccaa_id']))
+    # Si hay una real y una provisional en el mismo sitio, gana la real.
+    for candidates in known.values():
+        candidates.sort(key=lambda s: str(s['ideess'])[:1] == 'x')
 
     def cell(r, name):
         index = column.get(name)
@@ -66,6 +77,7 @@ def main(xls_path, db_path, out_path):
 
     stations = []
     unmatched = 0
+    provisional = 0
     for r in range(header_row + 1, sheet.nrows):
         lat_text, lon_text = cell(r, 'latitud'), cell(r, 'longitud')
         try:
@@ -82,12 +94,19 @@ def main(xls_path, db_path, out_path):
                 break
         if match is None and len(candidates) == 1:
             match = candidates[0]
-        if match is None:
-            unmatched += 1
-            continue
+        if match is not None:
+            ids = (match['ideess'], match['municipio_id'], match['provincia_id'], match['ccaa_id'])
+        else:
+            place = places.get((norm(cell(r, 'provincia')), norm(cell(r, 'municipio'))))
+            if place is None:
+                unmatched += 1
+                continue
+            digest = hashlib.sha1(('%.4f|%.4f|%s' % (lat, lon, address)).encode('utf-8')).hexdigest()[:10]
+            ids = ('x' + digest, place[0], place[1], place[2])
+            provisional += 1
         item = {
-            'IDEESS': match['ideess'], 'IDMunicipio': match['municipio_id'], 'IDProvincia': match['provincia_id'],
-            'IDCCAA': match['ccaa_id'], 'C.P.': cell(r, 'codigo postal'), 'Dirección': cell(r, 'direccion'),
+            'IDEESS': ids[0], 'IDMunicipio': ids[1], 'IDProvincia': ids[2],
+            'IDCCAA': ids[3], 'C.P.': cell(r, 'codigo postal'), 'Dirección': cell(r, 'direccion'),
             'Horario': cell(r, 'horario'), 'Latitud': lat_text, 'Longitud (WGS84)': lon_text,
             'Localidad': cell(r, 'localidad'), 'Margen': cell(r, 'margen'), 'Municipio': cell(r, 'municipio'),
             'Provincia': cell(r, 'provincia'), 'Rótulo': cell(r, 'rotulo'), 'Tipo Venta': cell(r, 'tipo venta'),
@@ -96,7 +115,7 @@ def main(xls_path, db_path, out_path):
             item[name] = cell(r, header)
         stations.append(item)
 
-    print('XLS: %d gasolineras emparejadas, %d sin emparejar' % (len(stations), unmatched), file=sys.stderr)
+    print('XLS: %d gasolineras emparejadas (%d con identificador provisional), %d sin emparejar' % (len(stations) - provisional, provisional, unmatched), file=sys.stderr)
     # La fecha del XLS es «dd/mm/aaaa hh:mm»; el REST la da con segundos.
     if len(stamp) == 16:
         stamp += ':00'

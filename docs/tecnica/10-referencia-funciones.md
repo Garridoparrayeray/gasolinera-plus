@@ -902,7 +902,7 @@ Al recibir un mensaje `route`, el trabajador calcula la ruta y responde con el r
 
 | Función | Parámetros | Qué hace |
 |---|---|---|
-| `get` | `string $url, int $timeoutSeconds = 8, array $headers = []` | Descarga una URL con cURL (tiempo máximo y cabeceras opcionales) y devuelve el cuerpo o lanza una excepción. Si quien llama no pone `User-Agent`, manda `Mozilla/5.0 (compatible; GasolineraPlus/1.0; +https://gasolineraplus.app)`. |
+| `get` | `string $url, int $timeoutSeconds = 8, array $headers = [], ?int $connectTimeoutSeconds = null` | Descarga una URL con cURL (tiempo máximo, cabeceras y tiempo máximo de conexión opcionales) y devuelve el cuerpo o lanza una excepción. Si quien llama no pone `User-Agent`, manda `Mozilla/5.0 (compatible; GasolineraPlus/1.0; +https://gasolineraplus.app)`. |
 
 ### `api/Core/RateLimit.php`
 
@@ -1111,6 +1111,11 @@ Fuentes de datos de cada país; lo carga `build-database.php`.
 | `countriesConfig` | — | Lee `config/countries.json`. |
 | `fuelSourceMap` | `string $country` | Mapa nombre del carburante en la fuente oficial → slug, a partir de `config/fuels.json`. |
 | `httpGetWithRetries` | `string $url, int $timeout, int $attempts = 3, int $firstWait = 5` | Descarga con hasta `$attempts` intentos y espera creciente (`$firstWait` × el número de intento; no espera tras el último). El Excel de España la usa con 6 intentos y 20 s (unos 5 minutos). |
+| `convertSpainXls` | `\PDO $pdo, string $xls, string $via` | Convierte un XLS del Geoportal al JSON del REST con `xls-to-snapshot.py` (empareja con la base de ayer; las nuevas entran con identificador provisional `x…`). |
+| `spainHomeCopy` | — | Carpeta y metadatos de la copia de casa (`SPAIN_HOME_DIR`), o `null` si no hay o tiene más de 8 horas. |
+| `spainHomeJson` | — | La copia de casa del REST (`via = casa`), o `null`. |
+| `spainHomeXls` | `\PDO $pdo` | La copia de casa del Excel convertida (`via = casa-xls`), o `null`. |
+| `reconcileProvisionalStations` | `\PDO $pdo` | Sustituye las gasolineras provisionales (`x…`) por la real cuando llega una fuente con identificadores; pasa su histórico. Devuelve cuántas. |
 | `snapshotNow` | — | Fecha y hora actuales en Madrid con el formato del Ministerio (`d/m/Y H:i:s`). |
 | `isRecentPrice` | `string $updatedAt` | Indica si un precio se actualizó en los últimos 10 días (los anteriores se descartan). |
 | `portugueseRange` | `?string $text` | Convierte un tramo horario de la DGEG en `HH:MM-HH:MM` (24 h → `00:00-23:59`; vacío si está cerrado). |

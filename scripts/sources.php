@@ -48,19 +48,17 @@ function httpGetWithRetries(string $url, int $timeout, int $attempts = 3, int $f
     throw $lastError;
 }
 
+const SPAIN_HOME_MAX_AGE_HOURS = 8;
+
 /**
- * Plan C de España: el XLS del Geoportal, que no trae identificadores. Los recupera scripts/xls-to-snapshot.py
- * emparejando con la base de datos anterior. Si tampoco hay XLS (o no hay Python con xlrd), se vuelve a lanzar
- * el error del REST: la base de ayer se queda como está y la publicación no se hace.
+ * Convierte un XLS del Geoportal en el mismo JSON que sirve el REST del Ministerio (scripts/xls-to-snapshot.py).
+ * El XLS no trae identificadores: se recuperan emparejando con la base de datos anterior, y las gasolineras nuevas
+ * entran con un identificador provisional («x…») hasta que vuelva el REST (ver reconcileProvisionalStations).
  */
-function fetchSpainXls(\PDO $pdo, \Throwable $restError): array
+function convertSpainXls(\PDO $pdo, string $xls, string $via): array
 {
-    $xls = tempnam(sys_get_temp_dir(), 'gp-xls-');
     $json = tempnam(sys_get_temp_dir(), 'gp-json-');
     try {
-        // El Geoportal contesta 503 a ratos (también a las máquinas de GitHub) aunque el mismo fichero se descargue bien a mano, y es
-        // lo único que queda si el REST del Ministerio está caído: se insiste unos 5 minutos (6 intentos, esperas de 20 a 100 s).
-        file_put_contents($xls, httpGetWithRetries(SOURCE_ES_XLS, 180, 6, 20));
         $dbPath = (string)$pdo->query('PRAGMA database_list')->fetch(\PDO::FETCH_ASSOC)['file'];
         $command = 'python3 ' . escapeshellarg(__DIR__ . '/xls-to-snapshot.py') . ' ' . escapeshellarg($xls) . ' ' . escapeshellarg($dbPath) . ' ' . escapeshellarg($json) . ' 2>&1';
         exec($command, $output, $status);
@@ -72,13 +70,134 @@ function fetchSpainXls(\PDO $pdo, \Throwable $restError): array
         if (!is_array($data) || empty($data['ListaEESSPrecio'])) {
             throw new \RuntimeException('el XLS convertido no trae gasolineras');
         }
-        return ['fecha' => (string)$data['Fecha'], 'estaciones' => $data['ListaEESSPrecio'], 'via' => 'xls'];
+        return ['fecha' => (string)$data['Fecha'], 'estaciones' => $data['ListaEESSPrecio'], 'via' => $via];
+    } finally {
+        @unlink($json);
+    }
+}
+
+/**
+ * Plan C de España: el XLS del Geoportal. Si tampoco hay XLS (o no hay Python con xlrd), se vuelve a lanzar el error
+ * del REST: la base de ayer se queda como está y la publicación no se hace.
+ */
+function fetchSpainXls(\PDO $pdo, \Throwable $restError): array
+{
+    $xls = tempnam(sys_get_temp_dir(), 'gp-xls-');
+    try {
+        // El Geoportal contesta 503 a ratos (también a las máquinas de GitHub) aunque el mismo fichero se descargue bien a mano, y es
+        // lo único que queda si el REST del Ministerio está caído: se insiste unos 5 minutos (6 intentos, esperas de 20 a 100 s).
+        file_put_contents($xls, httpGetWithRetries(SOURCE_ES_XLS, 180, 6, 20));
+        return convertSpainXls($pdo, $xls, 'xls');
     } catch (\Throwable $e) {
         throw new \RuntimeException('REST: ' . $restError->getMessage() . ' | XLS: ' . $e->getMessage());
     } finally {
         @unlink($xls);
-        @unlink($json);
     }
+}
+
+/**
+ * Plan D de España: la copia que hace un servidor de casa (scripts/home/fetch-spain.sh) y sube a la release «home-es».
+ * El flujo la baja a la carpeta de SPAIN_HOME_DIR; solo vale si es reciente (SPAIN_HOME_MAX_AGE_HOURS). Devuelve la carpeta
+ * y los metadatos, o null si no hay copia o está caducada.
+ */
+function spainHomeCopy(): ?array
+{
+    $dir = getenv('SPAIN_HOME_DIR');
+    if ($dir === false || $dir === '' || !is_file($dir . '/home-snapshot-es.meta.json')) {
+        return null;
+    }
+    $meta = json_decode((string)file_get_contents($dir . '/home-snapshot-es.meta.json'), true);
+    $fetched = null;
+    if (is_array($meta) && isset($meta['fetched_at'])) {
+        $fetched = strtotime((string)$meta['fetched_at']);
+    }
+    if (!$fetched) {
+        fwrite(STDERR, "Aviso: la copia de casa no tiene fecha de descarga; se ignora.\n");
+        return null;
+    }
+    $hours = (time() - $fetched) / 3600;
+    if ($hours > SPAIN_HOME_MAX_AGE_HOURS) {
+        fwrite(STDERR, sprintf("Aviso: la copia de casa tiene %.1f horas (máximo %d); se ignora.\n", $hours, SPAIN_HOME_MAX_AGE_HOURS));
+        return null;
+    }
+    return ['dir' => $dir, 'meta' => $meta];
+}
+
+/** La copia de casa del REST (con identificadores reales), o null. */
+function spainHomeJson(): ?array
+{
+    $copy = spainHomeCopy();
+    if ($copy === null || empty($copy['meta']['rest']) || !is_file($copy['dir'] . '/home-snapshot-es.json')) {
+        return null;
+    }
+    $data = json_decode((string)file_get_contents($copy['dir'] . '/home-snapshot-es.json'), true);
+    if (!is_array($data) || empty($data['ListaEESSPrecio']) || !isset($data['Fecha'])) {
+        fwrite(STDERR, "Aviso: la copia de casa del REST no tiene el formato esperado; se ignora.\n");
+        return null;
+    }
+    echo 'Precios de España tomados de la copia de casa (REST), hecha el ' . $copy['meta']['fetched_at'] . ".\n";
+    return ['fecha' => (string)$data['Fecha'], 'estaciones' => $data['ListaEESSPrecio'], 'via' => 'casa'];
+}
+
+/** La copia de casa del XLS del Geoportal, convertida, o null. */
+function spainHomeXls(\PDO $pdo): ?array
+{
+    $copy = spainHomeCopy();
+    if ($copy === null || empty($copy['meta']['xls']) || !is_file($copy['dir'] . '/home-preciosEESS_es.xls')) {
+        return null;
+    }
+    try {
+        $snapshot = convertSpainXls($pdo, $copy['dir'] . '/home-preciosEESS_es.xls', 'casa-xls');
+    } catch (\RuntimeException $e) {
+        fwrite(STDERR, 'Aviso: no se pudo usar el XLS de la copia de casa (' . $e->getMessage() . ").\n");
+        return null;
+    }
+    echo 'Precios de España tomados de la copia de casa (XLS), hecha el ' . $copy['meta']['fetched_at'] . ".\n";
+    return $snapshot;
+}
+
+/**
+ * Cuando vuelve una fuente con identificadores reales, las gasolineras provisionales («x…», creadas desde el XLS) se
+ * sustituyen por la real: se empareja por coordenadas y dirección (o por coordenadas si solo hay una candidata), el
+ * histórico de la provisional pasa a la real y la provisional desaparece. Devuelve cuántas se reconciliaron.
+ */
+function reconcileProvisionalStations(\PDO $pdo): int
+{
+    $provisional = $pdo->query("SELECT ideess, lat, lon, direccion_normalizada FROM stations WHERE ideess GLOB 'x*'")->fetchAll(\PDO::FETCH_ASSOC);
+    if ($provisional === []) {
+        return 0;
+    }
+    $candidates = $pdo->prepare("SELECT ideess, direccion_normalizada FROM stations WHERE ideess NOT GLOB 'x*' AND ROUND(lat, 4) = ROUND(?, 4) AND ROUND(lon, 4) = ROUND(?, 4)");
+    $moveHistory = $pdo->prepare('UPDATE OR IGNORE price_history SET ideess = ? WHERE ideess = ?');
+    $deleteHistory = $pdo->prepare('DELETE FROM price_history WHERE ideess = ?');
+    $deleteCurrent = $pdo->prepare('DELETE FROM current_prices WHERE ideess = ?');
+    $deleteStation = $pdo->prepare('DELETE FROM stations WHERE ideess = ?');
+    $done = 0;
+    $pdo->beginTransaction();
+    foreach ($provisional as $row) {
+        $candidates->execute([$row['lat'], $row['lon']]);
+        $found = $candidates->fetchAll(\PDO::FETCH_ASSOC);
+        $real = null;
+        foreach ($found as $candidate) {
+            if ($candidate['direccion_normalizada'] === $row['direccion_normalizada']) {
+                $real = $candidate['ideess'];
+                break;
+            }
+        }
+        if ($real === null && count($found) === 1) {
+            $real = $found[0]['ideess'];
+        }
+        if ($real === null) {
+            continue;
+        }
+        $moveHistory->execute([$real, $row['ideess']]);
+        $deleteHistory->execute([$row['ideess']]);
+        $deleteCurrent->execute([$row['ideess']]);
+        $deleteStation->execute([$row['ideess']]);
+        $done++;
+    }
+    $pdo->commit();
+    return $done;
 }
 
 function snapshotNow(): string

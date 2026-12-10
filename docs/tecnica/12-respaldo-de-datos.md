@@ -4,16 +4,24 @@ Cada país se descarga de una fuente oficial. Si falla, la publicación no se ro
 
 | País | Fuente principal | Respaldo | Si todo falla |
 |---|---|---|---|
-| España | REST del Ministerio (`energia.serviciosmin.gob.es`) | REST antiguo (`sedeaplicaciones.minetur.gob.es`) y, si tampoco, **plan C: XLS del Geoportal** | Se queda la base de ayer |
+| España | REST del Ministerio (`energia.serviciosmin.gob.es`) | REST antiguo (`sedeaplicaciones.minetur.gob.es`); **copia de casa del REST** (plan D); **plan C: XLS del Geoportal**; **copia de casa del XLS** (plan D) | Se queda la base de ayer (y `rebuild-retry.yml` lo relanza a los 20 minutos, hasta 3 veces) |
 | Francia | `data.economie.gouv.fr` (JSON) | **XML oficial de roulez-eco** (`donnees.roulez-eco.fr/opendata/instantane`) | Se queda la base de ayer |
 | Portugal | DGEG (`PesquisarPostos`) | Ninguno público con precios (`ListarDadosPostos` no trae precios) | Se queda la base de ayer |
 | Italia | MIMIT (dos CSV) | Ninguno público | Se queda la base de ayer |
 
-Cada base guarda en la tabla `meta` la clave `source_via` (`principal`, `xls` o `xml`). El workflow la imprime y avisa con un `warning` cuando los datos de hoy vienen de un respaldo.
+Cada base guarda en la tabla `meta` la clave `source_via` (`principal`, `xls`, `casa`, `casa-xls` o `xml`). El workflow la imprime y avisa con un `warning` cuando los datos de hoy vienen de un respaldo.
 
 ## Plan C de España (XLS)
 
-`scripts/xls-to-snapshot.py` convierte el XLS del Geoportal al mismo JSON que da el REST. El XLS no trae identificadores (IDEESS, municipio, provincia, CCAA), así que se recuperan emparejando cada fila con la base anterior por coordenadas y dirección. Las gasolineras sin pareja (altas de las últimas horas) quedan fuera hasta que vuelva el REST. En una prueba se emparejaron 11.488 de 11.566 y los precios coincidían con los del REST. Necesita `python3` con `xlrd` (el workflow lo instala).
+`scripts/xls-to-snapshot.py` convierte el XLS del Geoportal al mismo JSON que da el REST. El XLS no trae identificadores (IDEESS, municipio, provincia, CCAA), así que se recuperan emparejando cada fila con la base anterior por coordenadas y dirección. En una prueba con el Excel del 10 de diciembre de 2026 se emparejaron 11.540 de 11.541.
+
+**Gasolineras provisionales.** Las que no tienen pareja (altas de las últimas horas) entran con un identificador provisional `x` + 10 caracteres de un hash de coordenadas y dirección, que es estable de un día a otro (acumulan histórico), siempre que su municipio ya esté en la base (de ahí salen los códigos de municipio, provincia y comunidad); si no, se dejan fuera. Cuando vuelve una fuente con identificadores reales, `reconcileProvisionalStations()` (en `scripts/sources.php`, llamada desde `runDaily`) las sustituye por la real, empareja por coordenadas y dirección (o por coordenadas si hay una sola candidata) y pasa el histórico de la provisional a la real sin pisar lo que esta ya tenía. **Limitación:** un favorito guardado en un móvil con el identificador provisional dejará de encontrarse cuando se reconcilie; las provisionales duran lo que dure la caída del REST. Pruebas: `tests/xls-snapshot-test.py` (con `tests/fixtures/preciosEESS_es-prueba.xls`) y `tests/espana-fuentes-test.php`.
+
+El Geoportal contesta 503 a ratos a las máquinas de GitHub, así que el Excel se descarga con 6 intentos y esperas de 20 a 100 segundos (unos 5 minutos).
+
+## Plan D de España (copia de casa)
+
+Un servidor doméstico ejecuta cada hora `scripts/home/fetch-spain.sh` (instrucciones en `scripts/home/README.md`), que baja el REST y el Excel del Ministerio y los sube a la release `home-es` (una *prerelease*, para que no pase a ser la «última» que enlaza la web) como `home-snapshot-es.json`, `home-preciosEESS_es.xls` y `home-snapshot-es.meta.json` (con `fetched_at`, `rest` y `xls`). El job de España los baja a la carpeta de `SPAIN_HOME_DIR`, y `scripts/sources.php` los usa solo si el REST y, después, el Excel descargado desde GitHub fallan, y solo si la copia tiene menos de 8 horas (`SPAIN_HOME_MAX_AGE_HOURS`). La copia del REST va antes que el Excel porque trae los identificadores reales. Lo que el servidor no consigue bajar se borra de la release para que una copia vieja no pase por reciente. El token del servidor es un token de GitHub de grano fino, solo con *Contents: Read and write* sobre este repositorio.
 
 ## Respaldo de Francia (XML)
 
