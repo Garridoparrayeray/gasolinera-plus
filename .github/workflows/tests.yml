@@ -73,6 +73,12 @@ jobs:
       - name: Static checks
         run: python tests/static-checks.py
 
+      - name: Unit tests (Spain backup sources)
+        run: |
+          pip install --quiet xlrd
+          php tests/espana-fuentes-test.php
+          python3 tests/xls-snapshot-test.py
+
       - name: Unit tests (hours, time zones)
         run: |
           node tests/osm-hours.test.mjs

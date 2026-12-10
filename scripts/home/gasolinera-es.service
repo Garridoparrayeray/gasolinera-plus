@@ -1,0 +1,9 @@
+[Unit]
+Description=Copia de los precios de España para Gasolinera+ (plan D)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Ajusta la ruta al script. Si lo instalas como servicio de sistema en vez de servicio de usuario, añade User=tu_usuario.
+ExecStart=%h/gasolinera/fetch-spain.sh

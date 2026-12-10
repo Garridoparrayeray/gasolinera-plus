@@ -210,7 +210,8 @@ function isoDateToHistParam(string $isoDate): string
 
 function fetchSnapshot(string $url): array
 {
-    $body = Http::get($url, 60);
+    // La dirección nueva del Ministerio a veces no llega a conectar desde GitHub y esperaba 60 s antes de pasar a la siguiente: 10 s de conexión bastan.
+    $body = Http::get($url, 60, [], 10);
     $data = json_decode($body, true);
     if (!is_array($data) || !isset($data['ListaEESSPrecio']) || !is_array($data['ListaEESSPrecio'])) {
         throw new \RuntimeException("respuesta inesperada de $url (no es el JSON de precios esperado)");
@@ -287,8 +288,21 @@ function fetchCountrySnapshot(?string $source, string $country, \PDO $pdo): arra
         try {
             return fetchSnapshotFirst([SOURCE_CURRENT, SOURCE_CURRENT_LEGACY]);
         } catch (\RuntimeException $e) {
-            fwrite(STDERR, "Aviso: el REST del Ministerio no responde ({$e->getMessage()}); plan C: XLS del Geoportal.\n");
-            return fetchSpainXls($pdo, $e);
+            // Orden: REST (2 direcciones) → copia de casa del REST (con identificadores reales) → XLS del Geoportal → copia de casa del XLS.
+            fwrite(STDERR, "Aviso: el REST del Ministerio no responde ({$e->getMessage()}); se prueba la copia de casa y el XLS del Geoportal.\n");
+            $home = spainHomeJson();
+            if ($home !== null) {
+                return $home;
+            }
+            try {
+                return fetchSpainXls($pdo, $e);
+            } catch (\RuntimeException $xlsError) {
+                $homeXls = spainHomeXls($pdo);
+                if ($homeXls !== null) {
+                    return $homeXls;
+                }
+                throw $xlsError;
+            }
         }
     }
     return fetchLocalOrRemote($source);
@@ -307,6 +321,12 @@ function runDaily(\PDO $pdo, ?string $source, string $country, int $minStations)
     }
 
     applySnapshot($pdo, $snapshot['estaciones'], $fechaIso, true);
+    if ($country === 'es' && !in_array($snapshot['via'] ?? 'principal', ['xls', 'casa-xls'], true)) {
+        $reconciled = reconcileProvisionalStations($pdo);
+        if ($reconciled > 0) {
+            echo "$reconciled gasolineras provisionales (creadas desde el XLS) sustituidas por la real\n";
+        }
+    }
 
     $stmt = $pdo->prepare('INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value');
     $stmt->execute(['last_snapshot_date', $fechaIso]);

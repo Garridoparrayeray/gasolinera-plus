@@ -6,7 +6,7 @@ class Http
 {
     
     
-    public static function get(string $url, int $timeoutSeconds = 8, array $headers = []): string
+    public static function get(string $url, int $timeoutSeconds = 8, array $headers = [], ?int $connectTimeoutSeconds = null): string
     {
         // Sin User-Agent, algunos servidores oficiales (el Ministerio de España) devuelven 503 a las peticiones automáticas
         // aunque el mismo fichero se descargue bien desde un navegador. Se identifica la aplicación, salvo que quien llama
@@ -21,6 +21,9 @@ class Http
             $headers[] = 'User-Agent: Mozilla/5.0 (compatible; GasolineraPlus/1.0; +https://gasolineraplus.app)';
         }
         $ch = curl_init($url);
+        if ($connectTimeoutSeconds !== null) {
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, $connectTimeoutSeconds);
+        }
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => $timeoutSeconds,

@@ -86,6 +86,19 @@ jobs:
         if: matrix.country == 'es'
         run: pip install --quiet xlrd || echo "::warning::No se pudo instalar xlrd; sin él no funciona el plan C de España"
 
+      - name: "Download the copy made at home (plan D de España)"
+        if: matrix.country == 'es'
+        run: |
+          # Un servidor de casa (scripts/home/fetch-spain.sh) sube a la release home-es una copia del REST y del Excel del Ministerio.
+          # Solo se usa si fallan el REST y el Excel desde aquí y si la copia tiene menos de 8 horas (lo decide scripts/sources.php).
+          mkdir -p "$RUNNER_TEMP/home"
+          if gh release download home-es -D "$RUNNER_TEMP/home" --clobber; then
+            echo "SPAIN_HOME_DIR=$RUNNER_TEMP/home" >> "$GITHUB_ENV"
+            echo "Copia de casa descargada: $(ls "$RUNNER_TEMP/home" | tr '\n' ' ')"
+          else
+            echo "::notice::Sin copia de casa (release home-es todavía no existe o está vacía)"
+          fi
+
       - name: Skip if the published snapshot is recent
         id: check
         run: |
@@ -123,7 +136,7 @@ jobs:
           VIA=$(python3 -c "import sqlite3; r = sqlite3.connect('$DB').execute(\"SELECT value FROM meta WHERE key = 'source_via'\").fetchone(); print(r[0] if r else 'principal')")
           echo "$C · origen de los datos: $VIA"
           if [ "$VIA" != "principal" ]; then
-            echo "::warning::$C: hoy los precios vienen del respaldo ($VIA), no de la fuente principal"
+            echo "::warning::$C: hoy los precios vienen del respaldo ($VIA: xls = Excel del Geoportal, casa = copia hecha en casa, casa-xls = Excel de la copia de casa), no de la fuente principal"
           fi
 
       - name: Save the monthly report snapshot
