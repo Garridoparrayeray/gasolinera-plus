@@ -1110,7 +1110,7 @@ Fuentes de datos de cada país; lo carga `build-database.php`.
 |---|---|---|
 | `countriesConfig` | — | Lee `config/countries.json`. |
 | `fuelSourceMap` | `string $country` | Mapa nombre del carburante en la fuente oficial → slug, a partir de `config/fuels.json`. |
-| `httpGetWithRetries` | `string $url, int $timeout` | Descarga con hasta 3 intentos y espera creciente. |
+| `httpGetWithRetries` | `string $url, int $timeout, int $attempts = 3, int $firstWait = 5` | Descarga con hasta `$attempts` intentos y espera creciente (`$firstWait` × el número de intento; no espera tras el último). El Excel de España la usa con 6 intentos y 20 s (unos 5 minutos). |
 | `snapshotNow` | — | Fecha y hora actuales en Madrid con el formato del Ministerio (`d/m/Y H:i:s`). |
 | `isRecentPrice` | `string $updatedAt` | Indica si un precio se actualizó en los últimos 10 días (los anteriores se descartan). |
 | `portugueseRange` | `?string $text` | Convierte un tramo horario de la DGEG en `HH:MM-HH:MM` (24 h → `00:00-23:59`; vacío si está cerrado). |
