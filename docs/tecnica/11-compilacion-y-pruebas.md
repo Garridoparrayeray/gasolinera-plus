@@ -86,6 +86,7 @@ Una rama **nunca** despliega a producción: el paso «Deploy to production» exi
 | Workflow | Cuándo | Qué hace |
 |---|---|---|
 | `check-production.yml` | Solo a mano | Mira producción desde fuera, como Google (ver abajo) |
+| `rebuild-retry.yml` | Tras `Rebuild schedule data` si acabó en fallo y no fue un push | Espera 20 minutos y relanza los trabajos que fallaron (como «Re-run failed jobs»), hasta 3 veces; no repite si ya hay una ejecución posterior buena |
 | `price-index.yml` | Tras `Rebuild schedule data` (si acabó bien y no fue un push), a diario a las 09:30, a mano y en pushes a `feat/**` que toquen los generadores | Matriz `es`/`pt`/`fr`: baja el índice ya publicado, añade los días que faltan (`--days`, 400 por defecto) y lo sube a las releases `price-index`, `price-index-pt` y `price-index-fr` |
 | `offline-maps.yml` | El día 3 de cada mes, a mano y en pushes a `feat/**` que toquen `tools/maps/**` | Extrae las regiones de los tres países de Protomaps y las publica en la release `offline-maps` junto con `index.json`; borra los ficheros que ya no figuran en el índice |
 | `road-graph.yml` | El día 2 de cada mes, a mano y en pushes a `feat/**` que toquen `tools/graph/**` | En un runner propio (`self-hosted, windows, osm`) construye el grafo de España, Canarias, Portugal y Francia, lo comprueba con `tests/router.test.mjs` y lo publica en `road-graph` (en `main`) o `road-graph-test` (otras ramas). En `main` también refresca marcas y horarios de OpenStreetMap de Francia y Portugal (`osm-fr.json`, `osm-pt.json`, en las releases `data-fr` y `data-pt`) |
