@@ -31,16 +31,18 @@ function fuelSourceMap(string $country): array
     return $map;
 }
 
-function httpGetWithRetries(string $url, int $timeout): string
+function httpGetWithRetries(string $url, int $timeout, int $attempts = 3, int $firstWait = 5): string
 {
     $lastError = null;
-    for ($attempt = 1; $attempt <= 3; $attempt++) {
+    for ($attempt = 1; $attempt <= $attempts; $attempt++) {
         try {
             return Http::get($url, $timeout);
         } catch (\RuntimeException $e) {
             $lastError = $e;
             fwrite(STDERR, "Intento $attempt fallido: " . $e->getMessage() . "\n");
-            sleep(5 * $attempt);
+            if ($attempt < $attempts) {
+                sleep($firstWait * $attempt);
+            }
         }
     }
     throw $lastError;
@@ -56,7 +58,9 @@ function fetchSpainXls(\PDO $pdo, \Throwable $restError): array
     $xls = tempnam(sys_get_temp_dir(), 'gp-xls-');
     $json = tempnam(sys_get_temp_dir(), 'gp-json-');
     try {
-        file_put_contents($xls, httpGetWithRetries(SOURCE_ES_XLS, 180));
+        // El Geoportal contesta 503 a ratos (también a las máquinas de GitHub) aunque el mismo fichero se descargue bien a mano, y es
+        // lo único que queda si el REST del Ministerio está caído: se insiste unos 5 minutos (6 intentos, esperas de 20 a 100 s).
+        file_put_contents($xls, httpGetWithRetries(SOURCE_ES_XLS, 180, 6, 20));
         $dbPath = (string)$pdo->query('PRAGMA database_list')->fetch(\PDO::FETCH_ASSOC)['file'];
         $command = 'python3 ' . escapeshellarg(__DIR__ . '/xls-to-snapshot.py') . ' ' . escapeshellarg($xls) . ' ' . escapeshellarg($dbPath) . ' ' . escapeshellarg($json) . ' 2>&1';
         exec($command, $output, $status);
