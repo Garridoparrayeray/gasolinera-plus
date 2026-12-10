@@ -84,6 +84,8 @@ Las fichas de `api/shell.php` solo se generan si no es una compilación nativa (
 
 ### Contenido propio de cada ficha
 
+**Desde el 10 de diciembre de 2026 las fichas llevan `noindex, follow` y no entran en el mapa de sitio.** El contenido propio que se describe aquí no bastó: de unos 16.000 caracteres de texto por ficha, solo unos 760 son de la gasolinera y el resto es la aplicación, así que dos fichas de Madrid se parecían un 98,6 % y Search Console seguía agrupando miles como «Duplicada: Google ha elegido una versión canónica diferente» (2,66 mil el 8 de diciembre, validación fallida). Los municipios y provincias, con un 85-93 % de texto propio, siguen indexándose. Para volver a indexar fichas habría que servirlas como las páginas de municipio (HTML ligero con un botón a la aplicación).
+
 Hasta diciembre de 2026 la ficha solo tenía propios el título, la descripción, el `h1` (oculto) y el JSON-LD: los datos se pintaban con JavaScript al abrir la ficha y el texto visible era el de la aplicación, igual en todas. Search Console agrupaba miles de fichas como «Duplicada: Google ha elegido una versión canónica diferente». Ahora `api/shell.php` manda el diálogo de la ficha (`station-modal`) ya relleno y abierto, con el mismo marcado que rellena `openStationModal`, y `Seo::stationCard` le da el contenido:
 
 - `h1` visible: la marca y « · municipio» (`.modal-title`). Es el único `h1` de la página; el `h1` oculto de la portada no sale en las fichas.
@@ -146,7 +148,7 @@ Cada entrada ocupa unos 200 bytes, así que ninguno se acerca a los 50 MB (el ma
 
 Detalles que conviene conocer:
 
-- Una ficha existente es `index, follow` aunque su precio no sea vigente. La condición de «vigente» solo decide si entra en el mapa de sitio; la indexación depende de que la gasolinera exista.
+- Una ficha existente es `noindex, follow` (ver «Contenido propio de cada ficha»); una que no existe da 404 con `noindex`. Las fichas no están en el mapa de sitio.
 - Las zonas y municipios usan el mismo `robots` aunque estén vacíos de precios: no hay una regla de `noindex` por falta de datos.
 - Las URLs de zona y municipio solo aceptan `[a-z0-9-]`; cualquier otra cosa da 404.
 
@@ -213,7 +215,8 @@ Los iconos tienen dirección propia (no se reutilizan los de la aplicación `ico
 | `/sitemap.xml` | 200 y exactamente 3 `<sitemap>` |
 | `/favicon.ico`, `/icons/favicon-48.png`, `-96`, `-192` | 200 y tipo de contenido `image/*` |
 | `/robots.txt` | 200 y contiene `Sitemap:` |
-| `/`, `/gasolineras`, `/pt/postos`, `/fr/stations-service`, `/gasolineras/albacete`, `/fr/stations-service/bas-rhin`, `/fr/stations/67360002` | 200 y `robots` que empieza por `index`; imprime el canonical |
+| `/`, `/gasolineras`, `/pt/postos`, `/fr/stations-service`, `/gasolineras/albacete`, `/fr/stations-service/bas-rhin` | 200 y `robots` que empieza por `index`; imprime el canonical |
+| `/fr/stations/67360002` | 200 y `robots` que empieza por `noindex` |
 | `/gasolineras/bas-rhin` y `/gasolineras/aveiro` | 301 con el `Location` esperado |
 | `/gasolineras/no-existe` | 404 |
 | `/api/stats/national` (España, `?pais=pt`, `?pais=fr`) y `/api/stations/near?...` | 200 |
@@ -253,7 +256,7 @@ Si se cambia de dominio, la propiedad y los envíos hay que rehacerlos (ver la �
 | Informe | Qué mirar |
 |---|---|
 | Sitemaps | Estado «Correcto» en `sitemap.xml` y en los tres hijos, URLs descubiertas cercanas a 13.300 / 3.500 / 9.660 y fecha de última lectura reciente |
-| Indexación de páginas | «Indexada» frente a «Descubierta, actualmente sin indexar» y «Rastreada, actualmente sin indexar». Es normal que muchas fichas queden en las dos últimas durante semanas |
+| Indexación de páginas | «Indexada» frente a «Descubierta, actualmente sin indexar» y «Rastreada, actualmente sin indexar». Las fichas salen como «Excluida por la etiqueta noindex», que es lo esperado; las páginas de municipio y provincia son las que deben indexarse |
 | Motivos de exclusión | «Excluida por la etiqueta noindex» es lo esperado para municipios de una sola gasolinera. «No encontrada (404)» y «Página con redirección» son normales para direcciones antiguas; no deberían crecer |
 | Inspección de URL | Para comprobar una dirección concreta: HTML rastreado, canonical elegido por Google y si es indexable |
 | Datos estructurados / Resultados enriquecidos | Errores de `GasStation`, `BreadcrumbList` o `ItemList` |
@@ -277,7 +280,7 @@ Entre el 21 y el 26 de octubre de 2026 la función de Vercel respondía 500 por 
 |---|---|
 | Dominio propio | El sitio vive en `gasolineraplus.app` (con redirección 308 desde `gasolineraplus.vercel.app`). Las URLs absolutas salen de `Seo::siteUrl()`. `js/native.js`, los flujos de comprobación y la app apuntan ya a `gasolineraplus.app`. Se debe mantener la redirección en Vercel, añadir la propiedad en Search Console y ejecutar «Cambio de dirección» |
 | `lastmod` | Todas las URLs de un mapa llevan la misma fecha (la última actualización de precios del país), no la fecha real de cambio de cada página. Google tiende a ignorar un `lastmod` que no distingue; sería mejor emitir una fecha por zona o por ficha cuando cambie el precio. `changefreq` y `priority` los ignora Google |
-| Fichas casi idénticas | Desde diciembre de 2026 cada ficha lleva en el HTML su contenido visible (ver «Contenido propio de cada ficha»), pero sigue compartiendo con las demás todo el texto de la aplicación. Si Search Console sigue agrupándolas, quedaría limitar el mapa a fichas con más señales o recortar el texto de la aplicación que se manda en las fichas |
+| Fichas casi idénticas | Resuelto con `noindex` el 10 de diciembre de 2026 (ver arriba). Antes: desde diciembre de 2026 cada ficha lleva en el HTML su contenido visible (ver «Contenido propio de cada ficha»), pero sigue compartiendo con las demás todo el texto de la aplicación. Si Search Console sigue agrupándolas, quedaría limitar el mapa a fichas con más señales o recortar el texto de la aplicación que se manda en las fichas |
 | Zona y municipio sin hreflang | Solo la portada y el índice enlazan sus versiones por país |
 | Ficha inexistente | `api/shell.php` responde 200 con `noindex`; un 404 real limpiaría antes el índice |
 | Enlaces externos | El sitio apenas tiene enlaces entrantes de otras webs. Sin ellos Google rastrea poco. Conviene registrarse en directorios, publicar el proyecto y enlazar desde páginas con autoridad |

@@ -902,7 +902,7 @@ Al recibir un mensaje `route`, el trabajador calcula la ruta y responde con el r
 
 | Función | Parámetros | Qué hace |
 |---|---|---|
-| `get` | `string $url, int $timeoutSeconds = 8, array $headers = []` | Descarga una URL con cURL (tiempo máximo y cabeceras opcionales) y devuelve el cuerpo o lanza una excepción. |
+| `get` | `string $url, int $timeoutSeconds = 8, array $headers = []` | Descarga una URL con cURL (tiempo máximo y cabeceras opcionales) y devuelve el cuerpo o lanza una excepción. Si quien llama no pone `User-Agent`, manda `Mozilla/5.0 (compatible; GasolineraPlus/1.0; +https://gasolineraplus.app)`. |
 
 ### `api/Core/RateLimit.php`
 

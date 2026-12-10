@@ -70,13 +70,18 @@ jobs:
           status, headers, body = get('/robots.txt')
           check('/robots.txt', status == 200 and b'Sitemap:' in body, str(status))
 
-          for path in ('/', '/gasolineras', '/pt/postos', '/fr/stations-service', '/it/distributori', '/gasolineras/albacete', '/fr/stations-service/bas-rhin', '/fr/stations/67360002'):
+          for path in ('/', '/gasolineras', '/pt/postos', '/fr/stations-service', '/it/distributori', '/gasolineras/albacete', '/fr/stations-service/bas-rhin'):
               status, headers, body = get(path)
               text = body.decode('utf8', 'replace')
               robots = re.search(r'<meta name="robots" content="([^"]+)"', text)
               canonical = re.search(r'<link rel="canonical" href="([^"]+)"', text)
               check(path, status == 200 and robots is not None and robots.group(1).startswith('index'),
                     f"{status} robots={robots.group(1) if robots else '-'} canonical={canonical.group(1).replace(BASE, '') if canonical else '-'}")
+
+          status, headers, body = get('/fr/stations/67360002')
+          text = body.decode('utf8', 'replace')
+          robots = re.search(r'<meta name="robots" content="([^"]+)"', text)
+          check('/fr/stations/67360002 (ficha: noindex)', status == 200 and robots is not None and robots.group(1).startswith('noindex'), f"{status} robots={robots.group(1) if robots else '-'}")
 
           for path, target in (('/gasolineras/bas-rhin', '/fr/stations-service/bas-rhin'), ('/gasolineras/aveiro', '/pt/postos/aveiro')):
               status, headers, body = get(path)

@@ -78,6 +78,10 @@ if (!$isNative) {
                 )), 160);
                 $ogUrl = $siteUrl . \Services\Seo::stationPath($ideess);
                 $canonicalUrl = $ogUrl;
+                // Desde diciembre de 2026 las fichas no se indexan: Search Console las agrupaba como duplicadas («Google eligió otra
+                // canónica distinta de la del usuario»), porque ~95 % del texto es la aplicación y solo ~5 % es de la gasolinera.
+                // Siguen funcionando para quien llega por un enlace, y los municipios y provincias (que sí tienen contenido propio) se indexan.
+                $robotsContent = 'noindex, follow';
                 $stationInsight = \Services\Seo::stationInsight($pdo, $station, $prices);
                 $stationInsightId = (string)$ideess;
 

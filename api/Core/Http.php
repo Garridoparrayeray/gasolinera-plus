@@ -8,6 +8,18 @@ class Http
     
     public static function get(string $url, int $timeoutSeconds = 8, array $headers = []): string
     {
+        // Sin User-Agent, algunos servidores oficiales (el Ministerio de España) devuelven 503 a las peticiones automáticas
+        // aunque el mismo fichero se descargue bien desde un navegador. Se identifica la aplicación, salvo que quien llama
+        // ponga la suya (el geocodificador y la fuente de Italia ya la ponen).
+        $hasAgent = false;
+        foreach ($headers as $header) {
+            if (stripos($header, 'User-Agent:') === 0) {
+                $hasAgent = true;
+            }
+        }
+        if (!$hasAgent) {
+            $headers[] = 'User-Agent: Mozilla/5.0 (compatible; GasolineraPlus/1.0; +https://gasolineraplus.app)';
+        }
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
