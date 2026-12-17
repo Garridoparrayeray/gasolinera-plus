@@ -1880,6 +1880,17 @@ html:not(.desktop) #country-switcher { top: calc(100% + 8px); left: var(--page-p
 html:not(.desktop) body { flex-wrap: wrap; }
 html:not(.desktop) plusa-footer[placement="web"] { flex: 0 0 100%; align-self: flex-end; max-width: var(--content-max); margin: 0 auto; }
 .desktop plusa-footer[placement="web"] { margin-left: var(--sidebar-w); }
+/* Móvil: el pie ocupa todo el ancho de la pantalla, sin los márgenes de la página (web y, en Info, instalada) */
+@media (max-width: 680px) {
+    html:not(.desktop) plusa-footer[placement="web"] {
+        flex: 0 0 calc(100% + 2 * var(--page-pad) + env(safe-area-inset-left) + env(safe-area-inset-right));
+        max-width: none;
+        margin: 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-right))) 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-left)));
+    }
+    html:not(.desktop) #view-about > plusa-footer[placement="app"] {
+        margin: 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-right))) 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-left)));
+    }
+}
 .desktop #view-about > plusa-footer { column-span: all; }
 
 /* Coche: icono y color, selector en la lista y elección en el formulario */
