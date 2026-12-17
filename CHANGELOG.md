@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.10.2
+
+### Cambios
+- La app de Android ya incluye el enlace del pie a la transparencia de Plusa, en el idioma de la app; la versión 1.10.1 salió sin él.
+- En iPhone, los campos de texto ya no hacen que Safari amplíe la página al tocarlos.
+- En el garaje, en iPhone, un aviso explica que Safari puede borrar los datos si la web no está instalada en la pantalla de inicio.
+
 ## 1.10.1
 
 ### Cambios
