@@ -3,7 +3,7 @@ import { launch, sleep } from './cdp.mjs';
 
 const s = await launch(Number(process.env.CDP_PORT || 9397));
 const { ev, go, check, waitFor } = s;
-s.ignoreHttp = /api\.github\.com|github\.com|price-index|__fake/;
+s.ignoreHttp = /api\.github\.com|github\.com|price-index|__fake|zone-comparison/;
 await s.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 
 const cases = [

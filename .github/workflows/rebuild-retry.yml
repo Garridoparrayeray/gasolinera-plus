@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 35
     env:
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
       RUN_ID: ${{ github.event.workflow_run.id }}
       CREATED: ${{ github.event.workflow_run.created_at }}
       ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
