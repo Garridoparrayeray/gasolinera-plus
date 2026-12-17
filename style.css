@@ -1880,15 +1880,16 @@ html:not(.desktop) #country-switcher { top: calc(100% + 8px); left: var(--page-p
 html:not(.desktop) body { flex-wrap: wrap; }
 html:not(.desktop) plusa-footer[placement="web"] { flex: 0 0 100%; align-self: flex-end; max-width: var(--content-max); margin: 0 auto; }
 .desktop plusa-footer[placement="web"] { margin-left: var(--sidebar-w); }
-/* Móvil: el pie ocupa todo el ancho de la pantalla, sin los márgenes de la página (web y, en Info, instalada) */
+/* Móvil: el pie ocupa todo el ancho y baja hasta la barra de secciones, sin los márgenes de la página (web y, en Info, instalada).
+   Los -21 px son lo que el body reserva de más bajo la barra (88 px frente a sus 67); en Info se suman los 24 px del margen de la vista. */
 @media (max-width: 680px) {
     html:not(.desktop) plusa-footer[placement="web"] {
         flex: 0 0 calc(100% + 2 * var(--page-pad) + env(safe-area-inset-left) + env(safe-area-inset-right));
         max-width: none;
-        margin: 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-right))) 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-left)));
+        margin: 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-right))) -21px calc(-1 * (var(--page-pad) + env(safe-area-inset-left)));
     }
     html:not(.desktop) #view-about > plusa-footer[placement="app"] {
-        margin: 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-right))) 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-left)));
+        margin: 0 calc(-1 * (var(--page-pad) + env(safe-area-inset-right))) -45px calc(-1 * (var(--page-pad) + env(safe-area-inset-left)));
     }
 }
 .desktop #view-about > plusa-footer { column-span: all; }
