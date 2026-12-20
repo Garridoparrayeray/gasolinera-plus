@@ -755,7 +755,11 @@
   "Rutas, tu garaje, avisos y mapas sin conexión.": "Ibilbideak, zure garajea, abisuak eta konexiorik gabeko mapak.",
   "Descargar en Google Play": "Deskargatu Google Play-n",
   "Gasolinera+ en Google Play": "Gasolinera+ Google Play-n",
-  "¿Querías decir:": "Hau esan nahi zenuen:"
+  "¿Querías decir:": "Hau esan nahi zenuen:",
+  "Gasolinera+ es gratis y sin anuncios": "Gasolinera+ doakoa da eta iragarkirik gabea",
+  "Si te ahorra dinero en cada depósito, puedes invitarme a un café. Ayuda a mantenerla.": "Depositu bakoitzean dirua aurrezten badizu, kafe bat gonbida dezakezu. Mantentzen laguntzen du.",
+  "¿Te ha ahorrado dinero?": "Dirua aurreztu al dizu?",
+  "Invítame a un café": "Gonbidatu nazazu kafe batera"
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km geldialdiagatik)",

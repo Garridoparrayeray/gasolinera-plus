@@ -53,6 +53,7 @@ for (const size of sizes.filter((x) => !sizeFilter || sizeFilter.includes(x.n)))
     check(`${tag} buscar "irun" no empieza por Pamplona y ofrece «Pamplona/Iruña»`, (await ev("(() => { const note = document.getElementById('stations-also-note'); return note.hidden === false && note.textContent.includes('Pamplona/Iruña') && !document.querySelector('#stations-list li').textContent.includes('Pamplona'); })()")) === true);
     check(`${tag} buscar "bilbao" da resultados`, await search('bilbao'));
     check(`${tag} buscar "bilbao" no ofrece otro municipio`, (await ev("document.getElementById('stations-also-note').hidden")) === true);
+    check(`${tag} Ko-fi: línea bajo los resultados y tarjeta en Info`, (await ev("(() => { const note = document.getElementById('support-note'); const card = document.getElementById('support-card'); return note.hidden === false && note.querySelector('a').href.startsWith('https://ko-fi.com/') && card !== null && card.querySelector('a').href.startsWith('https://ko-fi.com/'); })()")) === true);
     check(`${tag} abre la ficha de una gasolinera`, await openFirstStation());
     check(`${tag} la ficha cambia la URL`, (await ev('location.pathname')).startsWith('/stations/'));
     check(`${tag} la ficha tiene horario`, (await ev("document.getElementById('modal-horario').textContent.length")) > 3);

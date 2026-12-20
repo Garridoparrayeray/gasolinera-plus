@@ -77,6 +77,7 @@
         stationsEmpty: document.getElementById('stations-empty'),
         stationsGeocodedNote: document.getElementById('stations-geocoded-note'),
         stationsAlsoNote: document.getElementById('stations-also-note'),
+        supportNote: document.getElementById('support-note'),
         paginationNav: document.getElementById('stations-pagination'),
         paginationPrev: document.getElementById('pagination-prev'),
         paginationNext: document.getElementById('pagination-next'),
@@ -1259,6 +1260,9 @@
             el.stationsAlsoNote.hidden = true;
         }
         renderAlsoMatches(data.alsoMatches, pageNumber);
+        if (el.supportNote) {
+            el.supportNote.hidden = !(state.currentStations.length > 0);
+        }
 
         renderList(state.currentStations);
         updatePaginationControls();

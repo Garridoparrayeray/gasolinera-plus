@@ -639,7 +639,11 @@
   "Rutas, tu garaje, avisos y mapas sin conexión.": "Rotas, a sua garagem, alertas e mapas offline.",
   "Descargar en Google Play": "Descarregar no Google Play",
   "Gasolinera+ en Google Play": "Gasolinera+ no Google Play",
-  "¿Querías decir:": "Queria dizer:"
+  "¿Querías decir:": "Queria dizer:",
+  "Gasolinera+ es gratis y sin anuncios": "A Gasolinera+ é grátis e sem anúncios",
+  "Si te ahorra dinero en cada depósito, puedes invitarme a un café. Ayuda a mantenerla.": "Se lhe poupa dinheiro em cada depósito, pode convidar-me para um café. Ajuda a mantê-la.",
+  "¿Te ha ahorrado dinero?": "Poupou-lhe dinheiro?",
+  "Invítame a un café": "Convide-me para um café"
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km pela paragem)",
