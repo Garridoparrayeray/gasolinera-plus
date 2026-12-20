@@ -276,6 +276,45 @@ const GPNative = (() => {
         note.hidden = isNative() || standalone || !isIos;
     }
 
+    const PLAY_BANNER_KEY = 'gasolinera_play_banner_closed';
+    const PLAY_BANNER_PAUSE_MS = 7 * 24 * 60 * 60 * 1000;
+
+    function isIosDevice() {
+        const ua = navigator.userAgent;
+        return /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function playBannerPaused() {
+        try {
+            const closedAt = Number(localStorage.getItem(PLAY_BANNER_KEY));
+            return closedAt > 0 && Date.now() - closedAt < PLAY_BANNER_PAUSE_MS;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    // Aviso de Google Play en la pantalla principal: solo en la web (no en la app, ni instalada, ni en iPhone) y,
+    // si se cierra, vuelve a los 7 días.
+    function setupPlayBanner() {
+        const banner = document.getElementById('play-banner');
+        if (!banner) {
+            return;
+        }
+        const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isNative() || standalone || isIosDevice() || playBannerPaused()) {
+            return;
+        }
+        banner.hidden = false;
+        document.getElementById('play-banner-close').addEventListener('click', () => {
+            banner.hidden = true;
+            try {
+                localStorage.setItem(PLAY_BANNER_KEY, String(Date.now()));
+            } catch (error) {
+                // Sin almacenamiento, el aviso solo se cierra esta vez
+            }
+        });
+    }
+
     function setupGetApp() {
         const section = document.getElementById('get-app');
         if (!section) {
@@ -287,7 +326,7 @@ const GPNative = (() => {
             return;
         }
         const ua = navigator.userAgent;
-        const isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isIos = isIosDevice();
         const isAndroid = /Android/.test(ua);
         const androidLink = document.getElementById('get-app-android');
         const iosButton = document.getElementById('get-app-ios');
@@ -367,6 +406,7 @@ const GPNative = (() => {
 
     setupNativeShell();
     document.addEventListener('DOMContentLoaded', setupGetApp);
+    document.addEventListener('DOMContentLoaded', setupPlayBanner);
     document.addEventListener('DOMContentLoaded', setupGarageIosNote);
 
     return {

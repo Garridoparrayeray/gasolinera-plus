@@ -3,6 +3,7 @@ require_once __DIR__ . '/Core/Country.php';
 require_once __DIR__ . '/Services/Seo.php';
 
 $isNative = getenv('GP_NATIVE') === '1';
+$playStoreUrl = 'https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus';
 $siteUrl = \Services\Seo::siteUrl();
 $pageLang = \Services\Seo::lang();
 $ogTitle = \Services\Seo::t('seo.home.title');
@@ -378,9 +379,17 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
 <?php endif; ?>
             </span>
 <?php if (!$isNative): ?>
-            <p class="sidebar-note">Viajes, avisos y mapas sin conexión, en la <a href="https://github.com/Garridoparrayeray/gasolinera-plus/releases/latest" target="_blank" rel="noopener">app para Android</a>.</p>
+            <p class="sidebar-note">Viajes, avisos y mapas sin conexión, en la <a href="<?= $playStoreUrl ?>&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsidebar" target="_blank" rel="noopener">app para Android</a>.</p>
 <?php endif; ?>
         </header>
+
+<?php if (!$isNative): ?>
+        <div id="play-banner" role="region" aria-label="Gasolinera+ en Google Play" data-nosnippet hidden>
+            <p><strong>Gasolinera+ ya está en Google Play.</strong> Rutas, tu garaje, avisos y mapas sin conexión.</p>
+            <a id="play-banner-link" class="pill pill--primary" href="<?= $playStoreUrl ?>&amp;referrer=utm_source%3Dweb%26utm_medium%3Dbanner" target="_blank" rel="noopener">Descargar en Google Play</a>
+            <button id="play-banner-close" type="button" aria-label="Cerrar aviso">&times;</button>
+        </div>
+<?php endif; ?>
 
         <p id="update-banner" role="status" hidden>
             <span>Hay un parche nuevo de Gasolinera+ (<span id="update-version"></span>). <a id="update-link" href="#" target="_blank" rel="noopener">Ver novedades y descargar</a></span>
@@ -903,7 +912,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
                     <div class="store-block">
                         <h4>Android</h4>
                         <p>La app completa, con todas las funciones de la lista.</p>
-                        <a class="pill pill--primary" href="https://github.com/Garridoparrayeray/gasolinera-plus/releases/latest" target="_blank" rel="noopener">Descargar para Android</a>
+                        <a class="pill pill--primary" href="<?= $playStoreUrl ?>&amp;referrer=utm_source%3Dweb%26utm_medium%3Dinfo" target="_blank" rel="noopener">Descargar para Android</a>
                     </div>
                     <div class="store-block" id="store-iphone">
                         <h4>iPhone</h4>
@@ -1021,7 +1030,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
             <h3 id="get-app-title">Gasolinera+ como app</h3>
             <p>Instálala para usarla sin navegador, con rutas, tu garaje y tus viajes.</p>
             <div id="get-app-actions">
-                <a id="get-app-android" class="pill" href="https://github.com/Garridoparrayeray/gasolinera-plus/releases/latest" target="_blank" rel="noopener">Descargar para Android</a>
+                <a id="get-app-android" class="pill" href="<?= $playStoreUrl ?>&amp;referrer=utm_source%3Dweb%26utm_medium%3Dget-app" target="_blank" rel="noopener">Descargar para Android</a>
                 <button id="get-app-ios" type="button" class="pill">Instalar en iPhone</button>
                 <button id="get-app-desktop" type="button" class="pill" hidden>Instalar en el ordenador</button>
             </div>
@@ -1051,7 +1060,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
             </nav>
             <nav aria-label="La app">
                 <h2>La app</h2>
-                <a href="https://github.com/Garridoparrayeray/gasolinera-plus/releases/latest" target="_blank" rel="noopener">Descargar para Android</a>
+                <a href="<?= $playStoreUrl ?>&amp;referrer=utm_source%3Dweb%26utm_medium%3Dmenu" target="_blank" rel="noopener">Descargar para Android</a>
                 <button type="button" data-view="about" data-target="store-iphone">Instalar en iPhone</button>
                 <a href="/docs/guia-usuario.pdf" target="_blank" rel="noopener">Guía de uso en PDF</a>
                 <button type="button" data-view="about" data-target="feedback-message">Sugerencias y errores</button>
