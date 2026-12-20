@@ -21,6 +21,7 @@ await go('/', 2000);
 await ev("document.getElementById('view-garage-btn').click()");
 check('en Safari de iPhone el aviso sale en el garaje', (await ev("document.getElementById('garage-ios-note').hidden")) === false);
 check('y explica cómo evitarlo', (await ev("document.getElementById('garage-ios-note').textContent")).includes('Añadir a pantalla de inicio'));
+check('en Safari de iPhone no sale el aviso de Google Play', (await ev("document.getElementById('play-banner').hidden")) === true);
 
 s.where = 'francés';
 await go('/?pais=fr&lang=fr', 2500);

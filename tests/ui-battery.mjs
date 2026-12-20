@@ -43,6 +43,9 @@ for (const size of sizes.filter((x) => !sizeFilter || sizeFilter.includes(x.n)))
     check(`${tag} seccion para instalar la app`, (await ev("!document.getElementById('get-app').hidden && !document.getElementById('get-app-desktop').hidden && document.getElementById('get-app-android').hidden && document.getElementById('get-app-ios').hidden")) === true, await ev("['get-app','get-app-desktop','get-app-android','get-app-ios'].map((id) => id + '=' + document.getElementById(id).hidden).join(' ') + ' ' + navigator.userAgent + ' ' + navigator.platform + ' ' + navigator.maxTouchPoints"));
     await ev("document.getElementById('get-app-desktop').click()");
     check(`${tag} instrucciones de instalacion al pulsar`, (await ev("!document.getElementById('get-app-desktop-help').hidden")) === true);
+    check(`${tag} aviso de Google Play en la pantalla principal`, (await ev("(() => { const banner = document.getElementById('play-banner'); return banner.hidden === false && banner.querySelector('a').href.startsWith('https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus'); })()")) === true);
+    await ev("document.getElementById('play-banner-close').click()");
+    check(`${tag} el aviso de Google Play se cierra y queda anotado`, (await ev("document.getElementById('play-banner').hidden === true && Number(localStorage.getItem('gasolinera_play_banner_closed')) > 0")) === true);
 
     s.where = `${tag}/buscar`;
     check(`${tag} buscar "bilbao" da resultados`, await search('bilbao'));
