@@ -108,6 +108,18 @@ if village.get('geocodedFrom'):
 else:
     skips.append('fallback geocodificado (Nominatim no respondio)')
 
+# El nombre exacto de un municipio (Irun) pone primero a ese municipio; Iruña, que sin la ñ es «iruna», queda como sugerencia
+if DB.execute("SELECT COUNT(*) FROM stations WHERE municipio_normalizado = 'irun'").fetchone()[0] > 0 and DB.execute("SELECT COUNT(*) FROM stations WHERE municipio_normalizado LIKE '%/iruna'").fetchone()[0] > 0:
+    exact = get('/api/stations/search?q=irun&limit=30') or {}
+    exact_rows = exact.get('stations', [])
+    check(len(exact_rows) > 0 and all(s['municipio'] != 'Pamplona/Iruña' for s in exact_rows), 'search irun: salen gasolineras de Pamplona/Iruña entre las de Irun')
+    check(any(s['municipio'] == 'Irun' for s in exact_rows), 'search irun: faltan las de Irun')
+    check(any(m['municipio'] == 'Pamplona/Iruña' for m in exact.get('alsoMatches', [])), 'search irun: no ofrece Pamplona/Iruña como sugerencia')
+    pamplona = get('/api/stations/search?q=pamplona&limit=5') or {}
+    check(any(s['municipio'] == 'Pamplona/Iruña' for s in pamplona.get('stations', [])), 'search pamplona: el nombre en castellano deja de encontrar Pamplona/Iruña')
+else:
+    skips.append('search irun / Iruña (la base no tiene esos municipios)')
+
 places = (get('/api/stations/suggest-places?q=bilb') or {}).get('places', [])
 check(any(p['label'].lower().startswith('bilb') for p in places), 'suggest-places: no sugiere Bilbao')
 

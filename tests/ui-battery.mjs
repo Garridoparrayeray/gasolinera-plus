@@ -48,7 +48,11 @@ for (const size of sizes.filter((x) => !sizeFilter || sizeFilter.includes(x.n)))
     check(`${tag} el aviso de Google Play se cierra y queda anotado`, (await ev("document.getElementById('play-banner').hidden === true && Number(localStorage.getItem('gasolinera_play_banner_closed')) > 0")) === true);
 
     s.where = `${tag}/buscar`;
+    // El nombre exacto de un municipio (Irun) enseña primero sus gasolineras y ofrece Iruña (Pamplona) aparte
+    await search('irun');
+    check(`${tag} buscar "irun" no empieza por Pamplona y ofrece «Pamplona/Iruña»`, (await ev("(() => { const note = document.getElementById('stations-also-note'); return note.hidden === false && note.textContent.includes('Pamplona/Iruña') && !document.querySelector('#stations-list li').textContent.includes('Pamplona'); })()")) === true);
     check(`${tag} buscar "bilbao" da resultados`, await search('bilbao'));
+    check(`${tag} buscar "bilbao" no ofrece otro municipio`, (await ev("document.getElementById('stations-also-note').hidden")) === true);
     check(`${tag} abre la ficha de una gasolinera`, await openFirstStation());
     check(`${tag} la ficha cambia la URL`, (await ev('location.pathname')).startsWith('/stations/'));
     check(`${tag} la ficha tiene horario`, (await ev("document.getElementById('modal-horario').textContent.length")) > 3);

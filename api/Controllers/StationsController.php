@@ -156,11 +156,16 @@ class StationsController
             }
         }
 
+        $alsoMatches = [];
+        if (isset($page['alsoMatches'])) {
+            $alsoMatches = $page['alsoMatches'];
+        }
         Response::json([
             'stations' => $page['items'],
             'total' => $page['total'],
             'hasMore' => ($offset + count($page['items'])) < $page['total'],
             'geocodedFrom' => $geocodedFrom,
+            'alsoMatches' => $alsoMatches,
             'attribution' => $config['attribution'],
         ]);
     }

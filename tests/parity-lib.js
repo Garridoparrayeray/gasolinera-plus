@@ -12,6 +12,8 @@
         { q: 'plaza', place: false },
         { q: 'getxo', place: true },
         { q: '48001', place: true },
+        { q: 'irun', place: true },
+        { q: 'iruña', place: true },
     ];
     const DISTANCE_TOLERANCE_KM = 0.02;
 

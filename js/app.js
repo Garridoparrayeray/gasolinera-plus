@@ -76,6 +76,7 @@
         modalRoute: document.getElementById('modal-route'),
         stationsEmpty: document.getElementById('stations-empty'),
         stationsGeocodedNote: document.getElementById('stations-geocoded-note'),
+        stationsAlsoNote: document.getElementById('stations-also-note'),
         paginationNav: document.getElementById('stations-pagination'),
         paginationPrev: document.getElementById('pagination-prev'),
         paginationNext: document.getElementById('pagination-next'),
@@ -516,6 +517,7 @@
         state.stationsPage = 1;
         el.backToNearby.hidden = true;
         el.stationsGeocodedNote.hidden = true;
+        el.stationsAlsoNote.hidden = true;
         loadStationsPage(1);
     }
 
@@ -987,6 +989,7 @@
     async function backToNearby() {
         el.searchInput.value = '';
         el.stationsGeocodedNote.hidden = true;
+        el.stationsAlsoNote.hidden = true;
         if (state.userLat === null) {
             showSearchPrompt();
             return;
@@ -1184,6 +1187,32 @@
         return { ...data, geocodedFrom: state.stationsQuery, geocodedKm: radius };
     }
 
+    // «¿Querías decir…?»: al escribir el nombre exacto de un municipio (Irun) salen primero sus gasolineras, y los municipios
+    // que solo lo contienen (Pamplona/Iruña) se ofrecen aquí. Solo en la primera página.
+    function renderAlsoMatches(matches, pageNumber) {
+        const note = el.stationsAlsoNote;
+        note.textContent = '';
+        if (!Array.isArray(matches) || matches.length === 0 || pageNumber > 1) {
+            note.hidden = true;
+            return;
+        }
+        const label = document.createElement('span');
+        label.textContent = '¿Querías decir:';
+        note.appendChild(label);
+        matches.forEach((match) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'pill';
+            button.textContent = match.municipio;
+            button.addEventListener('click', () => {
+                el.searchInput.value = match.municipio;
+                performSearch(match.municipio);
+            });
+            note.appendChild(button);
+        });
+        note.hidden = false;
+    }
+
     async function loadStationsPage(pageNumber) {
         const requestKey = stationsRequestKey(pageNumber);
         if (state.stationsLoading) {
@@ -1227,7 +1256,9 @@
             el.stationsGeocodedNote.hidden = false;
         } else {
             el.stationsGeocodedNote.hidden = true;
+            el.stationsAlsoNote.hidden = true;
         }
+        renderAlsoMatches(data.alsoMatches, pageNumber);
 
         renderList(state.currentStations);
         updatePaginationControls();
@@ -2521,6 +2552,7 @@
     el.searchNearby.addEventListener('click', () => {
         el.searchInput.value = '';
         el.stationsGeocodedNote.hidden = true;
+        el.stationsAlsoNote.hidden = true;
         if (state.userLat === null) {
             requestGeolocation();
         } else {

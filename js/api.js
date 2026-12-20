@@ -174,7 +174,8 @@ const OfflineEngine = (() => {
             return capForMap(stations);
         },
         search: async ({ q, lat, lon, radius, sort = 'price', fuel = 'gasoleo_a', open, offset = 0, limit = 20 }) => {
-            const data = applyFilters(await loadData(), fuel, open);
+            const everything = await loadData();
+            const data = applyFilters(everything, fuel, open);
             const nq = normalize(q);
             const rawQuery = (q || '').trim();
             const hasLocation = lat !== undefined && lat !== null && lon !== undefined && lon !== null;
@@ -182,11 +183,19 @@ const OfflineEngine = (() => {
             const tokens = nq.split(/\s+/).filter((token) => token !== '');
             const radiusKm = Number(radius);
 
+            // El nombre de un municipio vale entero o por partes: «Pamplona/Iruña» es «pamplona» y es «iruna» (igual que el servidor)
+            function nameMatches(name) {
+                return name === nq || name.split('/').includes(nq);
+            }
+            // Si lo escrito es exactamente el nombre de un municipio (Irun), salen primero las de ese municipio y no las de otros
+            // que solo lo contienen (Iruña, que sin la ñ es «iruna») ni las que lo llevan en la dirección (la carretera «Madrid-Irún»)
+            const exactMunicipality = nq.length >= 2 && everything.some((s) => nameMatches(normalize(s.municipio)));
+
             function relevance(s) {
                 const muni = normalize(s.municipio);
                 const loc = normalize(s.localidad);
                 const cp = String(s.cp || '');
-                if (muni === nq || loc === nq || cp === rawQuery) {
+                if (nameMatches(muni) || loc === nq || cp === rawQuery) {
                     return 0;
                 }
                 if (muni.startsWith(nq) || loc.startsWith(nq)) {
@@ -208,6 +217,8 @@ const OfflineEngine = (() => {
             }
 
             const matches = [];
+            const apart = [];
+            const apartMunicipalities = new Map();
             for (const s of data) {
                 const hit = normalize(s.rotulo).includes(nq) || normalize(s.rotulo).replace(/ /g, '').includes(compactQuery) || normalize(s.municipio).includes(nq)
                     || normalize(s.localidad).includes(nq) || normalize(s.direccion).includes(nq)
@@ -225,8 +236,22 @@ const OfflineEngine = (() => {
                     distanciaKm = Math.round(haversine(lat, lon, s.lat, s.lon) * 100) / 100;
                 }
                 const rel = relevance(s);
+                if (exactMunicipality && rel !== 0) {
+                    apart.push({ station: s, relevance: rel, distanciaKm, beyondRadius: false });
+                    if ((rel === 1 || rel === 3) && normalize(s.municipio).includes(nq)) {
+                        apartMunicipalities.set(s.municipio, (apartMunicipalities.get(s.municipio) || 0) + 1);
+                    }
+                    continue;
+                }
                 const beyondRadius = hasLocation && radiusKm > 0 && rel > 3 && distanciaKm > radiusKm;
                 matches.push({ station: s, relevance: rel, distanciaKm, beyondRadius });
+            }
+            let alsoMatches = [];
+            if (exactMunicipality && matches.length === 0 && apart.length > 0) {
+                // Con los filtros de ahora no queda ninguna del municipio: se enseña lo demás en vez de dejar la lista vacía
+                matches.push(...apart);
+            } else if (exactMunicipality) {
+                alsoMatches = [...apartMunicipalities.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([municipio, count]) => ({ municipio, count }));
             }
             // Una búsqueda por nombre respeta el radio mientras haya coincidencias dentro; si no hay ninguna, se enseñan las de fuera.
             const withinRadius = matches.filter((entry) => !entry.beyondRadius);
@@ -249,7 +274,7 @@ const OfflineEngine = (() => {
                 return priceOrMax(a.station, fuel) - priceOrMax(b.station, fuel);
             });
 
-            return page(matches.map((entry) => listItem(entry.station, entry.distanciaKm)), offset, limit);
+            return { ...page(matches.map((entry) => listItem(entry.station, entry.distanciaKm)), offset, limit), alsoMatches };
         },
         station: async (ideess) => {
             const data = await loadData();

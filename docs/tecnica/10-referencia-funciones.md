@@ -69,6 +69,7 @@ Los módulos JavaScript son funciones autoejecutadas: las funciones que se lista
 | `fetchSearchSuggestions` | `query` | Pide sugerencias de lugares y las pinta si el texto no cambió mientras tanto. |
 | `renderSearchSuggestions` | `places` | Dibuja los botones de sugerencia; al pulsar uno lanza la búsqueda. |
 | `stationsRequestKey` | `pageNumber` | Clave (texto JSON) que identifica una petición de lista: modo, texto, ubicación, filtros y página. Sirve para ignorar peticiones idénticas. |
+| `renderAlsoMatches` | `matches, pageNumber` | Pinta «¿Querías decir…?» con los municipios que solo contienen lo buscado (`alsoMatches`); al pulsar uno lo busca. Solo en la primera página. |
 | `loadStationsPage` | `pageNumber` | Carga una página de resultados (cercanas o búsqueda). Evita cargas repetidas con la clave de petición, deja como máximo una pendiente, muestra estado y refresca lista y mapa. |
 | `updatePaginationControls` | — | Habilita o deshabilita Anterior y Siguiente y escribe «Página x de y». |
 | `fuelPriceLabel` | `station, fuelSlug` | Precio de un carburante en una gasolinera, formateado con tendencia, o nulo si no lo vende. |
@@ -955,6 +956,8 @@ Al recibir un mensaje `route`, el trabajador calcula la ruta y responde con el r
 | `suggestPlaces` | `string $query, int $limit` | Hasta N municipios y localidades cuyo nombre empieza por el texto. |
 | `looksLikePlaceQuery` | `string $query` | Indica si el texto coincide con el inicio de algún municipio o localidad. |
 | `relevanceScore` | `array $row, string $normalizedQuery, string $rawQuery` | Relevancia de una fila para el texto buscado (0 a 5). |
+| `nameMatches` | `string $normalizedName, string $normalizedQuery` | El nombre de un municipio entero o por partes («Pamplona/Iruña» vale como «pamplona» y como «iruna»). |
+| `hasExactMunicipality` | `string $normalized` | Hay algún municipio que se llama exactamente así: la búsqueda enseña solo ese y ofrece los demás en `alsoMatches`. |
 | `withinBounds` | — | Puntos del mapa dentro de una caja, con tope y muestreo. |
 | `batchFuelPrices` | `array $ideessList, string $fuel` | Precios de un carburante para una lista de gasolineras. |
 | `find` | `string $ideess` | Ficha completa de una gasolinera con todos sus precios, tendencias y horario (descrito con su hora local). |
