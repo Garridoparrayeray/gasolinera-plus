@@ -754,7 +754,8 @@
   "Gasolinera+ ya está en Google Play.": "Gasolinera+ Google Play-n dago jada.",
   "Rutas, tu garaje, avisos y mapas sin conexión.": "Ibilbideak, zure garajea, abisuak eta konexiorik gabeko mapak.",
   "Descargar en Google Play": "Deskargatu Google Play-n",
-  "Gasolinera+ en Google Play": "Gasolinera+ Google Play-n"
+  "Gasolinera+ en Google Play": "Gasolinera+ Google Play-n",
+  "¿Querías decir:": "Hau esan nahi zenuen:"
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km geldialdiagatik)",

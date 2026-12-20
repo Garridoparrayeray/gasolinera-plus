@@ -638,7 +638,8 @@
   "Gasolinera+ ya está en Google Play.": "Gasolinera+ est maintenant sur Google Play.",
   "Rutas, tu garaje, avisos y mapas sin conexión.": "Itinéraires, votre garage, alertes et cartes hors ligne.",
   "Descargar en Google Play": "Télécharger sur Google Play",
-  "Gasolinera+ en Google Play": "Gasolinera+ sur Google Play"
+  "Gasolinera+ en Google Play": "Gasolinera+ sur Google Play",
+  "¿Querías decir:": "Vous vouliez dire :"
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km pour l'arrêt)",

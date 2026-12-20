@@ -108,6 +108,10 @@ header {
     cursor: pointer;
 }
 
+/* «¿Querías decir…?»: municipios que contienen lo buscado (Irun / Iruña), debajo de los resultados del nombre exacto */
+#stations-also-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.9rem; }
+#stations-also-note[hidden] { display: none; }
+
 /* Aviso de Google Play (solo web, no en iPhone ni instalada): naranja de la marca, con el botón oscuro */
 #play-banner {
     display: flex;

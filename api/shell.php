@@ -523,6 +523,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
 
         <section id="view-list">
             <p id="stations-geocoded-note" hidden></p>
+            <p id="stations-also-note" hidden></p>
             <div id="stations-head" class="desktop-only" aria-hidden="true">
                 <span>Gasolinera</span>
                 <span id="stations-head-primary">Gasóleo A</span>

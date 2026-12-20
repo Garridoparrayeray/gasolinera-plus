@@ -63,13 +63,17 @@ Además:
 
 | Valor | Condición |
 |---|---|
-| 0 | Municipio o localidad exactamente igual al texto, o CP exacto |
+| 0 | Municipio (entero o por partes: «Pamplona/Iruña» vale como «pamplona» y como «iruna») o localidad exactamente igual al texto, o CP exacto |
 | 1 | Municipio o localidad empieza por el texto |
 | 2 | CP empieza por el texto |
 | 3 | Municipio o localidad contiene el texto; o, con varias palabras, alguna palabra aparece en el municipio o la localidad |
 | 4 | El rótulo contiene el texto |
 | 5 | Resto |
 | 6 | Gasolinera añadida por proximidad a un lugar (solo servidor) |
+
+### Nombre exacto de un municipio
+
+Como la búsqueda quita las tildes y convierte la «ñ» en «n», «irun» está dentro de «iruna» (Pamplona/Iruña) y de las direcciones «Madrid-Irún» de la N-I. Por eso, si lo escrito es **exactamente el nombre de un municipio** (`hasExactMunicipality`, en el servidor, o la misma comprobación sobre los datos, en el JS sin conexión), solo se enseñan las gasolineras de ese municipio (relevancia 0) y las que se añaden por proximidad al lugar. Los municipios que **solo lo contienen** no se mezclan: el servidor los devuelve en `alsoMatches` (hasta 3, con su número de gasolineras) y la pantalla los ofrece como «¿Querías decir…?» en la primera página. Las que solo lo llevan en la dirección o en el rótulo no se ofrecen. Si con los filtros de ese momento (carburante, 24 h, abierta ahora) no queda ninguna del municipio, no se aplica y se enseña todo, para no dejar la lista vacía. El servidor y el JS sin conexión hacen lo mismo (`tests/api-parity.mjs` incluye «irun» e «iruña»).
 
 El orden final es **relevancia y después distancia** (si se pidió `sort=distance` y hay ubicación) **o precio**. Con `sort=price` la relevancia no cuenta: primero va **todo lo que cae dentro del radio elegido, de más barata a más cara**, y después lo que queda fuera del radio, también por precio (`outside` en `Station::search`, `outside()` en `api.js`). El radio se mide desde el lugar buscado si el texto se geocodificó y, si no, desde la ubicación del usuario; sin radio no hay «fuera». Si no, las del propio municipio saldrían todas antes que las de alrededor aunque fueran más caras (`tests/search-order-test.php`).
 

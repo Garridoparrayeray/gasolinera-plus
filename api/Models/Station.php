@@ -98,6 +98,11 @@ class Station
 
         $candidates = [];
         $seenIdeess = [];
+        // Si lo escrito es exactamente el nombre de un municipio (Irun), salen primero las de ese municipio y no las de otros
+        // que solo lo contienen (Iruña, que sin la «ñ» es «iruna») ni las que lo llevan en la dirección (la carretera «Madrid-Irún»).
+        $exactMunicipality = $this->hasExactMunicipality($normalized);
+        $apartCandidates = [];
+        $apartMunicipalities = [];
         foreach ($rows as $row) {
             $distanceKm = null;
             if ($lat !== null && $lon !== null) {
@@ -107,6 +112,17 @@ class Station
                 continue;
             }
             $relevance = $this->relevanceScore($row, $normalized, $rawQuery);
+            if ($exactMunicipality && $relevance !== 0) {
+                $apartCandidates[] = [$row, $distanceKm, $relevance];
+                if (($relevance === 1 || $relevance === 3) && str_contains(Search::normalize((string)$row['municipio']), $normalized)) {
+                    $name = (string)$row['municipio'];
+                    if (!isset($apartMunicipalities[$name])) {
+                        $apartMunicipalities[$name] = 0;
+                    }
+                    $apartMunicipalities[$name]++;
+                }
+                continue;
+            }
             $beyondRadius = $radiusKm !== null && $distanceKm !== null && $relevance > 3 && $distanceKm > $radiusKm;
             // El radio se mide desde el lugar buscado y, si no hay, desde la ubicación del usuario.
             $fromCenterKm = $distanceKm;
@@ -123,6 +139,25 @@ class Station
             ];
         }
         $textMatched = count($rows) > 0;
+        $alsoMatches = [];
+        if ($exactMunicipality && count($candidates) === 0 && count($apartCandidates) > 0) {
+            // Con los filtros de ahora no queda ninguna del municipio: se enseña lo demás en vez de dejar la lista vacía
+            foreach ($apartCandidates as [$row, $distanceKm, $relevance]) {
+                $seenIdeess[$row['ideess']] = true;
+                $candidates[] = [
+                    'row' => $row,
+                    'distanceKm' => $distanceKm,
+                    'relevance' => $relevance,
+                    'outside' => false,
+                    'beyondRadius' => false,
+                ];
+            }
+        } elseif ($exactMunicipality) {
+            arsort($apartMunicipalities);
+            foreach (array_slice($apartMunicipalities, 0, 3, true) as $name => $count) {
+                $alsoMatches[] = ['municipio' => $name, 'count' => $count];
+            }
+        }
 
         // Una búsqueda por nombre respeta el radio mientras haya coincidencias dentro; si no hay ninguna, se enseñan las de fuera.
         $withinRadius = array_filter($candidates, fn ($candidate) => !$candidate['beyondRadius']);
@@ -160,6 +195,7 @@ class Station
 
         $result = $this->sortPaginateAndBuild($candidates, $sort, $fuel, $offset, $limit);
         $result['textMatched'] = $textMatched;
+        $result['alsoMatches'] = $alsoMatches;
         return $result;
     }
 
@@ -206,6 +242,30 @@ class Station
     }
 
     
+    /**
+     * El nombre completo de un municipio o cualquiera de sus partes: «Pamplona/Iruña» vale como «pamplona» y como «iruna».
+     */
+    private static function nameMatches(string $normalizedName, string $normalizedQuery): bool
+    {
+        if ($normalizedName === $normalizedQuery) {
+            return true;
+        }
+        return in_array($normalizedQuery, explode('/', $normalizedName), true);
+    }
+
+    /**
+     * Hay algún municipio que se llama exactamente así (o cuyo nombre en otra lengua es ese).
+     */
+    private function hasExactMunicipality(string $normalized): bool
+    {
+        if (mb_strlen($normalized) < 2) {
+            return false;
+        }
+        $stmt = $this->pdo->prepare('SELECT 1 FROM stations WHERE municipio_normalizado = ? OR municipio_normalizado LIKE ? OR municipio_normalizado LIKE ? LIMIT 1');
+        $stmt->execute([$normalized, $normalized . '/%', '%/' . $normalized]);
+        return $stmt->fetchColumn() !== false;
+    }
+
     private function relevanceScore(array $row, string $normalizedQuery, string $rawQuery): int
     {
         if ($normalizedQuery === '') {
@@ -217,7 +277,7 @@ class Station
             $localidadRaw = $row['localidad'];
         }
         $localidad = Search::normalize($localidadRaw);
-        if ($municipio === $normalizedQuery || $localidad === $normalizedQuery || (string)$row['cp'] === $rawQuery) {
+        if (self::nameMatches($municipio, $normalizedQuery) || $localidad === $normalizedQuery || (string)$row['cp'] === $rawQuery) {
             return 0;
         }
         if (str_starts_with($municipio, $normalizedQuery) || str_starts_with($localidad, $normalizedQuery)) {
