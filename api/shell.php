@@ -536,6 +536,9 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
                 <span id="pagination-status"></span>
                 <button id="pagination-next" type="button" class="pill">Siguiente »</button>
             </nav>
+<?php if (!$isNative): ?>
+            <p id="support-note" data-nosnippet hidden>¿Te ha ahorrado dinero? <a href="https://ko-fi.com/ygarrido" target="_blank" rel="noopener noreferrer">Invítame a un café</a></p>
+<?php endif; ?>
         </section>
 
         <section id="view-map">
@@ -950,6 +953,15 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
                 </ul>
             </div>
 <?php endif; ?>
+<?php if (!$isNative): ?>
+            <div class="garage-card support-card" id="support-card" data-nosnippet>
+                <h3>Gasolinera+ es gratis y sin anuncios</h3>
+                <p>Si te ahorra dinero en cada depósito, puedes invitarme a un café. Ayuda a mantenerla.</p>
+                <div class="about-links">
+                    <a class="pill pill--primary" href="https://ko-fi.com/ygarrido" target="_blank" rel="noopener noreferrer">Invitar a un café</a>
+                </div>
+            </div>
+<?php endif; ?>
             <div class="garage-card about-card">
                 <h3>Sobre el proyecto</h3>
                 <p>Gasolinera+ es un proyecto independiente y sin ánimo de lucro. Los precios salen de los datos abiertos del Ministerio para la Transición Ecológica y los mapas son de OpenStreetMap.</p>
@@ -959,7 +971,9 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
                     <a class="pill" href="https://www.linkedin.com/in/yeray-garrido" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="pill" href="https://www.yeraygarrido.dev/" target="_blank" rel="noopener noreferrer">Portfolio</a>
                     <a class="pill" href="https://github.com/Garridoparrayeray" target="_blank" rel="noopener noreferrer">GitHub</a>
+<?php if ($isNative): ?>
                     <a class="pill" href="https://ko-fi.com/ygarrido" target="_blank" rel="noopener noreferrer">Invitar a un café</a>
+<?php endif; ?>
                 </div>
                 <div class="about-links">
                     <button id="legal-open" type="button" class="pill">Aviso legal y privacidad</button>

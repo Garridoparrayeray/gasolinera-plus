@@ -1907,6 +1907,12 @@ html:not(.desktop) #country-switcher { top: calc(100% + 8px); left: var(--page-p
 
 #support-link { text-decoration: none; }
 
+/* Ko-fi, solo en la web: una línea bajo los resultados y una tarjeta al principio de «Sobre el proyecto» */
+#support-note { margin: 4px 0 16px; font-size: 0.9rem; text-align: center; }
+#support-note[hidden] { display: none; }
+#support-note a { font-weight: 700; }
+.support-card .pill--primary { background: var(--accent-bg); color: var(--accent-ink); border-color: var(--accent-bg); font-weight: 800; }
+
 /* Pie de Plusa (js/plusa-footer.js). Web: último elemento de la página; en el móvil baja a su propia fila,
    al fondo y por encima de la barra de secciones (el body ya reserva su alto). Instalada: al final de Info. */
 html:not(.desktop) body { flex-wrap: wrap; }
