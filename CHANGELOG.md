@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.10.3
+
+### Cambios
+- Al buscar el nombre exacto de un municipio (por ejemplo «Irun») salen primero sus gasolineras, y los municipios que solo lo contienen (Pamplona/Iruña) se ofrecen aparte como «¿Querías decir…?». Antes salían mezcladas, y por precio las de Pamplona quedaban por delante de las de Irun.
+- La app ya solo pide abrir los enlaces de fichas de gasolineras de gasolineraplus.app, el dominio de verdad: gasolineraplus.vercel.app solo redirige a él y Google no podía verificarlo.
+
 ## 1.10.2
 
 ### Cambios
