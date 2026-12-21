@@ -759,7 +759,13 @@
   "Gasolinera+ es gratis y sin anuncios": "Gasolinera+ doakoa da eta iragarkirik gabea",
   "Si te ahorra dinero en cada depósito, puedes invitarme a un café. Ayuda a mantenerla.": "Depositu bakoitzean dirua aurrezten badizu, kafe bat gonbida dezakezu. Mantentzen laguntzen du.",
   "¿Te ha ahorrado dinero?": "Dirua aurreztu al dizu?",
-  "Invítame a un café": "Gonbidatu nazazu kafe batera"
+  "Invítame a un café": "Gonbidatu nazazu kafe batera",
+  "Enviar": "Bidali",
+  "Tu correo": "Zure posta elektronikoa",
+  "(opcional, solo si quieres respuesta)": "(aukerakoa, erantzuna nahi baduzu bakarrik)",
+  "nombre@correo.com": "izena@posta.eus",
+  "Revisa el correo: no parece una dirección válida.": "Berrikusi posta elektronikoa: ez dirudi helbide zuzena denik.",
+  "¡Gracias! Lo hemos recibido. Si quieres respuesta, deja tu correo la próxima vez.": "Eskerrik asko! Jaso dugu. Erantzuna nahi baduzu, utzi zure posta elektronikoa hurrengoan."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km geldialdiagatik)",
@@ -867,7 +873,10 @@
   "Cerrado, abre mañana a las {0}": "Itxita · irekitzeko ordua: bihar, {0}",
   "Cerrado, abre {0} a las {1}": "Itxita · irekitzeko ordua: {0}, {1}",
   "({0} €) entre {1} y {2} · {3} días con dato.": "({0} €) {1} eta {2} artean · {3} eguneko datuak.",
-  "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) {1} eta {2} artean · {3} hilabeteko datuak."
+  "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) {1} eta {2} artean · {3} hilabeteko datuak.",
+  "¡Gracias! Lo hemos recibido y te contestaremos a {0}.": "Eskerrik asko! Jaso dugu eta {0} helbidera erantzungo dizugu.",
+  "No hemos podido enviarlo directamente, así que se ha abierto tu aplicación de correo con el mensaje preparado. Pulsa enviar allí. Si no se abre, usa «Copiar mensaje» y escríbenos a {0}.": "Ezin izan dugu zuzenean bidali; beraz, zure posta-aplikazioa ireki da mezua prest dagoela. Sakatu bidali hantxe. Irekitzen ez bada, erabili «Kopiatu mezua» eta idatzi iezaguzu {0} helbidera.",
+  "No se pudo enviar: {0}": "Ezin izan da bidali: {0}"
  },
  "seo.station.others": "{town}: {fuel} inguruko beste gasolindegietan",
  "plusa.transparency": "Gardentasuna",

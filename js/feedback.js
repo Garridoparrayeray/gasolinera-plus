@@ -1,10 +1,13 @@
 const GPFeedback = (() => {
     const ADDRESS = ['garridoparrayeraytx', 'gmail.com'].join('@');
+    // Buzón de consultas de Plusa (plusa.es/portal/consultas). Si no responde, queda el correo como plan B.
+    const INBOX_URL = 'https://plusa.es/api/public/inquiries';
     const MAX_MESSAGE = 1500;
     const KINDS = { suggestion: 'Sugerencia', bug: 'Error', other: 'Otro comentario' };
 
     const kind = document.getElementById('feedback-kind');
     const message = document.getElementById('feedback-message');
+    const email = document.getElementById('feedback-email');
     const technical = document.getElementById('feedback-tech');
     const sendButton = document.getElementById('feedback-send');
     const copyButton = document.getElementById('feedback-copy');
@@ -43,6 +46,41 @@ const GPFeedback = (() => {
         return lines.join('\n');
     }
 
+    // Lo mismo que technicalInfo, con las claves que admite Plusa (cualquier otra la descarta).
+    async function technicalContext() {
+        return {
+            version: await appVersion(),
+            platform: GPNative.platform(),
+            view: document.documentElement.dataset.view || '',
+            online: String(navigator.onLine),
+            language: navigator.language,
+            screen: `${window.innerWidth}x${window.innerHeight}`,
+            userAgent: navigator.userAgent,
+        };
+    }
+
+    async function sendToPlusa(text) {
+        const payload = {
+            app: 'gasolinera-plus',
+            kind: kind.value,
+            message: text.slice(0, MAX_MESSAGE),
+            email: email.value.trim(),
+            locale: document.documentElement.lang || 'es',
+            context: {},
+            website: '',
+        };
+        if (technical.checked) {
+            payload.context = await technicalContext();
+        }
+        // text/plain: el navegador no hace la petición previa (CORS) y Plusa lee el JSON igual.
+        const response = await fetch(INBOX_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(payload),
+        });
+        return response.status;
+    }
+
     async function build() {
         const text = message.value.trim();
         if (text.length < 5) {
@@ -56,18 +94,47 @@ const GPFeedback = (() => {
         return { subject: `Gasolinera+ · ${KINDS[kind.value]}`, body };
     }
 
+    function openMail(mail) {
+        const url = `mailto:${ADDRESS}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`;
+        if (GPNative.isNative()) {
+            return GPNative.openExternal(url);
+        }
+        window.location.href = url;
+        return Promise.resolve();
+    }
+
     async function send() {
         const mail = await build();
         if (!mail) {
             return;
         }
-        const url = `mailto:${ADDRESS}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`;
-        if (GPNative.isNative()) {
-            await GPNative.openExternal(url);
-        } else {
-            window.location.href = url;
+        const address = email.value.trim();
+        if (address !== '' && !email.checkValidity()) {
+            say('Revisa el correo: no parece una dirección válida.');
+            email.focus();
+            return;
         }
-        say('Se ha abierto tu aplicación de correo con el mensaje preparado. Pulsa enviar allí. Si no se abre, usa «Copiar mensaje» y escríbenos a ' + ADDRESS + '.');
+        sendButton.disabled = true;
+        let status = 0;
+        try {
+            status = await sendToPlusa(message.value.trim());
+        } catch (error) {
+            status = 0;
+        }
+        sendButton.disabled = false;
+        if (status === 201) {
+            message.value = '';
+            count.textContent = `0 / ${MAX_MESSAGE}`;
+            if (address !== '') {
+                say('¡Gracias! Lo hemos recibido y te contestaremos a ' + address + '.');
+            } else {
+                say('¡Gracias! Lo hemos recibido. Si quieres respuesta, deja tu correo la próxima vez.');
+            }
+            return;
+        }
+        // Sin conexión, demasiados envíos seguidos o Plusa caído: el correo de siempre.
+        await openMail(mail);
+        say('No hemos podido enviarlo directamente, así que se ha abierto tu aplicación de correo con el mensaje preparado. Pulsa enviar allí. Si no se abre, usa «Copiar mensaje» y escríbenos a ' + ADDRESS + '.');
     }
 
     async function copy() {
@@ -96,7 +163,7 @@ const GPFeedback = (() => {
         count.textContent = `${message.value.length} / ${MAX_MESSAGE}`;
         say('');
     });
-    sendButton.addEventListener('click', () => send().catch((error) => say('No se pudo abrir el correo: ' + error.message)));
+    sendButton.addEventListener('click', () => send().catch((error) => say('No se pudo enviar: ' + error.message)));
     copyButton.addEventListener('click', () => copy());
 
     return { build };

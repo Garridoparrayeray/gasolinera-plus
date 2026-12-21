@@ -643,7 +643,13 @@
   "Gasolinera+ es gratis y sin anuncios": "A Gasolinera+ é grátis e sem anúncios",
   "Si te ahorra dinero en cada depósito, puedes invitarme a un café. Ayuda a mantenerla.": "Se lhe poupa dinheiro em cada depósito, pode convidar-me para um café. Ajuda a mantê-la.",
   "¿Te ha ahorrado dinero?": "Poupou-lhe dinheiro?",
-  "Invítame a un café": "Convide-me para um café"
+  "Invítame a un café": "Convide-me para um café",
+  "Enviar": "Enviar",
+  "Tu correo": "O seu e-mail",
+  "(opcional, solo si quieres respuesta)": "(opcional, só se quiser resposta)",
+  "nombre@correo.com": "nome@email.com",
+  "Revisa el correo: no parece una dirección válida.": "Verifique o e-mail: não parece um endereço válido.",
+  "¡Gracias! Lo hemos recibido. Si quieres respuesta, deja tu correo la próxima vez.": "Obrigado! Recebemos a sua mensagem. Se quiser resposta, deixe o seu e-mail da próxima vez."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km pela paragem)",
@@ -751,7 +757,10 @@
   "Cerrado, abre mañana a las {0}": "Fechado, abre amanhã às {0}",
   "Cerrado, abre {0} a las {1}": "Fechado, abre {0} às {1}",
   "({0} €) entre {1} y {2} · {3} días con dato.": "({0} €) entre {1} e {2} · {3} dias com dados.",
-  "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) entre {1} e {2} · {3} meses com dados."
+  "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) entre {1} e {2} · {3} meses com dados.",
+  "¡Gracias! Lo hemos recibido y te contestaremos a {0}.": "Obrigado! Recebemos a sua mensagem e responderemos para {0}.",
+  "No hemos podido enviarlo directamente, así que se ha abierto tu aplicación de correo con el mensaje preparado. Pulsa enviar allí. Si no se abre, usa «Copiar mensaje» y escríbenos a {0}.": "Não foi possível enviá-la diretamente, por isso abriu a sua aplicação de e-mail com a mensagem pronta. Toque em enviar. Se não abrir, use «Copiar mensagem» e escreva-nos para {0}.",
+  "No se pudo enviar: {0}": "Não foi possível enviar: {0}"
  },
  "seo.section": "Postos",
  "seo.areaIndex": "Postos por distrito",
