@@ -1590,6 +1590,10 @@ html.desktop { font-size: 100%; }
 /* La barra superior (logo y precios medios) se ve en todas las pestañas del ordenador. */
 html.desktop[data-view] #national-stats { display: block !important; }
 .desktop #national-stats { margin: -24px -32px 20px; padding: 0; border: 0; background: none; box-shadow: none; overflow: visible; }
+/* Aviso de Google Play en el PC: a ras de arriba y de los lados, como la banda de precios que va debajo. Esa banda sube 24 px con margen negativo y, sin esto, tapaba la parte de abajo del aviso. */
+.desktop #play-banner { margin: -24px -32px 0; padding: 10px 32px; border-radius: 0; justify-content: center; }
+.desktop #play-banner p { flex: 0 1 auto; }
+.desktop #play-banner:not([hidden]) ~ #national-stats { margin-top: 0; }
 .desktop #national-stats-toggle,
 .desktop #national-date,
 .desktop #national-stats-detail { display: none; }
