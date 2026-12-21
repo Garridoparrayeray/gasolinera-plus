@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # Una versión grande de Capacitor cambia el núcleo, Android, iOS y los plugins a la vez, y suele romper la app
+      # nativa: esas subidas se hacen a mano, probando el APK. Las menores y los parches sí llegan.
+      - dependency-name: "@capacitor/*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
