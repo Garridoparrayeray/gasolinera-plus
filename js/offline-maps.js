@@ -78,6 +78,15 @@ const GPMaps = (() => {
         }
     }
 
+    // Las etiquetas del mapa (ciudades, calles) van en el idioma de la app: protomaps-leaflet usa «name:<idioma>»
+    // y, si OpenStreetMap no lo tiene, el nombre local. Antes iba siempre «es» y en francés salían «Burdeos» o «Marsella».
+    function labelLang() {
+        if (typeof GPCountry !== 'undefined' && GPCountry.lang) {
+            return GPCountry.lang;
+        }
+        return 'es';
+    }
+
     function regionBounds(entry) {
         return L.latLngBounds([entry.bbox[1], entry.bbox[0]], [entry.bbox[3], entry.bbox[2]]);
     }
@@ -87,7 +96,7 @@ const GPMaps = (() => {
         const layer = window.protomapsL.leafletLayer({
             url,
             flavor: 'light',
-            lang: 'es',
+            lang: labelLang(),
             maxDataZoom: entry.maxzoom,
             bounds: regionBounds(entry),
             attribution: ATTRIBUTION + ' · Protomaps',
@@ -173,7 +182,7 @@ const GPMaps = (() => {
             layer = window.protomapsL.leafletLayer({
                 url: WEB_MAP,
                 flavor: 'light',
-                lang: 'es',
+                lang: labelLang(),
                 maxDataZoom: header.maxzoom,
                 bounds: header.bounds,
                 maxZoom: MAX_ZOOM,

@@ -290,6 +290,7 @@ Expone `code`, `lang`, `config`, `countries`, `fuels`, `locale`, `uiLocale`, `t`
 | `available` | — | Indica si se pueden usar mapas sin conexión (app con `Filesystem`). |
 | `fileUrl` | `file` | URL local de un fichero descargado. |
 | `canReadRanges` | `url` | Comprueba que el dispositivo lee rangos de bytes de un PMTiles. |
+| `labelLang` | — | Idioma de las etiquetas del mapa: el de la app (`GPCountry.lang`) o `es` si no está. |
 | `regionBounds` | `entry` | Límites de una región en formato Leaflet. |
 | `layerFor` | `entry` | Crea la capa de teselas vectoriales de una región. |
 | `addRegionLayers` | `map, layers` | Añade al mapa las regiones instaladas. |
