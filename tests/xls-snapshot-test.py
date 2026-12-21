@@ -43,6 +43,7 @@ with tempfile.TemporaryDirectory() as tmp:
     provisional = stations[1]
     expect('la nueva lleva identificador provisional x + 10 caracteres', provisional['IDEESS'][0] == 'x' and len(provisional['IDEESS']) == 11, provisional['IDEESS'])
     expect('la provisional toma municipio, provincia y comunidad de la base', (provisional['IDMunicipio'], provisional['IDProvincia'], provisional['IDCCAA']) == ('53', '02', '07'))
+    expect('el municipio con su nombre de siempre, no en las mayúsculas del XLS', (stations[0]['Municipio'], provisional['Municipio']) == ('Abengibre', 'Alatoz'), (stations[0]['Municipio'], provisional['Municipio']))
     expect('los precios y la fecha pasan', provisional['Precio Gasoleo A'] == '1,689' and data['Fecha'] == '10/12/2026 07:00:00', (provisional.get('Precio Gasoleo A'), data['Fecha']))
     expect('el resumen cuenta la provisional', '1 con identificador provisional' in result.stderr and '1 sin emparejar' in result.stderr, result.stderr)
 
