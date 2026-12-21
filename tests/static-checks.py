@@ -152,6 +152,10 @@ sea_layers = read('js/offline-maps.js').count('layer.backgroundColor = SEA_COLOR
 if sea_layers != 2:
     failures.append('js/offline-maps.js: las dos capas de Protomaps (web y regiones) deben poner backgroundColor = SEA_COLOR')
 print('capas de Protomaps con fondo de agua:', sea_layers, 'de 2')
+map_langs = read('js/offline-maps.js').count('lang: mapLanguage(),')
+if map_langs != 2 or "lang: 'es'" in read('js/offline-maps.js'):
+    failures.append('js/offline-maps.js: las dos capas de Protomaps deben usar lang: mapLanguage(), no un idioma fijo')
+print('capas de Protomaps con el idioma de la app:', map_langs, 'de 2')
 
 if failures:
     print('RESULTADO estatico: FALLA -> ' + '; '.join(sorted(set(failures))))
