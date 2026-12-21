@@ -14,6 +14,9 @@ const GPMaps = (() => {
     // (por ejemplo la del Atlántico al noroeste de España a zoom 6) y protomaps-leaflet las pinta con el color de
     // fondo del estilo, un gris que parece un hueco en el mapa. Con el color del agua, el mar sigue siendo mar.
     const SEA_COLOR = '#80deea';
+    // Idiomas en los que el mapa trae los nombres de ciudades y países. El euskera no está: allí saldría el nombre
+    // local (con otro alfabeto en el norte de África), así que se queda el español.
+    const MAP_LANGUAGES = ['es', 'pt', 'fr', 'it'];
 
     const state = {
         installed: readRegistry(),
@@ -82,12 +85,20 @@ const GPMaps = (() => {
         return L.latLngBounds([entry.bbox[1], entry.bbox[0]], [entry.bbox[3], entry.bbox[2]]);
     }
 
+    // Los nombres del mapa van en el idioma de la app, no siempre en español.
+    function mapLanguage() {
+        if (typeof GPCountry !== 'undefined' && MAP_LANGUAGES.includes(GPCountry.lang)) {
+            return GPCountry.lang;
+        }
+        return 'es';
+    }
+
     async function layerFor(entry) {
         const url = await fileUrl(entry.file);
         const layer = window.protomapsL.leafletLayer({
             url,
             flavor: 'light',
-            lang: 'es',
+            lang: mapLanguage(),
             maxDataZoom: entry.maxzoom,
             bounds: regionBounds(entry),
             attribution: ATTRIBUTION + ' · Protomaps',
@@ -173,7 +184,7 @@ const GPMaps = (() => {
             layer = window.protomapsL.leafletLayer({
                 url: WEB_MAP,
                 flavor: 'light',
-                lang: 'es',
+                lang: mapLanguage(),
                 maxDataZoom: header.maxzoom,
                 bounds: header.bounds,
                 maxZoom: MAX_ZOOM,
