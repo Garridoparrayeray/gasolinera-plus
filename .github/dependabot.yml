@@ -10,6 +10,12 @@ updates:
       # nativa: esas subidas se hacen a mano, probando el APK. Las menores y los parches sí llegan.
       - dependency-name: "@capacitor/*"
         update-types: ["version-update:semver-major"]
+    groups:
+      # Y llegan juntas en una sola PR: @capacitor/android o @capacitor/ios sueltos piden la misma versión de
+      # @capacitor/core y npm no los instala (ERESOLVE).
+      capacitor:
+        patterns:
+          - "@capacitor/*"
   - package-ecosystem: github-actions
     directory: /
     schedule:
