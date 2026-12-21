@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.10.4
+
+### Cambios
+- Los nombres de ciudades y países del mapa siguen el idioma de la app (español, portugués, francés o italiano). Antes salían siempre en español, también en la versión francesa. El euskera sigue con nombres en español, porque el mapa no los trae en euskera.
+- El mar abierto del mapa ya no sale como un hueco gris a ciertos niveles de zoom.
+- El formulario de sugerencias y errores de Info manda ahora los mensajes al buzón de Plusa.
+- Se actualiza Capacitor, la base de la app de Android, de la 8.5 a la 8.7.
+
 ## 1.10.3
 
 ### Cambios
