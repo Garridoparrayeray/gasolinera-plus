@@ -1002,9 +1002,11 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
                     <textarea id="feedback-message" rows="5" maxlength="1500" aria-label="Mensaje" placeholder="Cuéntanos qué ha pasado o qué te gustaría, y en qué pantalla."></textarea>
                     <span id="feedback-count" class="feedback-count">0 / 1500</span>
                 </div>
+                <label class="feedback-email" for="feedback-email">Tu correo <small>(opcional, solo si quieres respuesta)</small></label>
+                <input type="email" id="feedback-email" class="feedback-email-input" maxlength="190" autocomplete="email" inputmode="email" placeholder="nombre@correo.com">
                 <label class="feedback-tech-row"><input type="checkbox" id="feedback-tech" checked><span>Incluir datos técnicos <small>Versión, sistema y pantalla. Nunca tu ubicación ni tus datos.</small></span></label>
                 <div class="feedback-actions">
-                    <button id="feedback-send" type="button" class="pill pill--primary">Enviar por correo</button>
+                    <button id="feedback-send" type="button" class="pill pill--primary">Enviar</button>
                     <button id="feedback-copy" type="button" class="pill">Copiar mensaje</button>
                 </div>
                 <p id="feedback-note" class="feedback-note" hidden></p>

@@ -358,7 +358,10 @@ Expone `code`, `lang`, `config`, `countries`, `fuels`, `locale`, `uiLocale`, `t`
 | `appVersion` | — | Versión y compilación de la app (`web` en el navegador). |
 | `technicalInfo` | — | Datos técnicos opcionales: versión, sistema, vista, conexión, idioma, tamaño de pantalla, navegador y fecha. No incluye ubicación ni datos personales. |
 | `build` | — | Valida el mensaje (mínimo 5 letras, máximo 1500) y compone asunto y cuerpo, con los datos técnicos si se marcó la casilla. |
-| `send` | — | Abre la aplicación de correo con el mensaje preparado (`mailto:`). |
+| `technicalContext` | — | Los mismos datos técnicos, con las claves que admite Plusa (`version`, `platform`, `view`, `online`, `language`, `screen`, `userAgent`). |
+| `sendToPlusa` | `text` | Manda el mensaje al buzón de Plusa (`POST https://plusa.es/api/public/inquiries`, app `gasolinera-plus`) y devuelve el código HTTP. |
+| `openMail` | `mail` | Abre la aplicación de correo con el mensaje preparado (`mailto:`). |
+| `send` | — | Envía a Plusa; si no responde con 201 (sin conexión, 429…), abre el correo como plan B. |
 | `copy` | — | Copia el mensaje al portapapeles para pegarlo en un correo. |
 
 ### `js/privacy.js`

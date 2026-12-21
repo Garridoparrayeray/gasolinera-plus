@@ -696,7 +696,13 @@
   "Gasolinera+ es gratis y sin anuncios": "Gasolinera+ è gratis e senza ads",
   "Si te ahorra dinero en cada depósito, puedes invitarme a un café. Ayuda a mantenerla.": "Se ti fa risparmiare a ogni pieno, puoi offrirmi un caffè. Aiuta a mantenerla.",
   "¿Te ha ahorrado dinero?": "Ti ha fatto risparmiare?",
-  "Invítame a un café": "Offrimi un caffè"
+  "Invítame a un café": "Offrimi un caffè",
+  "Enviar": "Invia",
+  "Tu correo": "La tua e-mail",
+  "(opcional, solo si quieres respuesta)": "(facoltativo, solo se vuoi una risposta)",
+  "nombre@correo.com": "nome@email.com",
+  "Revisa el correo: no parece una dirección válida.": "Controlla l'e-mail: non sembra un indirizzo valido.",
+  "¡Gracias! Lo hemos recibido. Si quieres respuesta, deja tu correo la próxima vez.": "Grazie! L'abbiamo ricevuto. Se vuoi una risposta, lascia la tua e-mail la prossima volta."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km per la sosta)",
@@ -804,7 +810,10 @@
   "Cerrado, abre mañana a las {0}": "Chiuso, apre domani alle {0}",
   "Cerrado, abre {0} a las {1}": "Chiuso, apre {0} alle {1}",
   "({0} €) entre {1} y {2} · {3} días con dato.": "({0} €) tra {1} e {2} · {3} giorni con dato.",
-  "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) tra {1} e {2} · {3} mesi con dato."
+  "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) tra {1} e {2} · {3} mesi con dato.",
+  "¡Gracias! Lo hemos recibido y te contestaremos a {0}.": "Grazie! L'abbiamo ricevuto e ti risponderemo a {0}.",
+  "No hemos podido enviarlo directamente, así que se ha abierto tu aplicación de correo con el mensaje preparado. Pulsa enviar allí. Si no se abre, usa «Copiar mensaje» y escríbenos a {0}.": "Non siamo riusciti a inviarlo direttamente, quindi si è aperta la tua app di posta con il messaggio pronto. Premi invia. Se non si apre, usa «Copia messaggio» e scrivici a {0}.",
+  "No se pudo enviar: {0}": "Invio non riuscito: {0}"
  },
  "seo.prov.titlePrice": "Distributori economici a {p}: {fuel} da {price} €",
  "seo.muni.titlePrice": "Distributori a {m} ({p}): {fuel} da {price} €",

@@ -643,7 +643,13 @@
   "Gasolinera+ es gratis y sin anuncios": "Gasolinera+ est gratuite et sans pub",
   "Si te ahorra dinero en cada depósito, puedes invitarme a un café. Ayuda a mantenerla.": "Si elle vous fait économiser à chaque plein, vous pouvez m'offrir un café. Cela aide à la faire vivre.",
   "¿Te ha ahorrado dinero?": "Elle vous a fait économiser ?",
-  "Invítame a un café": "Offrez-moi un café"
+  "Invítame a un café": "Offrez-moi un café",
+  "Enviar": "Envoyer",
+  "Tu correo": "Votre e-mail",
+  "(opcional, solo si quieres respuesta)": "(facultatif, seulement si vous voulez une réponse)",
+  "nombre@correo.com": "nom@email.com",
+  "Revisa el correo: no parece una dirección válida.": "Vérifiez l'e-mail : l'adresse ne semble pas valide.",
+  "¡Gracias! Lo hemos recibido. Si quieres respuesta, deja tu correo la próxima vez.": "Merci ! Nous l'avons bien reçu. Si vous voulez une réponse, laissez votre e-mail la prochaine fois."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km pour l'arrêt)",
@@ -751,7 +757,10 @@
   "Cerrado, abre mañana a las {0}": "Fermé, ouvre demain à {0}",
   "Cerrado, abre {0} a las {1}": "Fermé, ouvre {0} à {1}",
   "({0} €) entre {1} y {2} · {3} días con dato.": "({0} €) entre {1} et {2} · {3} jours de données.",
-  "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) entre {1} et {2} · {3} mois de données."
+  "({0} €) entre {1} y {2} · {3} meses con dato.": "({0} €) entre {1} et {2} · {3} mois de données.",
+  "¡Gracias! Lo hemos recibido y te contestaremos a {0}.": "Merci ! Nous l'avons bien reçu et vous répondrons à {0}.",
+  "No hemos podido enviarlo directamente, así que se ha abierto tu aplicación de correo con el mensaje preparado. Pulsa enviar allí. Si no se abre, usa «Copiar mensaje» y escríbenos a {0}.": "Nous n'avons pas pu l'envoyer directement : votre messagerie s'est ouverte avec le message prêt. Appuyez sur envoyer. Si elle ne s'ouvre pas, utilisez « Copier le message » et écrivez-nous à {0}.",
+  "No se pudo enviar: {0}": "Envoi impossible : {0}"
  },
  "seo.section": "Stations-service",
  "seo.areaIndex": "Stations par département",

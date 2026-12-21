@@ -246,8 +246,9 @@ Gráficos: media nacional, precios por carburante, por provincia (barras horizon
 | `get-app-desktop` | Botón | En ordenador (web): lanza la instalación de la web como aplicación o, si el navegador no la ofrece, muestra la ayuda (`get-app-desktop-help`) |
 | `feedback-kind`, botones `.feedback-kind` | Selector de tipo | Sugerencia, error u otro comentario (`feedback-kind` guarda el valor) |
 | `feedback-message`, `feedback-count` | Campo y contador | Mensaje de 5 a 1500 caracteres |
+| `feedback-email` | Campo | Correo opcional para que se pueda contestar |
 | `feedback-tech` | Casilla | Incluir datos técnicos (versión, sistema, pantalla, idioma…; nunca la ubicación) |
-| `feedback-send`, `feedback-copy`, `feedback-note` | Botones y aviso | Abrir la aplicación de correo con el mensaje preparado, o copiarlo (`GPFeedback`) |
+| `feedback-send`, `feedback-copy`, `feedback-note` | Botones y aviso | Enviar al buzón de Plusa (con el correo como plan B si falla), o copiarlo (`GPFeedback`) |
 | `permissions-list`, `permissions-note` | Lista y aviso | «Permisos y privacidad»: una fila por permiso (ubicación, avisos de bajada de precio y, en la app, detección de viajes, Bluetooth del coche y batería) con su estado y botones para activar, desactivar o abrir los ajustes del sistema. Los permisos del sistema solo se retiran desde los ajustes del móvil (`GPPermissions.render`) |
 | Acordeones de la guía | `<details>` | «Guía de uso» con seis apartados y el botón de descarga del PDF |
 
