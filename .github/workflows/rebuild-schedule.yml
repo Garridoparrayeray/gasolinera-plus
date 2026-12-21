@@ -99,6 +99,19 @@ jobs:
             echo "::notice::Sin copia de casa (release home-es todavía no existe o está vacía)"
           fi
 
+      - name: "Download the copy made at home (respaldo de Italia)"
+        if: matrix.country == 'it'
+        run: |
+          # Un servidor de casa (scripts/home/fetch-italy.sh) sube a la release home-it una copia de los dos CSV de MIMIT.
+          # Solo se usa si MIMIT no contesta desde aquí y si la copia tiene menos de 30 horas (lo decide scripts/source-italy.php).
+          mkdir -p "$RUNNER_TEMP/home-it"
+          if gh release download home-it -D "$RUNNER_TEMP/home-it" --clobber; then
+            echo "ITALY_HOME_DIR=$RUNNER_TEMP/home-it" >> "$GITHUB_ENV"
+            echo "Copia de casa descargada: $(ls "$RUNNER_TEMP/home-it" | tr '\n' ' ')"
+          else
+            echo "::notice::Sin copia de casa de Italia (la release home-it todavía no existe o está vacía)"
+          fi
+
       - name: Skip if the published snapshot is recent
         id: check
         run: |

@@ -7,6 +7,9 @@ declare(strict_types=1);
 const SOURCE_IT_STATIONS = 'https://www.mimit.gov.it/images/exportCSV/anagrafica_impianti_attivi.csv';
 const SOURCE_IT_PRICES = 'https://www.mimit.gov.it/images/exportCSV/prezzo_alle_8.csv';
 const SOURCE_IT_ATTEMPTS = 8;
+// La copia hecha en casa (scripts/home/fetch-italy.sh) solo vale si es reciente. MIMIT publica el fichero una vez al día,
+// con la extracción del día anterior, así que se admiten hasta 30 horas.
+const ITALY_HOME_MAX_AGE_HOURS = 30;
 
 const IT_PROVINCES = [
     'AG' => 'Agrigento', 'AL' => 'Alessandria', 'AN' => 'Ancona', 'AO' => 'Aosta', 'AP' => 'Ascoli Piceno',
@@ -81,37 +84,99 @@ function italianMinPrice(string $slug): float
     return 1.1;
 }
 
-function italianCsv(string $url): array
+/**
+ * Si los datos de Italia vienen de la fuente principal o de la copia de casa ('principal' o 'casa'). Se acuerda al leer cada fichero.
+ */
+function italianVia(?string $set = null): string
+{
+    static $via = 'principal';
+    if ($set !== null) {
+        $via = $set;
+    }
+    return $via;
+}
+
+/**
+ * Lee un fichero CSV de MIMIT ya descargado: separador «|», primera línea «Estrazione del AAAA-MM-DD» y después la cabecera.
+ *
+ * @return list<array<string, string>>
+ */
+function parseItalianCsv(string $body): array
+{
+    $lines = preg_split('/\r\n|\n|\r/', $body);
+    array_shift($lines); // "Estrazione del AAAA-MM-DD"
+    $header = array_map('trim', explode('|', (string)array_shift($lines)));
+    $rows = [];
+    foreach ($lines as $line) {
+        if (trim($line) === '') {
+            continue;
+        }
+        $cells = explode('|', $line);
+        if (count($cells) < count($header)) {
+            continue;
+        }
+        // Si un campo de texto lleva «|», el exceso se une al campo de la dirección.
+        $cells = array_slice($cells, 0, count($header));
+        $rows[] = array_combine($header, array_map('trim', $cells));
+    }
+    if (count($rows) < 1000) {
+        throw new \RuntimeException('fichero italiano demasiado corto: ' . count($rows) . ' filas');
+    }
+    return $rows;
+}
+
+/**
+ * La copia de casa de un fichero de MIMIT ($name: 'anagrafica' o 'prezzi'), o null si no hay, está caducada o no es válida.
+ * El flujo la baja a la carpeta de ITALY_HOME_DIR (release home-it).
+ *
+ * @return list<array<string, string>>|null
+ */
+function italianHomeCsv(string $name): ?array
+{
+    $dir = getenv('ITALY_HOME_DIR');
+    if ($dir === false || $dir === '' || !is_file($dir . '/home-it-meta.json') || !is_file($dir . '/home-it-' . $name . '.csv')) {
+        return null;
+    }
+    $meta = json_decode((string)file_get_contents($dir . '/home-it-meta.json'), true);
+    $fetched = null;
+    if (is_array($meta) && isset($meta['fetched_at'])) {
+        $fetched = strtotime((string)$meta['fetched_at']);
+    }
+    if (!$fetched) {
+        fwrite(STDERR, "Aviso: la copia de casa de Italia no tiene fecha de descarga; se ignora.\n");
+        return null;
+    }
+    $hours = (time() - $fetched) / 3600;
+    if ($hours > ITALY_HOME_MAX_AGE_HOURS) {
+        fwrite(STDERR, sprintf("Aviso: la copia de casa de Italia tiene %.1f horas (máximo %d); se ignora.\n", $hours, ITALY_HOME_MAX_AGE_HOURS));
+        return null;
+    }
+    try {
+        return parseItalianCsv((string)file_get_contents($dir . '/home-it-' . $name . '.csv'));
+    } catch (\RuntimeException $e) {
+        fwrite(STDERR, 'Aviso: la copia de casa de Italia (' . $name . ') no vale: ' . $e->getMessage() . "\n");
+        return null;
+    }
+}
+
+function italianCsv(string $url, string $homeName): array
 {
     $lastError = null;
     for ($attempt = 1; $attempt <= SOURCE_IT_ATTEMPTS; $attempt++) {
         try {
             $body = \Core\Http::get($url, 120, ['User-Agent: Mozilla/5.0 (compatible; GasolineraPlus/1.0)']);
-            $lines = preg_split('/\r\n|\n|\r/', $body);
-            array_shift($lines); // "Estrazione del AAAA-MM-DD"
-            $header = array_map('trim', explode('|', (string)array_shift($lines)));
-            $rows = [];
-            foreach ($lines as $line) {
-                if (trim($line) === '') {
-                    continue;
-                }
-                $cells = explode('|', $line);
-                if (count($cells) < count($header)) {
-                    continue;
-                }
-                // Si un campo de texto lleva «|», el exceso se une al campo de la dirección.
-                $cells = array_slice($cells, 0, count($header));
-                $rows[] = array_combine($header, array_map('trim', $cells));
-            }
-            if (count($rows) < 1000) {
-                throw new \RuntimeException('fichero italiano demasiado corto: ' . count($rows) . ' filas');
-            }
-            return $rows;
+            return parseItalianCsv($body);
         } catch (\RuntimeException $e) {
             $lastError = $e;
             fwrite(STDERR, "Intento $attempt fallido: " . $e->getMessage() . "\n");
             sleep(min(30, 3 * $attempt));
         }
+    }
+    $home = italianHomeCsv($homeName);
+    if ($home !== null) {
+        fwrite(STDERR, "Aviso: MIMIT no responde ({$lastError->getMessage()}); se usa la copia de casa de «$homeName».\n");
+        italianVia('casa');
+        return $home;
     }
     throw $lastError;
 }
@@ -131,8 +196,8 @@ function italianLabel(string $brand, string $name, string $town): string
 function fetchItaly(): array
 {
     $osmHours = array_filter(osmData('it')['hours'], fn($hours) => $hours !== 'L-D: 24H');
-    $stations = italianCsv(SOURCE_IT_STATIONS);
-    $priceRows = italianCsv(SOURCE_IT_PRICES);
+    $stations = italianCsv(SOURCE_IT_STATIONS, 'anagrafica');
+    $priceRows = italianCsv(SOURCE_IT_PRICES, 'prezzi');
 
     // Algunas filas traen el nombre del municipio en la columna de la provincia: se recupera
     // con la provincia que tienen las demás gasolineras de ese mismo municipio.
@@ -203,5 +268,5 @@ function fetchItaly(): array
             'prices' => array_map(fn($pair) => $pair[1], $prices[$id]),
         ];
     }
-    return ['fecha' => snapshotNow(), 'estaciones' => $rows];
+    return ['fecha' => snapshotNow(), 'estaciones' => $rows, 'via' => italianVia()];
 }
