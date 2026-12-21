@@ -147,6 +147,12 @@ if read('js/i18n-data.js') != expected_i18n:
     failures.append('js/i18n-data.js no coincide con config/i18n/*.json: ejecuta python3 tools/i18n/build.py')
 print('diccionarios en js/i18n-data.js al día:', read('js/i18n-data.js') == expected_i18n)
 
+# El mapa base propio no trae las teselas de mar abierto: sin el color del agua como fondo salen huecos grises.
+sea_layers = read('js/offline-maps.js').count('layer.backgroundColor = SEA_COLOR;')
+if sea_layers != 2:
+    failures.append('js/offline-maps.js: las dos capas de Protomaps (web y regiones) deben poner backgroundColor = SEA_COLOR')
+print('capas de Protomaps con fondo de agua:', sea_layers, 'de 2')
+
 if failures:
     print('RESULTADO estatico: FALLA -> ' + '; '.join(sorted(set(failures))))
     sys.exit(1)

@@ -10,6 +10,10 @@ const GPMaps = (() => {
     const WEB_MAP_TIMEOUT_MS = 3000;
     const MAX_ZOOM = 19;
     const PROTOMAPS_SRC = '/vendor/protomaps-leaflet/protomaps-leaflet.js';
+    // Color del agua del estilo «light» de Protomaps. En el fichero de mapas faltan las teselas de mar abierto
+    // (por ejemplo la del Atlántico al noroeste de España a zoom 6) y protomaps-leaflet las pinta con el color de
+    // fondo del estilo, un gris que parece un hueco en el mapa. Con el color del agua, el mar sigue siendo mar.
+    const SEA_COLOR = '#80deea';
 
     const state = {
         installed: readRegistry(),
@@ -80,7 +84,7 @@ const GPMaps = (() => {
 
     async function layerFor(entry) {
         const url = await fileUrl(entry.file);
-        return window.protomapsL.leafletLayer({
+        const layer = window.protomapsL.leafletLayer({
             url,
             flavor: 'light',
             lang: 'es',
@@ -88,6 +92,8 @@ const GPMaps = (() => {
             bounds: regionBounds(entry),
             attribution: ATTRIBUTION + ' · Protomaps',
         });
+        layer.backgroundColor = SEA_COLOR;
+        return layer;
     }
 
     async function addRegionLayers(map, layers) {
@@ -173,6 +179,7 @@ const GPMaps = (() => {
                 maxZoom: MAX_ZOOM,
                 attribution: ATTRIBUTION + ' · Protomaps',
             });
+            layer.backgroundColor = SEA_COLOR;
             map.getContainer().dataset.basemap = 'propio';
         } else {
             layer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
