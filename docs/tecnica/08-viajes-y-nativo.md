@@ -20,7 +20,7 @@ La app es la web dentro de un `WebView` con Capacitor 8 (`capacitor.config.json`
 
 ### Actualizaciones (solo Android)
 
-`checkForUpdate` consulta la última release de GitHub, compara versiones (`isNewer`) y muestra el aviso «Hay una versión nueva» con el enlace del APK.
+`checkForUpdate` consulta la última release de GitHub, compara versiones (`isNewer`) y muestra el aviso «Hay una versión nueva» con el enlace a Google Play (el APK de GitHub lleva otra firma y no se instala encima de la app de Play).
 
 ## Grabación de viajes
 

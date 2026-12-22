@@ -39,7 +39,7 @@ Cada fila es un elemento con `id` de `shell.php`. «Función» es la que se ejec
 | `compare-open` | Botón (barras) | Abre el comparador de gasolineras (hasta 5) | `openComparePanel` |
 
 La cabecera (logo, título y país) se mantiene siempre en una línea. Las tarjetas de país son enlaces (`/?pais=es`; en la web, `/pt` y `/fr`): al elegir otro país o idioma se recarga la página con ese país (`GPCountry.go`). El país se recuerda en `localStorage` (`gasolinera_pais`) y el idioma de cada país en `gasolinera_idioma_<país>`. Cada país abre en su idioma (es, pt, fr) y se puede cambiar. Las preferencias propias de cada país (carburante, favoritas, comparador) llevan el sufijo `_pt` o `_fr` (`GPCountry.storageKey`).
-| `update-link` | Enlace | Descarga el APK de la versión nueva (solo Android) | enlace directo |
+| `update-link` | Enlace | Abre la ficha de Google Play para actualizar (solo Android) | enlace directo |
 | `update-close` | Botón (×) | Cierra el aviso de versión nueva | — |
 | `offline-banner` | Aviso | Se muestra sin red; ver [08](08-viajes-y-nativo.md) | `syncOfflineBanner` |
 
