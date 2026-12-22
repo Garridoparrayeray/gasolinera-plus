@@ -2,7 +2,8 @@ const GPNative = (() => {
     const SITE_URL = 'https://gasolineraplus.app';
     const RELEASES_API = 'https://api.github.com/repos/Garridoparrayeray/gasolinera-plus/releases/latest';
     const APK_URL = 'https://github.com/Garridoparrayeray/gasolinera-plus/releases/latest';
-    const RELEASES_URL = 'https://github.com/Garridoparrayeray/gasolinera-plus/releases';
+    // Las actualizaciones van por Google Play: el APK de GitHub lleva otra firma y no se instala encima de la app de Play.
+    const PLAY_UPDATE_URL = 'https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus&referrer=utm_source%3Dapp%26utm_medium%3Dupdate';
     const OFFLINE_REFRESH_MS = 3 * 60 * 60 * 1000;
     const backHandlers = [];
 
@@ -190,7 +191,7 @@ const GPNative = (() => {
             }
             const release = await response.json();
             if (isNewer(release.tag_name, info.version)) {
-                notify(release.tag_name.replace(/^v/, ''), RELEASES_URL);
+                notify(release.tag_name.replace(/^v/, ''), PLAY_UPDATE_URL);
             }
         } catch (e) {
             return;

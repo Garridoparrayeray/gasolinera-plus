@@ -197,7 +197,7 @@ jobs:
           {
             echo ""
             echo "### Instalar"
-            echo "Descarga \`gasolinera-plus.apk\` en el móvil Android y ábrelo. Si ya tienes la app, se instala encima y conserva tus datos."
+            echo "La app está en [Google Play](https://play.google.com/store/apps/details?id=app.vercel.gasolineraplus) y se actualiza desde allí. El \`gasolinera-plus.apk\` de aquí es para móviles sin Google Play: lleva otra firma y no se instala encima de la app de Play."
           } >> dist/release-notes.md
 
       - name: Publish release

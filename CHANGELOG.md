@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.10.6
+
+### Cambios
+- El aviso de versión nueva abre Gasolinera+ en Google Play para actualizar. Antes llevaba a GitHub, donde el APK tiene otra firma y no se instala encima de la app de Play.
+
 ## 1.10.5
 
 ### Cambios
