@@ -197,7 +197,7 @@ const GPNative = (() => {
         }
     }
 
-    async function refreshOfflineData() {
+    async function downloadOfflineData() {
         if (!isNative() || !navigator.onLine) {
             return;
         }
@@ -211,11 +211,27 @@ const GPNative = (() => {
                 return;
             }
             const payload = await response.json();
+            // Para esta misma sesión, y antes de guardar: si no cabe en el móvil, al menos vale para ahora.
+            if (OfflineEngine.replaceStations(payload)) {
+                document.dispatchEvent(new CustomEvent('gp:prices-updated'));
+            }
             await AlertsStore.set(GPCountry.storageKey('offlineStations'), payload);
             await AlertsStore.set(GPCountry.storageKey('offlineStationsAt'), Date.now());
         } catch (e) {
             return;
         }
+    }
+
+    let offlineDownload = null;
+
+    // Una sola descarga a la vez, aunque la pidan el arranque, la lista y la ruta.
+    function refreshOfflineData() {
+        if (!offlineDownload) {
+            offlineDownload = downloadOfflineData().finally(() => {
+                offlineDownload = null;
+            });
+        }
+        return offlineDownload;
     }
 
     async function cachedOfflineStations() {

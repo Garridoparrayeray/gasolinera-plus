@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.10.5
+
+### Cambios
+- En la app de Android, la lista, el mapa y la ruta ya no enseñan precios viejos cuando hay conexión. Salían de una copia guardada en el móvil, que en una instalación nueva podía ser de hace meses, y no coincidían con los de la ficha. Si la copia tiene más de 6 horas, se piden los de hoy.
+- La copia de precios que se descarga al abrir la app se usa en el momento, no la próxima vez que se abre.
+- Si el servidor falla o tarda demasiado, la app sigue enseñando la lista y el mapa con la última copia.
+
 ## 1.10.4
 
 ### Cambios

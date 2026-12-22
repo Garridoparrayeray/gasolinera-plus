@@ -143,7 +143,8 @@ Por eso el orden importa: un módulo solo puede usar los que se cargan antes o l
 1. El usuario pulsa **Buscar gasolineras** (`stations-search-btn`) o cambia un filtro.
 2. `loadStationsPage` construye una clave de petición (modo, texto, ubicación, filtros, página). Si ya hay una carga en curso con esa misma clave, se ignora el clic; si es distinta, se encola una sola.
 3. `Api.near` o `Api.search` decide dónde resolver:
-   - **`near` (cerca de ti) y `bbox` (puntos del mapa) en la app nativa:** siempre el motor local `OfflineEngine` sobre el lite JSON descargado en el móvil. No hay petición.
+   - **`near` (cerca de ti) y `bbox` (puntos del mapa) en la app nativa:** el motor local `OfflineEngine` sobre el lite JSON descargado en el móvil, sin petición, si la copia tiene menos de 6 horas (`OfflineEngine.isFresh`, por su `generatedAt`). Si es más vieja, petición a `/api/...`; si el servidor falla o tarda más de 10 segundos, la copia que haya. Así la lista no contradice a la ficha, que siempre pide el precio al servidor.
+   - **Las más baratas del país y las gasolineras de la ruta:** solo salen de la copia. En la app, si es vieja, `loadFreshData` espera hasta 8 segundos a que se descargue la nueva. Cuando llega una copia nueva, `gp:prices-updated` repinta la lista y el mapa.
    - **`near` y `bbox` en la web:** petición a `/api/...`; si no hay red, cae a `OfflineEngine`.
    - **`search` (búsqueda por texto), en web y en app:** petición al servidor; si no hay red, cae a `OfflineEngine`. El servidor la cachea.
 4. `renderList` pinta las tarjetas y `refreshMapMarkers` los puntos del mapa.

@@ -1,10 +1,30 @@
 const OfflineEngine = (() => {
     let stationsCache = null;
+    // Cuándo se generó la copia cargada (ms), o null si no consta. La copia solo vale si es reciente: la ficha de una
+    // gasolinera siempre pide el precio al servidor y, si la lista sale de una copia de hace días, las dos cifras no coinciden.
+    let snapshotAt = null;
+    const MAX_AGE_MS = 6 * 60 * 60 * 1000;
+    const REFRESH_WAIT_MS = 8000;
     const otherCountries = {};
+
+    function setSnapshot(payload) {
+        if (Array.isArray(payload)) {
+            stationsCache = payload;
+            snapshotAt = null;
+            return;
+        }
+        stationsCache = payload.stations || [];
+        const generated = Date.parse(payload.generatedAt);
+        if (Number.isNaN(generated)) {
+            snapshotAt = null;
+        } else {
+            snapshotAt = generated;
+        }
+    }
 
     async function loadCountry(country) {
         if (country === GPCountry.code) {
-            const own = await loadData();
+            const own = await loadFreshData();
             return own.map((station) => ({ ...station, pais: country }));
         }
         if (!otherCountries[country]) {
@@ -40,11 +60,36 @@ const OfflineEngine = (() => {
                 const res = await fetch(liteUrl);
                 payload = await res.json();
             }
-            if (Array.isArray(payload)) {
-                stationsCache = payload;
-            } else {
-                stationsCache = payload.stations || [];
+            // Mientras se leía esta copia puede haber llegado la recién descargada: esa manda.
+            if (!stationsCache) {
+                setSnapshot(payload);
             }
+        }
+        return stationsCache;
+    }
+
+    // ¿La copia es de hace menos de 6 horas? Sin fecha, o con una fecha futura (reloj del móvil mal), se da por vieja.
+    async function isFresh() {
+        await loadData();
+        return snapshotAt !== null && Math.abs(Date.now() - snapshotAt) <= MAX_AGE_MS;
+    }
+
+    // Cambia la copia en memoria por otra recién descargada, sin esperar al siguiente arranque. Dice si es distinta.
+    function replaceStations(payload) {
+        const before = snapshotAt;
+        setSnapshot(payload);
+        return before !== snapshotAt;
+    }
+
+    // Para lo que solo sabe hacerse con la copia (las más baratas del país, las gasolineras de la ruta): en la app, si es
+    // vieja se espera a la descarga, con un tope; si no llega, mejor la vieja que nada.
+    async function loadFreshData() {
+        await loadData();
+        if (GPNative.isNative() && !(await isFresh())) {
+            await Promise.race([
+                GPNative.refreshOfflineData(),
+                new Promise((resolve) => { setTimeout(resolve, REFRESH_WAIT_MS); }),
+            ]);
         }
         return stationsCache;
     }
@@ -142,6 +187,8 @@ const OfflineEngine = (() => {
         normalize,
         loadData,
         loadCountries,
+        isFresh,
+        replaceStations,
         near: async ({ lat, lon, radius = 10, sort = 'price', fuel = 'gasoleo_a', open, offset = 0, limit = 20 }) => {
             const data = applyFilters(await loadData(), fuel, open);
             const withDist = data
@@ -156,7 +203,7 @@ const OfflineEngine = (() => {
             return page(withDist.map((entry) => listItem(entry.station, entry.distanciaKm)), offset, limit);
         },
         cheapest: async ({ fuel = 'gasoleo_a', open, offset = 0, limit = 20 }) => {
-            const data = applyFilters(await loadData(), fuel, open);
+            const data = applyFilters(await loadFreshData(), fuel, open);
             const sorted = [...data].sort((a, b) => priceOrMax(a, fuel) - priceOrMax(b, fuel));
             return page(sorted.map((station) => listItem(station, null)), offset, limit);
         },
@@ -336,6 +383,8 @@ const OfflineEngine = (() => {
 })();
 
 const Api = (() => {
+    const NATIVE_WAIT_MS = 10000;
+
     async function request(path, signal, country) {
         let response;
         try {
@@ -365,8 +414,53 @@ const Api = (() => {
         return Number(value).toFixed(3);
     }
 
-    function canUseLocal(params) {
-        return GPNative.isNative() && params.open !== 'now';
+    // En la app la lista y el mapa salen de la copia de precios del móvil, pero solo si es reciente; si no, del servidor (y
+    // de la copia, a falta de conexión).
+    async function canUseLocal(params) {
+        if (!GPNative.isNative() || params.open === 'now') {
+            return false;
+        }
+        try {
+            return await OfflineEngine.isFresh();
+        } catch (e) {
+            return false;
+        }
+    }
+
+    // En la app hay copia de precios: ante cualquier fallo del servidor (no solo sin conexión) se usa, en vez de quedarse sin lista.
+    function canFallBack(error) {
+        if (error.name === 'AbortError') {
+            return false;
+        }
+        return GPNative.isNative() || isOffline(error);
+    }
+
+    // Pide una lista de gasolineras. En la app no espera sin fin con mala cobertura: pasado el tope, falla y se usa la copia.
+    async function requestStations(path, signal) {
+        const pending = request(path, signal);
+        let data;
+        if (GPNative.isNative()) {
+            let timer;
+            const limit = new Promise((resolve, reject) => {
+                timer = setTimeout(() => {
+                    const error = new Error('El servidor tarda demasiado');
+                    error.status = 0;
+                    reject(error);
+                }, NATIVE_WAIT_MS);
+            });
+            try {
+                data = await Promise.race([pending, limit]);
+            } finally {
+                clearTimeout(timer);
+            }
+        } else {
+            data = await pending;
+        }
+        // Un 200 que no es nuestro JSON (por ejemplo, la página de acceso de una wifi)
+        if (!Array.isArray(data.stations)) {
+            throw new Error('Respuesta no válida');
+        }
+        return data;
     }
 
     function localResult(data) {
@@ -383,7 +477,7 @@ const Api = (() => {
     }
     return {
         near: async (params) => {
-            if (canUseLocal(params)) {
+            if (await canUseLocal(params)) {
                 return localResult(await OfflineEngine.near(params));
             }
             const { lat, lon, radius, sort, fuel, open, offset, limit } = params;
@@ -393,11 +487,11 @@ const Api = (() => {
             if (offset) p.set('offset', offset);
             if (limit) p.set('limit', limit);
             try {
-                const data = await request('/stations/near?' + p);
+                const data = await requestStations('/stations/near?' + p);
                 exactDistances(data.stations, lat, lon, sort);
                 return data;
             } catch (e) {
-                if (isOffline(e)) {
+                if (canFallBack(e)) {
                     return OfflineEngine.near(params);
                 }
                 throw e;
@@ -451,7 +545,7 @@ const Api = (() => {
             }
         },
         bbox: async (params, signal) => {
-            if (canUseLocal(params)) {
+            if (await canUseLocal(params)) {
                 return localResult(await OfflineEngine.bbox(params));
             }
             const { fuel, open } = params;
@@ -459,9 +553,9 @@ const Api = (() => {
             if (fuel) p.set('fuel', fuel);
             if (open) p.set('open', open);
             try {
-                return await request('/stations/bbox?' + p, signal);
+                return await requestStations('/stations/bbox?' + p, signal);
             } catch (e) {
-                if (isOffline(e)) {
+                if (canFallBack(e)) {
                     return OfflineEngine.bbox(params);
                 }
                 throw e;
