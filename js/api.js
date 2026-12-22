@@ -1,6 +1,25 @@
 const OfflineEngine = (() => {
     let stationsCache = null;
+    // Cuándo se generó la copia cargada (ms), o null si no consta. La copia solo vale si es reciente: la ficha de una
+    // gasolinera siempre pide el precio al servidor y, si la lista sale de una copia de hace días, las dos cifras no coinciden.
+    let snapshotAt = null;
+    const MAX_AGE_MS = 12 * 60 * 60 * 1000;
     const otherCountries = {};
+
+    function setSnapshot(payload) {
+        if (Array.isArray(payload)) {
+            stationsCache = payload;
+            snapshotAt = null;
+            return;
+        }
+        stationsCache = payload.stations || [];
+        const generated = Date.parse(payload.generatedAt);
+        if (Number.isNaN(generated)) {
+            snapshotAt = null;
+        } else {
+            snapshotAt = generated;
+        }
+    }
 
     async function loadCountry(country) {
         if (country === GPCountry.code) {
@@ -40,13 +59,20 @@ const OfflineEngine = (() => {
                 const res = await fetch(liteUrl);
                 payload = await res.json();
             }
-            if (Array.isArray(payload)) {
-                stationsCache = payload;
-            } else {
-                stationsCache = payload.stations || [];
-            }
+            setSnapshot(payload);
         }
         return stationsCache;
+    }
+
+    // ¿La copia es de hace menos de 12 horas? Sin fecha, se da por vieja.
+    async function isFresh() {
+        await loadData();
+        return snapshotAt !== null && Date.now() - snapshotAt <= MAX_AGE_MS;
+    }
+
+    // Cambia la copia en memoria por otra recién descargada, sin esperar al siguiente arranque.
+    function replaceStations(payload) {
+        setSnapshot(payload);
     }
 
     function haversine(lat1, lon1, lat2, lon2) {
@@ -142,6 +168,8 @@ const OfflineEngine = (() => {
         normalize,
         loadData,
         loadCountries,
+        isFresh,
+        replaceStations,
         near: async ({ lat, lon, radius = 10, sort = 'price', fuel = 'gasoleo_a', open, offset = 0, limit = 20 }) => {
             const data = applyFilters(await loadData(), fuel, open);
             const withDist = data
@@ -365,8 +393,17 @@ const Api = (() => {
         return Number(value).toFixed(3);
     }
 
-    function canUseLocal(params) {
-        return GPNative.isNative() && params.open !== 'now';
+    // En la app la lista y el mapa salen de la copia de precios del móvil, pero solo si es reciente; si no, del servidor (y
+    // de la copia, a falta de conexión).
+    async function canUseLocal(params) {
+        if (!GPNative.isNative() || params.open === 'now') {
+            return false;
+        }
+        try {
+            return await OfflineEngine.isFresh();
+        } catch (e) {
+            return false;
+        }
     }
 
     function localResult(data) {
@@ -383,7 +420,7 @@ const Api = (() => {
     }
     return {
         near: async (params) => {
-            if (canUseLocal(params)) {
+            if (await canUseLocal(params)) {
                 return localResult(await OfflineEngine.near(params));
             }
             const { lat, lon, radius, sort, fuel, open, offset, limit } = params;
@@ -451,7 +488,7 @@ const Api = (() => {
             }
         },
         bbox: async (params, signal) => {
-            if (canUseLocal(params)) {
+            if (await canUseLocal(params)) {
                 return localResult(await OfflineEngine.bbox(params));
             }
             const { fuel, open } = params;

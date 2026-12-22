@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.10.5
+
+### Cambios
+- En la app de Android, la lista y las etiquetas del mapa ya no enseñan precios viejos: si la copia de precios del móvil tiene más de 12 horas, se piden al servidor, como en la web. Antes podían diferir mucho de los de la ficha (hasta unos 29 céntimos en el diésel en una instalación nueva), porque la ficha siempre pide el precio de hoy.
+- La copia de precios que se descarga al abrir la app se usa en esa misma sesión, no en la siguiente.
+- La app ya no lleva dentro una copia de precios de hace meses: se descarga la de hoy al compilarla.
+
 ## 1.10.4
 
 ### Cambios

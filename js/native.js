@@ -213,6 +213,10 @@ const GPNative = (() => {
             const payload = await response.json();
             await AlertsStore.set(GPCountry.storageKey('offlineStations'), payload);
             await AlertsStore.set(GPCountry.storageKey('offlineStationsAt'), Date.now());
+            // Para esta misma sesión: sin esto la copia nueva no se usaba hasta el siguiente arranque.
+            if (typeof OfflineEngine !== 'undefined') {
+                OfflineEngine.replaceStations(payload);
+            }
         } catch (e) {
             return;
         }
