@@ -82,9 +82,10 @@ jobs:
 
       - name: Download the current price snapshot
         # La copia de precios que lleva la app dentro: sin esto sale la que hay en el repositorio, que puede ser de hace meses.
+        # Con una copia vieja o rota no se compila (en una PR solo avisa: no se publica).
         run: |
-          curl -sSfL --retry 3 -o data/stations-lite.json "https://github.com/${GITHUB_REPOSITORY}/releases/download/data-es/stations-lite.json"
-          node -e "const d = JSON.parse(require('fs').readFileSync('data/stations-lite.json', 'utf8')); const hours = (Date.now() - Date.parse(d.generatedAt)) / 36e5; if (!Array.isArray(d.stations) || d.stations.length < 5000 || !(hours < 48)) { console.error('Copia de precios no válida o vieja:', d.generatedAt, d.stations && d.stations.length); process.exit(1); } console.log('Copia de precios de', d.generatedAt, 'con', d.stations.length, 'gasolineras');"
+          curl -sSfL --retry 6 --retry-delay 10 --retry-all-errors -o data/stations-lite.json "https://github.com/${GITHUB_REPOSITORY}/releases/download/data-es/stations-lite.json"
+          node -e "const d = JSON.parse(require('fs').readFileSync('data/stations-lite.json', 'utf8')); const hours = (Date.now() - Date.parse(d.generatedAt)) / 36e5; if (!Array.isArray(d.stations) || d.stations.length < 5000 || !(hours < 48)) { console.error('Copia de precios no válida o vieja:', d.generatedAt, d.stations && d.stations.length); if (process.env.GITHUB_EVENT_NAME !== 'pull_request') process.exit(1); } console.log('Copia de precios de', d.generatedAt, 'con', d.stations.length, 'gasolineras');"
 
       - name: Build web bundle and sync
         run: npm run sync:android
@@ -251,9 +252,10 @@ jobs:
 
       - name: Download the current price snapshot
         # La copia de precios que lleva la app dentro: sin esto sale la que hay en el repositorio, que puede ser de hace meses.
+        # Con una copia vieja o rota no se compila (en una PR solo avisa: no se publica).
         run: |
-          curl -sSfL --retry 3 -o data/stations-lite.json "https://github.com/${GITHUB_REPOSITORY}/releases/download/data-es/stations-lite.json"
-          node -e "const d = JSON.parse(require('fs').readFileSync('data/stations-lite.json', 'utf8')); const hours = (Date.now() - Date.parse(d.generatedAt)) / 36e5; if (!Array.isArray(d.stations) || d.stations.length < 5000 || !(hours < 48)) { console.error('Copia de precios no válida o vieja:', d.generatedAt, d.stations && d.stations.length); process.exit(1); } console.log('Copia de precios de', d.generatedAt, 'con', d.stations.length, 'gasolineras');"
+          curl -sSfL --retry 6 --retry-delay 10 --retry-all-errors -o data/stations-lite.json "https://github.com/${GITHUB_REPOSITORY}/releases/download/data-es/stations-lite.json"
+          node -e "const d = JSON.parse(require('fs').readFileSync('data/stations-lite.json', 'utf8')); const hours = (Date.now() - Date.parse(d.generatedAt)) / 36e5; if (!Array.isArray(d.stations) || d.stations.length < 5000 || !(hours < 48)) { console.error('Copia de precios no válida o vieja:', d.generatedAt, d.stations && d.stations.length); if (process.env.GITHUB_EVENT_NAME !== 'pull_request') process.exit(1); } console.log('Copia de precios de', d.generatedAt, 'con', d.stations.length, 'gasolineras');"
 
       - name: Build web bundle and sync
         run: npm run sync:ios

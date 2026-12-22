@@ -12,17 +12,23 @@ const source = readFileSync(join(root, 'js', 'api.js'), 'utf8') + '\nreturn { Of
 const HOUR = 60 * 60 * 1000;
 const station = { ideess: '1', rotulo: 'PRUEBA', direccion: 'CALLE 1', municipio: 'Bilbao', localidad: 'Bilbao', provincia: 'BIZKAIA', lat: 43.263, lon: -2.935, is_24h: 1, precios: { gasoleo_a: 1.999 } };
 
-function payload(hoursOld) {
-    return { generatedAt: new Date(Date.now() - hoursOld * HOUR).toISOString(), snapshotDate: '2026-01-01', stations: [station] };
+function payload(hoursOld, price = 1.999) {
+    return { generatedAt: new Date(Date.now() - hoursOld * HOUR).toISOString(), snapshotDate: '2026-01-01', stations: [{ ...station, precios: { gasoleo_a: price } }] };
 }
 
 // Un «móvil» con la copia dada y un servidor que anota lo que le piden y contesta con el precio de hoy.
-function phone(cached, native) {
+function phone(cached, native, options = {}) {
     const requests = [];
+    let engine = null;
     const GPNative = {
         isNative: () => native,
         apiBase: () => 'https://servidor.test',
         cachedOfflineStations: async () => cached,
+        refreshOfflineData: async () => {
+            if (options.download) {
+                engine.OfflineEngine.replaceStations(options.download());
+            }
+        },
     };
     const GPCountry = {
         code: 'es',
@@ -33,16 +39,20 @@ function phone(cached, native) {
     const GPBboxGrid = { snap: (params) => params };
     const fetchStub = async (url) => {
         requests.push(String(url));
+        if (options.answer) {
+            return options.answer();
+        }
         if (String(url).includes('/api/stations/')) {
             return { ok: true, status: 200, json: async () => ({ stations: [{ ideess: '1', precio: 1.5, precios: { gasoleo_a: 1.5 } }], offline: false, fromServer: true }) };
         }
         return { ok: true, status: 200, json: async () => payload(0) };
     };
-    const engine = new Function('GPNative', 'GPCountry', 'GPBboxGrid', 'fetch', source)(GPNative, GPCountry, GPBboxGrid, fetchStub);
+    engine = new Function('GPNative', 'GPCountry', 'GPBboxGrid', 'fetch', source)(GPNative, GPCountry, GPBboxGrid, fetchStub);
     return { ...engine, requests };
 }
 
 const near = { lat: 43.263, lon: -2.935, radius: 10, sort: 'price', fuel: 'gasoleo_a', open: '', offset: 0, limit: 20 };
+const box = { north: 43.4, south: 43.2, east: -2.8, west: -3.1, fuel: 'gasoleo_a', open: '' };
 
 // 1. Copia de hace tres días: la lista va al servidor.
 {
@@ -64,10 +74,9 @@ const near = { lat: 43.263, lon: -2.935, radius: 10, sort: 'price', fuel: 'gasol
 // 3. Lo mismo para el mapa.
 {
     const old = phone(payload(72), true);
-    const bbox = { north: 43.4, south: 43.2, east: -2.8, west: -3.1, fuel: 'gasoleo_a', open: '' };
-    assert.equal((await old.Api.bbox(bbox)).fromServer, true);
+    assert.equal((await old.Api.bbox(box)).fromServer, true);
     const fresh = phone(payload(1), true);
-    assert.equal((await fresh.Api.bbox(bbox)).fromServer, undefined);
+    assert.equal((await fresh.Api.bbox(box)).fromServer, undefined);
     assert.equal(fresh.requests.length, 0);
 }
 
@@ -94,19 +103,52 @@ const near = { lat: 43.263, lon: -2.935, radius: 10, sort: 'price', fuel: 'gasol
     assert.equal((await Api.near(near)).fromServer, true);
 }
 
-// 7. Sin conexión y con la copia vieja, la lista sale de la copia (mejor vieja que nada).
-{
-    const engine = phone(payload(72), true);
-    const failing = new Function('GPNative', 'GPCountry', 'GPBboxGrid', 'fetch', source)(
-        { isNative: () => true, apiBase: () => 'https://servidor.test', cachedOfflineStations: async () => payload(72) },
-        { code: 'es', liteUrl: () => '/x', liteUrlFor: () => '/x', apiQuery: (path) => path },
-        { snap: (params) => params },
-        async () => { throw new TypeError('Failed to fetch'); },
-    );
-    const result = await failing.Api.near(near);
-    assert.equal(result.offline, true);
-    assert.equal(result.stations[0].precios.gasoleo_a, 1.999);
-    assert.ok(engine);
+// 7. Si el servidor no da la lista (sin conexión, error 503 o una respuesta que no es la nuestra), la app usa la copia vieja.
+const failures = {
+    'sin conexión': async () => { throw new TypeError('Failed to fetch'); },
+    'error 503': async () => ({ ok: false, status: 503, json: async () => ({ error: 'No disponible' }) }),
+    'wifi con portal': async () => ({ ok: true, status: 200, json: async () => { throw new SyntaxError('<html>'); } }),
+};
+for (const [name, answer] of Object.entries(failures)) {
+    const app = phone(payload(72), true, { answer });
+    const list = await app.Api.near(near);
+    assert.equal(list.offline, true, name);
+    assert.equal(list.stations[0].precios.gasoleo_a, 1.999, name);
+    assert.equal((await app.Api.bbox(box)).stations[0].precio, 1.999, name + ' (mapa)');
+    // La web no tiene copia que valga para tapar un error del servidor: lo sigue enseñando.
+    if (name === 'error 503') {
+        await assert.rejects(phone(payload(0), false, { answer }).Api.near(near), /No disponible/);
+    }
 }
+
+// 8. Un mapa cancelado (se ha movido otra vez) se queda cancelado: no cae a la copia.
+{
+    const abort = async () => { throw Object.assign(new Error('cancelado'), { name: 'AbortError' }); };
+    await assert.rejects(phone(payload(72), true, { answer: abort }).Api.bbox(box), { name: 'AbortError' });
+}
+
+// 9. Las más baratas y la ruta solo salen de la copia: con la vieja, esperan a la descarga.
+{
+    const app = phone(payload(72), true, { download: () => payload(0, 1.5) });
+    assert.equal((await app.OfflineEngine.cheapest({ fuel: 'gasoleo_a' })).stations[0].precios.gasoleo_a, 1.5);
+    const route = phone(payload(72), true, { download: () => payload(0, 1.5) });
+    assert.equal((await route.OfflineEngine.loadCountries(['es']))[0].precios.gasoleo_a, 1.5);
+    const offline = phone(payload(72), true);
+    assert.equal((await offline.OfflineEngine.cheapest({ fuel: 'gasoleo_a' })).stations[0].precios.gasoleo_a, 1.999, 'sin descarga, la vieja');
+}
+
+// 10. Una lectura lenta de la copia vieja no pisa la recién descargada.
+{
+    let finish;
+    const slow = new Promise((resolve) => { finish = resolve; });
+    const app = phone(slow, true);
+    const reading = app.OfflineEngine.loadData();
+    app.OfflineEngine.replaceStations(payload(0, 1.5));
+    finish(payload(72));
+    assert.equal((await reading)[0].precios.gasoleo_a, 1.5);
+}
+
+// 11. Una fecha futura (reloj del móvil mal) no cuenta como reciente.
+assert.equal(await phone(payload(-48), true).OfflineEngine.isFresh(), false);
 
 console.log('offline-fresca: OK');

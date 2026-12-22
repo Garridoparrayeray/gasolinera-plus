@@ -3,7 +3,8 @@ const OfflineEngine = (() => {
     // Cuándo se generó la copia cargada (ms), o null si no consta. La copia solo vale si es reciente: la ficha de una
     // gasolinera siempre pide el precio al servidor y, si la lista sale de una copia de hace días, las dos cifras no coinciden.
     let snapshotAt = null;
-    const MAX_AGE_MS = 12 * 60 * 60 * 1000;
+    const MAX_AGE_MS = 6 * 60 * 60 * 1000;
+    const REFRESH_WAIT_MS = 8000;
     const otherCountries = {};
 
     function setSnapshot(payload) {
@@ -23,7 +24,7 @@ const OfflineEngine = (() => {
 
     async function loadCountry(country) {
         if (country === GPCountry.code) {
-            const own = await loadData();
+            const own = await loadFreshData();
             return own.map((station) => ({ ...station, pais: country }));
         }
         if (!otherCountries[country]) {
@@ -59,20 +60,38 @@ const OfflineEngine = (() => {
                 const res = await fetch(liteUrl);
                 payload = await res.json();
             }
-            setSnapshot(payload);
+            // Mientras se leía esta copia puede haber llegado la recién descargada: esa manda.
+            if (!stationsCache) {
+                setSnapshot(payload);
+            }
         }
         return stationsCache;
     }
 
-    // ¿La copia es de hace menos de 12 horas? Sin fecha, se da por vieja.
+    // ¿La copia es de hace menos de 6 horas? Sin fecha, o con una fecha futura (reloj del móvil mal), se da por vieja.
     async function isFresh() {
         await loadData();
-        return snapshotAt !== null && Date.now() - snapshotAt <= MAX_AGE_MS;
+        return snapshotAt !== null && Math.abs(Date.now() - snapshotAt) <= MAX_AGE_MS;
     }
 
-    // Cambia la copia en memoria por otra recién descargada, sin esperar al siguiente arranque.
+    // Cambia la copia en memoria por otra recién descargada, sin esperar al siguiente arranque. Dice si es distinta.
     function replaceStations(payload) {
+        const before = snapshotAt;
         setSnapshot(payload);
+        return before !== snapshotAt;
+    }
+
+    // Para lo que solo sabe hacerse con la copia (las más baratas del país, las gasolineras de la ruta): en la app, si es
+    // vieja se espera a la descarga, con un tope; si no llega, mejor la vieja que nada.
+    async function loadFreshData() {
+        await loadData();
+        if (GPNative.isNative() && !(await isFresh())) {
+            await Promise.race([
+                GPNative.refreshOfflineData(),
+                new Promise((resolve) => { setTimeout(resolve, REFRESH_WAIT_MS); }),
+            ]);
+        }
+        return stationsCache;
     }
 
     function haversine(lat1, lon1, lat2, lon2) {
@@ -184,7 +203,7 @@ const OfflineEngine = (() => {
             return page(withDist.map((entry) => listItem(entry.station, entry.distanciaKm)), offset, limit);
         },
         cheapest: async ({ fuel = 'gasoleo_a', open, offset = 0, limit = 20 }) => {
-            const data = applyFilters(await loadData(), fuel, open);
+            const data = applyFilters(await loadFreshData(), fuel, open);
             const sorted = [...data].sort((a, b) => priceOrMax(a, fuel) - priceOrMax(b, fuel));
             return page(sorted.map((station) => listItem(station, null)), offset, limit);
         },
@@ -364,6 +383,8 @@ const OfflineEngine = (() => {
 })();
 
 const Api = (() => {
+    const NATIVE_WAIT_MS = 10000;
+
     async function request(path, signal, country) {
         let response;
         try {
@@ -406,6 +427,42 @@ const Api = (() => {
         }
     }
 
+    // En la app hay copia de precios: ante cualquier fallo del servidor (no solo sin conexión) se usa, en vez de quedarse sin lista.
+    function canFallBack(error) {
+        if (error.name === 'AbortError') {
+            return false;
+        }
+        return GPNative.isNative() || isOffline(error);
+    }
+
+    // Pide una lista de gasolineras. En la app no espera sin fin con mala cobertura: pasado el tope, falla y se usa la copia.
+    async function requestStations(path, signal) {
+        const pending = request(path, signal);
+        let data;
+        if (GPNative.isNative()) {
+            let timer;
+            const limit = new Promise((resolve, reject) => {
+                timer = setTimeout(() => {
+                    const error = new Error('El servidor tarda demasiado');
+                    error.status = 0;
+                    reject(error);
+                }, NATIVE_WAIT_MS);
+            });
+            try {
+                data = await Promise.race([pending, limit]);
+            } finally {
+                clearTimeout(timer);
+            }
+        } else {
+            data = await pending;
+        }
+        // Un 200 que no es nuestro JSON (por ejemplo, la página de acceso de una wifi)
+        if (!Array.isArray(data.stations)) {
+            throw new Error('Respuesta no válida');
+        }
+        return data;
+    }
+
     function localResult(data) {
         return { ...data, offline: false };
     }
@@ -430,11 +487,11 @@ const Api = (() => {
             if (offset) p.set('offset', offset);
             if (limit) p.set('limit', limit);
             try {
-                const data = await request('/stations/near?' + p);
+                const data = await requestStations('/stations/near?' + p);
                 exactDistances(data.stations, lat, lon, sort);
                 return data;
             } catch (e) {
-                if (isOffline(e)) {
+                if (canFallBack(e)) {
                     return OfflineEngine.near(params);
                 }
                 throw e;
@@ -496,9 +553,9 @@ const Api = (() => {
             if (fuel) p.set('fuel', fuel);
             if (open) p.set('open', open);
             try {
-                return await request('/stations/bbox?' + p, signal);
+                return await requestStations('/stations/bbox?' + p, signal);
             } catch (e) {
-                if (isOffline(e)) {
+                if (canFallBack(e)) {
                     return OfflineEngine.bbox(params);
                 }
                 throw e;

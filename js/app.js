@@ -3068,6 +3068,17 @@
 
     document.addEventListener('gp:open-view', (event) => applyOpenRequest(event.detail));
 
+    // Ha llegado una copia de precios más nueva: se repinta la lista y el mapa que ya estaban puestos con la anterior.
+    document.addEventListener('gp:prices-updated', () => {
+        const fromCopy = state.stationsMode === 'nearby' || state.stationsMode === 'cheapest';
+        if (fromCopy && !state.stationsLoading) {
+            loadStationsPage(state.stationsPage);
+        }
+        if (state.mapReady) {
+            scheduleBboxLoad();
+        }
+    });
+
     restoreFuelPreference();
     GPNative.refreshOfflineData();
     GPNative.checkForUpdate(showUpdateBanner);
