@@ -1915,7 +1915,7 @@ html:not(.desktop) #country-switcher { top: calc(100% + 8px); left: var(--page-p
 
 #support-link { text-decoration: none; }
 
-/* Apóyame (Stripe y Ko-fi), solo en la web: una línea bajo los resultados, una tarjeta en Info y la ventana */
+/* Apóyame (Stripe y Ko-fi): la ventana y, solo en la web, una línea bajo los resultados y una tarjeta en Info */
 #support-note { margin: 4px 0 16px; font-size: 0.9rem; text-align: center; }
 #support-note[hidden] { display: none; }
 #support-note a { font-weight: 700; }

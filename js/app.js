@@ -2530,7 +2530,7 @@
     el.legalPanel.addEventListener('click', (e) => {
         if (e.target === el.legalPanel) el.legalPanel.close();
     });
-    // Apóyame (solo web): abre el diálogo con las dos formas de pago; sin JavaScript el enlace va a Ko-fi.
+    // Apóyame: abre el diálogo con las dos formas de pago; sin JavaScript el enlace va a Ko-fi.
     const supportPanel = document.getElementById('support-panel');
     if (supportPanel) {
         document.querySelectorAll('[data-support]').forEach((link) => {
