@@ -641,7 +641,7 @@
   "Gasolinera+ en Google Play": "Gasolinera+ no Google Play",
   "¿Querías decir:": "Queria dizer:",
   "Gasolinera+ es gratis y sin anuncios": "A Gasolinera+ é grátis e sem anúncios",
-  "Si te ahorra dinero en cada depósito, puedes invitarme a un café. Ayuda a mantenerla.": "Se lhe poupa dinheiro em cada depósito, pode convidar-me para um café. Ajuda a mantê-la.",
+  "Si te ahorra dinero en cada depósito, puedes ayudarme a mantenerla.": "Se lhe poupa dinheiro em cada depósito, pode ajudar-me a mantê-la.",
   "¿Te ha ahorrado dinero?": "Poupou-lhe dinheiro?",
   "Invítame a un café": "Convide-me para um café",
   "Enviar": "Enviar",
@@ -649,7 +649,11 @@
   "(opcional, solo si quieres respuesta)": "(opcional, só se quiser resposta)",
   "nombre@correo.com": "nome@email.com",
   "Revisa el correo: no parece una dirección válida.": "Verifique o e-mail: não parece um endereço válido.",
-  "¡Gracias! Lo hemos recibido. Si quieres respuesta, deja tu correo la próxima vez.": "Obrigado! Recebemos a sua mensagem. Se quiser resposta, deixe o seu e-mail da próxima vez."
+  "¡Gracias! Lo hemos recibido. Si quieres respuesta, deja tu correo la próxima vez.": "Obrigado! Recebemos a sua mensagem. Se quiser resposta, deixe o seu e-mail da próxima vez.",
+  "Apóyame": "Apoie-me",
+  "Gasolinera+ es gratis y sin anuncios. Si te ahorra dinero, puedes ayudarme a mantenerla.": "A Gasolinera+ é grátis e sem anúncios. Se lhe poupa dinheiro, pode ajudar-me a mantê-la.",
+  "Prefiero Ko-fi": "Prefiro o Ko-fi",
+  "Tú eliges cuánto. Con tarjeta, sin registrarte.": "Escolhe quanto. Com cartão, sem se registar."
  },
  "patterns": {
   "(+{0} min, +{1} km por la parada)": "(+{0} min, +{1} km pela paragem)",
