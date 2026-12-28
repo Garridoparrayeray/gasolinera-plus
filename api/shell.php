@@ -973,10 +973,15 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
                     <a class="pill" href="https://www.linkedin.com/in/yeray-garrido" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="pill" href="https://www.yeraygarrido.dev/" target="_blank" rel="noopener noreferrer">Portfolio</a>
                     <a class="pill" href="https://github.com/Garridoparrayeray" target="_blank" rel="noopener noreferrer">GitHub</a>
-<?php if ($isNative): ?>
-                    <a class="pill" href="https://ko-fi.com/ygarrido" target="_blank" rel="noopener noreferrer" data-support>Apóyame</a>
-<?php endif; ?>
                 </div>
+<?php if ($isNative): ?>
+                <div class="about-links">
+                    <a class="pill" href="https://buy.stripe.com/28E3cv7ou1F04S0ekI9IQ00?client_reference_id=gasolinera-plus-android" target="_blank" rel="noopener noreferrer">Invítame a un café</a>
+                </div>
+                <div class="about-links">
+                    <a class="pill" href="https://ko-fi.com/ygarrido" target="_blank" rel="noopener noreferrer">Prefiero Ko-fi</a>
+                </div>
+<?php endif; ?>
                 <div class="about-links">
                     <button id="legal-open" type="button" class="pill">Aviso legal y privacidad</button>
                 </div>
@@ -1102,12 +1107,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
     <plusa-footer app="Gasolinera+" sector="energy" privacy="/privacidad.html" help="/docs/guia-usuario.pdf" placement="web" extra-href="https://plusa.es/es/transparencia" extra-label="Gardentasuna / Transparencia"></plusa-footer>
 <?php endif; ?>
 
-<?php
-$supportTag = 'gasolinera-plus';
-if ($isNative) {
-    $supportTag = 'gasolinera-plus-android';
-}
-?>
+<?php if (!$isNative): ?>
     <dialog id="support-panel" aria-labelledby="support-title">
         <button id="support-close" class="btn-icon" type="button" aria-label="Cerrar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -1115,11 +1115,12 @@ if ($isNative) {
         <h3 id="support-title">Apóyame</h3>
         <p>Gasolinera+ es gratis y sin anuncios. Si te ahorra dinero, puedes ayudarme a mantenerla.</p>
         <div class="support-options">
-            <a class="pill pill--primary" href="https://buy.stripe.com/28E3cv7ou1F04S0ekI9IQ00?client_reference_id=<?= $supportTag ?>" target="_blank" rel="noopener noreferrer">Invítame a un café</a>
+            <a class="pill pill--primary" href="https://buy.stripe.com/28E3cv7ou1F04S0ekI9IQ00?client_reference_id=gasolinera-plus" target="_blank" rel="noopener noreferrer">Invítame a un café</a>
             <a class="pill" href="https://ko-fi.com/ygarrido" target="_blank" rel="noopener noreferrer">Prefiero Ko-fi</a>
         </div>
         <p class="support-hint">Tú eliges cuánto. Con tarjeta, sin registrarte.</p>
     </dialog>
+<?php endif; ?>
 
     <dialog id="legal-panel">
         <button id="legal-close" class="btn-icon" type="button" aria-label="Cerrar">

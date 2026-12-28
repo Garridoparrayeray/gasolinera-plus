@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.10.7
+
+### Cambios
+- En Info hay ahora dos formas de apoyar el proyecto: «Invítame a un café», con tarjeta, y «Prefiero Ko-fi». Si un servicio falla, queda el otro.
+- En la web, «Invitar a un café» pasa a «Apóyame», con las mismas dos opciones.
+
 ## 1.10.6
 
 ### Cambios
