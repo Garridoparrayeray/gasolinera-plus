@@ -53,7 +53,11 @@ for (const size of sizes.filter((x) => !sizeFilter || sizeFilter.includes(x.n)))
     check(`${tag} buscar "irun" no empieza por Pamplona y ofrece «Pamplona/Iruña»`, (await ev("(() => { const note = document.getElementById('stations-also-note'); return note.hidden === false && note.textContent.includes('Pamplona/Iruña') && !document.querySelector('#stations-list li').textContent.includes('Pamplona'); })()")) === true);
     check(`${tag} buscar "bilbao" da resultados`, await search('bilbao'));
     check(`${tag} buscar "bilbao" no ofrece otro municipio`, (await ev("document.getElementById('stations-also-note').hidden")) === true);
-    check(`${tag} Ko-fi: línea bajo los resultados y tarjeta en Info`, (await ev("(() => { const note = document.getElementById('support-note'); const card = document.getElementById('support-card'); return note.hidden === false && note.querySelector('a').href.startsWith('https://ko-fi.com/') && card !== null && card.querySelector('a').href.startsWith('https://ko-fi.com/'); })()")) === true);
+    check(`${tag} Apóyame: línea bajo los resultados y las dos formas de pago en Info`, (await ev("(() => { const note = document.getElementById('support-note'); const links = Array.from(document.querySelectorAll('#support-card a')).map((a) => a.href); return note.hidden === false && note.querySelector('a').href.startsWith('https://ko-fi.com/') && links.length === 2 && links[0].startsWith('https://buy.stripe.com/') && links[1].startsWith('https://ko-fi.com/'); })()")) === true);
+    await ev("document.querySelector('#support-note a').click()");
+    check(`${tag} Apóyame abre su ventana con Stripe y Ko-fi`, (await ev("(() => { const panel = document.getElementById('support-panel'); return panel.open && panel.querySelectorAll('.support-options a').length === 2; })()")) === true);
+    await ev("document.getElementById('support-close').click()");
+    check(`${tag} la ventana de Apóyame se cierra`, (await ev("document.getElementById('support-panel').open")) === false);
     check(`${tag} abre la ficha de una gasolinera`, await openFirstStation());
     check(`${tag} la ficha cambia la URL`, (await ev('location.pathname')).startsWith('/stations/'));
     check(`${tag} la ficha tiene horario`, (await ev("document.getElementById('modal-horario').textContent.length")) > 3);

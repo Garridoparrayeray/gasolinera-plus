@@ -2530,6 +2530,20 @@
     el.legalPanel.addEventListener('click', (e) => {
         if (e.target === el.legalPanel) el.legalPanel.close();
     });
+    // Apóyame (solo web): abre el diálogo con las dos formas de pago; sin JavaScript el enlace va a Ko-fi.
+    const supportPanel = document.getElementById('support-panel');
+    if (supportPanel) {
+        document.querySelectorAll('[data-support]').forEach((link) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                supportPanel.showModal();
+            });
+        });
+        document.getElementById('support-close').addEventListener('click', () => supportPanel.close());
+        supportPanel.addEventListener('click', (e) => {
+            if (e.target === supportPanel) supportPanel.close();
+        });
+    }
     for (const name of VIEWS) {
         const button = document.getElementById('view-' + name + '-btn');
         if (button) {
