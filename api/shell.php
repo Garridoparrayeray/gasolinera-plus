@@ -973,10 +973,15 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
                     <a class="pill" href="https://www.linkedin.com/in/yeray-garrido" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a class="pill" href="https://www.yeraygarrido.dev/" target="_blank" rel="noopener noreferrer">Portfolio</a>
                     <a class="pill" href="https://github.com/Garridoparrayeray" target="_blank" rel="noopener noreferrer">GitHub</a>
-<?php if ($isNative): ?>
-                    <a class="pill" href="https://ko-fi.com/ygarrido" target="_blank" rel="noopener noreferrer">Invitar a un café</a>
-<?php endif; ?>
                 </div>
+<?php if ($isNative): ?>
+                <div class="about-links">
+                    <a class="pill" href="https://buy.stripe.com/28E3cv7ou1F04S0ekI9IQ00?client_reference_id=gasolinera-plus-android" target="_blank" rel="noopener noreferrer">Invítame a un café</a>
+                </div>
+                <div class="about-links">
+                    <a class="pill" href="https://ko-fi.com/ygarrido" target="_blank" rel="noopener noreferrer">Prefiero Ko-fi</a>
+                </div>
+<?php endif; ?>
                 <div class="about-links">
                     <button id="legal-open" type="button" class="pill">Aviso legal y privacidad</button>
                 </div>
