@@ -482,7 +482,7 @@
   "Palencia",
   "Para detectar tus viajes con la app cerrada,",
   "Para empezar el viaje al conectarte al coche con la app cerrada, el móvil te pedirá permitir la ubicación \"Siempre\" o \"Todo el tiempo\". Gasolinera+ solo la usa mientras vas en coche y los recorridos se quedan en tu móvil. ¿Continuar?",
-  "Para enseñarte las gasolineras más cercanas necesitamos tu ubicación. No se guarda en ningún servidor, solo se usa en tu navegador para calcular distancias.",
+  "Para enseñarte las gasolineras más cercanas necesitamos tu ubicación. Las coordenadas se envían a nuestro servidor solo para buscarlas y no las guardamos.",
   "Para que los viajes se graben con la app cerrada, desactiva el ahorro de batería para Gasolinera+ en los ajustes del móvil.",
   "Parar aquí",
   "Parar en esta gasolinera",

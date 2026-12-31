@@ -933,6 +933,9 @@
             return `«${state.stationsQuery}»`;
         }
         if (state.stationsMode === 'cheapest') {
+            if (GPCountry.code === 'es') {
+                return 'Las más baratas de la península y Baleares';
+            }
             return 'Las más baratas de España';
         }
         return 'Cerca de ti';

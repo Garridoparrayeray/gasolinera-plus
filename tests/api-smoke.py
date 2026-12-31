@@ -99,14 +99,13 @@ expected_total = DB.execute(
 broad = get(f'/api/stations/search?q={query}&fuel={fuel}&limit=10') or {}
 check(broad.get('total') == expected_total, f"search amplia: total {broad.get('total')} y la base tiene {expected_total} (truncado antes de filtrar)")
 
+# Un pueblo sin gasolineras: la API no pregunta a ningún geocodificador y la app lo busca en su lista de lugares
 village = get('/api/stations/search?q=Elantxobe&limit=5') or {}
-if village.get('geocodedFrom'):
-    check(village.get('total', 0) > 5, 'fallback geocodificado: deberia haber mas de una pagina')
-    page2 = get('/api/stations/search?q=Elantxobe&limit=5&offset=5') or {}
-    check(len(page2.get('stations', [])) > 0, 'fallback geocodificado: la pagina 2 viene vacia')
-    check(page2.get('geocodedFrom') == 'Elantxobe', 'fallback geocodificado: la pagina 2 pierde geocodedFrom')
-else:
-    skips.append('fallback geocodificado (Nominatim no respondio)')
+check(village.get('total') == 0 and village.get('geocodedFrom') is None, f"pueblo sin gasolineras: total {village.get('total')}")
+# Un municipio con gasolineras trae también las de alrededor, con el centro sacado de la base
+town = get('/api/stations/search?q=Amorebieta&limit=50') or {}
+own = DB.execute("SELECT COUNT(*) FROM stations WHERE municipio_normalizado LIKE 'amorebieta%'").fetchone()[0]
+check(town.get('total', 0) > own, f"municipio: {town.get('total')} resultados y {own} propias, faltan las de alrededor")
 
 # El nombre exacto de un municipio (Irun) pone primero a ese municipio; Iruña, que sin la ñ es «iruna», queda como sugerencia
 if DB.execute("SELECT COUNT(*) FROM stations WHERE municipio_normalizado = 'irun'").fetchone()[0] > 0 and DB.execute("SELECT COUNT(*) FROM stations WHERE municipio_normalizado LIKE '%/iruna'").fetchone()[0] > 0:

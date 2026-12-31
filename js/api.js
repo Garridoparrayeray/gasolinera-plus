@@ -94,6 +94,8 @@ const OfflineEngine = (() => {
         return stationsCache;
     }
 
+    const FUERA_DE_LA_PENINSULA = ['CEUTA', 'MELILLA', 'PALMAS (LAS)', 'SANTA CRUZ DE TENERIFE'];
+
     function haversine(lat1, lon1, lat2, lon2) {
         const p = 0.017453292519943295;
         const c = Math.cos;
@@ -203,7 +205,9 @@ const OfflineEngine = (() => {
             return page(withDist.map((entry) => listItem(entry.station, entry.distanciaKm)), offset, limit);
         },
         cheapest: async ({ fuel = 'gasoleo_a', open, offset = 0, limit = 20 }) => {
-            const data = applyFilters(await loadFreshData(), fuel, open);
+            // Sin ubicación, en España no se mezclan las de Canarias, Ceuta y Melilla: coparían la lista y desde la
+            // península no se puede ir. Siguen saliendo al buscar allí o con la ubicación.
+            const data = applyFilters(await loadFreshData(), fuel, open).filter((s) => !FUERA_DE_LA_PENINSULA.includes(s.provincia));
             const sorted = [...data].sort((a, b) => priceOrMax(a, fuel) - priceOrMax(b, fuel));
             return page(sorted.map((station) => listItem(station, null)), offset, limit);
         },

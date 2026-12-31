@@ -408,7 +408,7 @@ $gpLanguages = json_decode((string)file_get_contents($gpConfigDir . 'languages.j
                 </svg>
             </span>
             <h3>¿Nos dejas tu ubicación?</h3>
-            <p>Para enseñarte las gasolineras más cercanas necesitamos tu ubicación. No se guarda en ningún servidor, solo se usa en tu navegador para calcular distancias.</p>
+            <p>Para enseñarte las gasolineras más cercanas necesitamos tu ubicación. Las coordenadas se envían a nuestro servidor solo para buscarlas y no las guardamos.</p>
             <div id="geo-ask-actions">
                 <button id="geo-allow" type="button" class="pill">Activar ubicación</button>
                 <button id="geo-skip" type="button">Buscar sin ubicación</button>

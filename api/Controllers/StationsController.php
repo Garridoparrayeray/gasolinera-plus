@@ -97,10 +97,7 @@ class StationsController
 
         $model = new Station(Database::connection());
 
-        $place = null;
-        if ($model->looksLikePlaceQuery($q)) {
-            $place = PlaceGeocoder::resolve($q, \Core\Country::code());
-        }
+        $place = $model->placeCenter($q);
 
         $sortForText = $sort;
         if ($userLat === null && $sort === 'distance') {
@@ -134,27 +131,8 @@ class StationsController
             $searchRadius
         );
 
+        // Sin coincidencias en los datos, la app busca el lugar en su propia lista (data/places-<país>.json).
         $geocodedFrom = null;
-        if ($page['total'] === 0 && !$page['textMatched']) {
-            if ($place === null) {
-                $place = PlaceGeocoder::resolve($q, \Core\Country::code());
-            }
-            if ($place !== null) {
-                $page = $model->near(
-                    $place['lat'],
-                    $place['lon'],
-                    20.0,
-                    $sort,
-                    $fuel,
-                    $open24h,
-                    $openNow,
-                    (int)$config['stale_station_days'],
-                    $offset,
-                    $limit
-                );
-                $geocodedFrom = $q;
-            }
-        }
 
         $alsoMatches = [];
         if (isset($page['alsoMatches'])) {

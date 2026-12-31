@@ -230,15 +230,36 @@ class Station
         return $stmt->fetchAll();
     }
 
-    public function looksLikePlaceQuery(string $query): bool
+    // El centro de un municipio o localidad, sacado de sus gasolineras: sin preguntar a ningún geocodificador de fuera.
+    // Primero el nombre entero (o una de sus partes), luego el que empieza así; entre iguales, el de más gasolineras.
+    public function placeCenter(string $query): ?array
     {
         $normalized = Search::normalize($query);
         if ($normalized === '') {
-            return false;
+            return null;
         }
-        $stmt = $this->pdo->prepare('SELECT 1 FROM stations WHERE municipio_normalizado LIKE ? OR localidad_normalizada LIKE ? LIMIT 1');
-        $stmt->execute([$normalized . '%', $normalized . '%']);
-        return $stmt->fetchColumn() !== false;
+        $patterns = [
+            [$normalized, $normalized . '/%', '%/' . $normalized],
+            [$normalized . '%', $normalized . '%', $normalized . '%'],
+        ];
+        foreach ($patterns as $pattern) {
+            foreach (['municipio_normalizado', 'localidad_normalizada'] as $column) {
+                $stmt = $this->pdo->prepare("
+                    SELECT AVG(lat) AS lat, AVG(lon) AS lon
+                    FROM stations
+                    WHERE {$column} LIKE ? OR {$column} LIKE ? OR {$column} LIKE ?
+                    GROUP BY {$column}, provincia
+                    ORDER BY COUNT(*) DESC
+                    LIMIT 1
+                ");
+                $stmt->execute($pattern);
+                $row = $stmt->fetch();
+                if ($row !== false) {
+                    return ['lat' => (float)$row['lat'], 'lon' => (float)$row['lon']];
+                }
+            }
+        }
+        return null;
     }
 
     
