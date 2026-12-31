@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.10.8
+
+### Cambios
+- Sin ubicación, «las más baratas» de España son ya las de la península y Baleares. Las de Canarias, Ceuta y Melilla salen al buscar allí o con tu ubicación.
+- Buscar un pueblo o una ciudad es más rápido y ya no depende de un servicio de mapas externo.
+- El aviso de ubicación explica mejor qué se hace con ella: se envía solo para buscar gasolineras cercanas y no se guarda.
+
 ## 1.10.7
 
 ### Cambios
